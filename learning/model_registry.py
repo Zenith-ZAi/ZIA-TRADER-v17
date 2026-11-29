@@ -9,6 +9,7 @@ from typing import Any
 
 import numpy as np
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 from database import ModelMetric, ModelRegistry
 
@@ -127,6 +128,18 @@ class ModelRegistryStore:
             db.commit()
             db.refresh(row)
             return row
+        except IntegrityError:
+            # Corrida entre dois registros da mesma versão: a constraint unique
+            # decide o vencedor. O perdedor precisa de resultado determinístico
+            # (idempotente com hashes iguais, ValueError com hashes diferentes),
+            # nunca de IntegrityError bruto vazando detalhe de schema.
+            db.rollback()
+            winner = db.query(ModelRegistry).filter(ModelRegistry.version == str(version)).first()
+            if winner is None:
+                raise
+            if winner.artifact_sha256 != artifact_hash or winner.dataset_sha256 != dataset_hash:
+                raise ValueError("versão já registrada com hashes diferentes") from None
+            return winner
         except Exception:
             db.rollback()
             raise
