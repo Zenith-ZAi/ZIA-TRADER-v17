@@ -285,3 +285,61 @@ def test_lost_race_with_same_hashes_returns_existing_row(monkeypatch):
 
 def test_lost_race_with_different_hashes_raises_value_error(monkeypatch):
     _register_with_lost_race(monkeypatch, artifact_hash=_hash("8"), winner_hash=_hash("7"))
+
+
+def test_concurrent_activate_and_rollback_never_leaves_two_active():
+    """Promoção e rollback do mesmo modelo precisam serializar (B7).
+
+    Sem o advisory lock em `mark_rollback`, um `activate` concorrente pode
+    sobrescrever a versão restaurada e deixar duas versões ativas.
+    """
+    manager = DatabaseManager(os.environ["TEST_DATABASE_URL"])
+    manager.create_tables()
+    store = ModelRegistryStore(manager)
+    model_name = f"registry-rollback-{uuid.uuid4().hex}"
+    version_a = f"a-{uuid.uuid4().hex}"
+    version_b = f"b-{uuid.uuid4().hex}"
+    version_c = f"c-{uuid.uuid4().hex}"
+    versions = [version_a, version_b, version_c]
+    try:
+        for version, char in ((version_a, "a"), (version_b, "b"), (version_c, "c")):
+            store.register(
+                model_name=model_name,
+                version=version,
+                artifact_hash=_hash(char),
+                dataset_hash=_hash("d"),
+                metrics_oos=_METRICS,
+                training_config={"seed": 21},
+                status="candidate",
+            )
+        store.activate(version_c)
+        store.activate(version_a)
+        assert store.active_version(model_name) == version_a
+
+        results = _run_pair(
+            lambda: store.activate(version_b),
+            lambda: store.mark_rollback(version_a, version_c),
+        )
+        for state, value in results:
+            if state == "error":
+                assert isinstance(value, ValueError), f"falha deve ser ValueError: {value!r}"
+
+        session = manager.SessionLocal()
+        try:
+            rows = {
+                row.version: row.status
+                for row in session.query(ModelRegistry)
+                .filter(ModelRegistry.model_name == model_name)
+                .all()
+            }
+        finally:
+            session.close()
+
+        active = [version for version, status in rows.items() if status == "active"]
+        assert len(active) == 1, f"exatamente uma versão ativa após corrida: {rows}"
+        assert active[0] == version_b, f"promoção vencedora deve ser {version_b}: {rows}"
+        assert rows[version_a] in {"superseded", "drift_hold"}, rows
+        assert set(rows.values()) <= {"active", "superseded", "drift_hold"}, rows
+        assert store.active_version(model_name) == version_b
+    finally:
+        _cleanup(manager, versions)

@@ -225,6 +225,14 @@ class ModelRegistryStore:
                 raise LookupError(f"versão ativa não encontrada: {current_version}")
             if current.status != "active":
                 raise ValueError("rollback só pode iniciar a partir da versão active")
+            # Mesma ordem de aquisição de `activate` (linha → advisory) para
+            # serializar promoção e rollback do mesmo modelo; sem isso, um
+            # activate concorrente pode sobrescrever a versão restaurada.
+            if db.bind is not None and db.bind.dialect.name == "postgresql":
+                db.execute(
+                    text("SELECT pg_advisory_xact_lock(hashtextextended(:model_name, 0))"),
+                    {"model_name": current.model_name},
+                )
             current.status = "drift_hold"
             if restored_version:
                 if str(restored_version) == str(current_version):
