@@ -1,6 +1,12 @@
 # Decisão B3 — Backend do cofre de credenciais (pendente)
 
-Data: 2026-11-29 · Status: **aguardando escolha do provedor pelo proprietário**
+Data: 2026-11-29 · Status: **provedor escolhido: AWS KMS** (opção A)
+
+Implementado: `security/kms_client.py` (`KmsClient`, `FakeKms`, `AwsKmsClient`)
+e `security/envelope_vault.py` (`EnvelopeVault`, `CiphertextStore`,
+`InMemoryCiphertextStore`), com 10 testes. Pendente para homologação:
+`boto3` no lockfile, store durável de ciphertext, teste de integração contra
+o KMS real e integração com `execution/`.
 
 ## O que já existe (não depende do provedor)
 

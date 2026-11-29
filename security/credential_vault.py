@@ -116,9 +116,26 @@ def build_vault(settings: Any) -> CredentialVault:
     backend = str(getattr(settings, "CREDENTIAL_VAULT_BACKEND", "none") or "none").strip().lower()
     if backend in {"", "none"}:
         return UnavailableVault("CREDENTIAL_VAULT_BACKEND não configurado (B3)")
+    if backend in {"aws-kms", "aws_kms"}:
+        # Import tardio: evita ciclo (kms_client importa VaultUnavailable daqui).
+        from security.envelope_vault import EnvelopeVault
+        from security.kms_client import AwsKmsClient
+
+        try:
+            kms = AwsKmsClient(
+                str(getattr(settings, "CREDENTIAL_VAULT_KMS_KEY_ID", "") or ""),
+                region_name=getattr(settings, "CREDENTIAL_VAULT_KMS_REGION", None),
+            )
+        except VaultUnavailable as exc:
+            # Sem chave configurada ou sem boto3: falha fechada, sem fallback.
+            return UnavailableVault(str(exc))
+        return EnvelopeVault(
+            kms,
+            cache_ttl_seconds=float(getattr(settings, "CREDENTIAL_VAULT_CACHE_TTL_SECONDS", 30.0)),
+        )
     if backend == "kms":
         return UnavailableVault(
-            "backend KMS não homologado; credenciais de produção seguem bloqueadas (B3)"
+            "backend 'kms' genérico não é suportado; use CREDENTIAL_VAULT_BACKEND=aws-kms (B3)"
         )
     if backend == InMemoryVault.backend_name:
         return InMemoryVault(

@@ -17,7 +17,7 @@ Registro de bloqueios reais, com o pré-requisito exato que falta. Atualizado
 | --- | --- | --- | --- | --- |
 | B1 | Dataset OHLCV autorizado | Dependência externa | Fonte aprovada + instrumento, timeframe, timezone, política de gaps e período | Fase 3/5 não avança; nenhuma promoção de modelo |
 | B2 | Homologação de exchange | Dependência externa | Credenciais de sandbox/testnet + critérios de homologação assinados | Gate de execução real permanece fechado |
-| B3 | KMS para credenciais | Decisão de arquitetura | Provedor escolhido (AWS KMS/Vault/outro) | Vault não pode ser `APPROVED` |
+| B3 | KMS para credenciais | Implementação parcial (provedor decidido) | `boto3` no lockfile (regeneração validada), store durável de ciphertext, teste de integração com AWS KMS real e integração com `execution/` | Provedor **AWS KMS** escolhido; `KmsClient`/`EnvelopeVault` implementados e fail-closed. Cofre não pode ser `APPROVED` e credenciais seguem em Settings/env |
 | B4 | Redis ausente no Sandbox | Ambiente | Serviço Redis ou fakes formalizados | Lease/lock distribuído não validado em serviço real |
 | B5 | Docker ausente no Sandbox | Ambiente | Docker daemon | Build de imagem validado apenas no CI |
 | B6 | Treino pesado (LSTM/Transformer) | Recurso | VPS/GPU dedicada | Nenhum artefato neural aprovado |

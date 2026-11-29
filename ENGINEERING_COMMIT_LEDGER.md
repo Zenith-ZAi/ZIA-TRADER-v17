@@ -146,3 +146,30 @@ opt-in explícito e proibido em produção/staging) e `build_vault` fail-closed 
 **Não entregue (B3 aberto):** backend KMS real, envelope encryption, rotação,
 auditoria de acesso e integração com `execution/`. Credenciais de exchange
 continuam vindo de Settings/env; nenhuma delas foi movida ou logada.
+
+
+## Unidade 8 — 2026-11-29 — B3: AWS KMS + EnvelopeVault
+
+**Arquivos:** `security/kms_client.py` (novo), `security/envelope_vault.py` (novo),
+`security/credential_vault.py` (`build_vault` → `aws-kms`), `config/settings.py`
+(`CREDENTIAL_VAULT_KMS_REGION`, `CREDENTIAL_VAULT_CACHE_TTL_SECONDS`),
+`tests/test_envelope_vault.py` (novo), `tests/test_credential_vault.py`.
+
+**Provedor:** AWS KMS (opção A da decisão B3).
+
+**Entregue:** `KmsClient` (Protocol), `FakeKms` determinístico com amarração de
+contexto via HMAC, `AwsKmsClient` com import tardio de `boto3` e erros
+normalizados sem vazar plaintext; `EnvelopeVault` com `EncryptionContext` =
+`provider`/`credential`, cache com TTL e invalidação por versão, `put`/`rotate`/
+`resolve`/`status` sem expor segredo, e store de ciphertext plugável.
+
+**Testes (10):** roundtrip com contexto correto; falha com contexto trocado;
+blob movido entre credenciais falha; cache evita decrypt repetido e expira por
+TTL; rotação incrementa versão e invalida cache; `rotate` exige credencial
+existente; `build_vault` falha fechado sem chave e sem `boto3`; `kms` genérico
+aponta para `aws-kms`; wrapper AWS envia `EncryptionContext` e não vaza erro.
+
+**Ainda aberto (B3):** `boto3` não está no lockfile (mudança de dependência
+exige regeneração validada), store de ciphertext é de processo (não durável),
+sem teste de integração com KMS real e sem integração com `execution/`.
+Suíte: **470 passed, 0 failed, 0 xfail**.

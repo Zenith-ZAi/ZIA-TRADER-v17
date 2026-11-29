@@ -55,6 +55,10 @@ class Settings(BaseSettings):
     # existe como alvo, mas permanece indisponível até homologação auditada.
     CREDENTIAL_VAULT_BACKEND: str = os.getenv("CREDENTIAL_VAULT_BACKEND", "none")
     CREDENTIAL_VAULT_KMS_KEY_ID: Optional[str] = os.getenv("CREDENTIAL_VAULT_KMS_KEY_ID")
+    CREDENTIAL_VAULT_KMS_REGION: Optional[str] = os.getenv("CREDENTIAL_VAULT_KMS_REGION")
+    CREDENTIAL_VAULT_CACHE_TTL_SECONDS: float = float(
+        os.getenv("CREDENTIAL_VAULT_CACHE_TTL_SECONDS", "30")
+    )
     CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND: bool = (
         os.getenv("CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND", "false").lower() == "true"
     )

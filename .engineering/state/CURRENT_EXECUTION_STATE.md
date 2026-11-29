@@ -1,29 +1,29 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-29T18:00Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-29T18:22Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
-LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 iniciado
-LAST COMPLETED MODULE: `security/credential_vault.py` (interface fail-closed)
+LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado
+LAST COMPLETED MODULE: `security/envelope_vault.py` + `security/kms_client.py`
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
-LAST VERIFIED COMMIT: HEAD da branch após o push desta sessão
+LAST VERIFIED COMMIT: ver `git log -1` (unidade 8, AWS KMS)
 CURRENT BRANCH: `fix/ai-model-contracts`
-WORKING TREE STATUS: limpo após o commit de documentação
+WORKING TREE STATUS: limpo após o commit da unidade 8
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **460** · TESTS FAILED: 0 · TESTS XFAILED: **0** (xfail removido)
-TESTS BLOCKED: B1 dataset, B2 exchange, B3 KMS, B4 Redis, B5 Docker, B6 treino,
-B8-multi (ver `ENGINEERING_BLOCKERS.md`)
+TESTS PASSED: **470** · TESTS FAILED: 0 · TESTS XFAILED: **0**
+TESTS BLOCKED: B1 dataset, B2 exchange, B3 homologação (boto3/store durável),
+B4 Redis, B5 Docker, B6 treino, B8-multi (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
-CURRENT BLOCKER: **B3** — falta escolher o provedor KMS (AWS KMS, GCP KMS ou
-Vault Transit). A opção "arquivo cifrado com chave em env" está recusada.
-REMAINING DEPENDENCIES: decisão B3, dataset OHLCV (B1), credenciais (B2)
-NEXT IMPLEMENTATION UNIT: **B3 — `EnvelopeVault` + `KmsClient` com `FakeKms`**
-EXACT NEXT ACTION: criar `security/kms_client.py` (Protocol `KmsClient`,
-`FakeKms` determinístico com auditoria em memória) e `security/envelope_vault.py`
-(`EnvelopeVault(CredentialVault)` com AAD = `provider:name`, cache TTL curto,
-`rotate(ref)` e invalidação por versão); testes em
-`tests/test_envelope_vault.py` cobrindo: decrypt com AAD errado falha, cache
-expira, rotação invalida cache, segredo nunca em log/repr, `build_vault`
-retornando `EnvelopeVault` apenas quando houver `KmsClient` injetado.
+CURRENT BLOCKER: **B3 (parcial)** — provedor decidido (AWS KMS), `KmsClient` e
+`EnvelopeVault` implementados; falta `boto3` no lockfile, store durável,
+integração com `execution/` e homologação contra KMS real.
+REMAINING DEPENDENCIES: regeneração do lock com `boto3`, dataset OHLCV (B1),
+credenciais (B2), decisão de merge do PR #39
+NEXT IMPLEMENTATION UNIT: **B3-homologação** ou **B2** (credenciais), a critério
+do proprietário; o merge do PR #39 aguarda autorização explícita
+EXACT NEXT ACTION: aguardar decisão do proprietário entre (a) autorizar o squash
+merge do PR #39 (estratégia em `docs/ENGINEERING_MERGE_STRATEGY_PR39.md`),
+(b) adicionar `boto3` ao lock com regeneração validada, ou (c) iniciar B2.
+Nada deve ser iniciado sem essa escolha.
 
 ## Decisões registradas
 
@@ -31,15 +31,16 @@ retornando `EnvelopeVault` apenas quando houver `KmsClient` injetado.
   startup. Ver `docs/ENGINEERING_DECISION_B8_TENANCY.md`.
 - **B7**: advisory lock simétrico em `mark_rollback`; sem defeito reproduzível —
   defesa em profundidade, documentada como tal.
-- **B3**: interface fail-closed pronta; provedor pendente. Opções e desenho
-  mínimo em `docs/ENGINEERING_DECISION_B3_VAULT.md`.
+- **B3**: provedor **AWS KMS** escolhido; `KmsClient` + `EnvelopeVault`
+  implementados e fail-closed. Pendências de homologação em
+  `docs/ENGINEERING_DECISION_B3_VAULT.md`.
 
 ## RECOVERY INSTRUCTIONS
 
 1. `git clone https://github.com/Zenith-ZAi/ZIA-TRADER-v17.git && cd ZIA-TRADER-v17`
 2. `git checkout fix/ai-model-contracts && git pull`
 3. `bash scripts/sandbox/setup_environment.sh`
-4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 460 passed
+4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 470 passed
 5. Ler este arquivo + `ENGINEERING_PHASE_TRACKER.md`; retomar do
    `EXACT NEXT ACTION`.
 6. Não reconstruir módulos verificados; não descartar alterações não commitadas.

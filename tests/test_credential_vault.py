@@ -37,11 +37,11 @@ def test_default_backend_refuses_every_resolution(monkeypatch, tmp_path):
         vault.resolve(_REF)
 
 
-def test_kms_backend_stays_unavailable_until_homologated(monkeypatch, tmp_path):
+def test_generic_kms_backend_requires_explicit_aws_kms(monkeypatch, tmp_path):
     settings = _settings(monkeypatch, tmp_path, CREDENTIAL_VAULT_BACKEND="kms")
     vault = build_vault(settings)
     assert vault.status()["available"] is False
-    with pytest.raises(VaultUnavailable, match="KMS"):
+    with pytest.raises(VaultUnavailable, match="aws-kms"):
         vault.resolve(_REF)
 
 
