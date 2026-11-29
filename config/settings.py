@@ -51,6 +51,13 @@ class Settings(BaseSettings):
     # single-tenant por construção: um account_id por implantação. "multi" é
     # recusado no startup para impedir implantação insegura.
     TENANT_MODE: str = os.getenv("TENANT_MODE", "single")
+    # Cofre de credenciais (B3): default "none" recusa toda resolução. "kms"
+    # existe como alvo, mas permanece indisponível até homologação auditada.
+    CREDENTIAL_VAULT_BACKEND: str = os.getenv("CREDENTIAL_VAULT_BACKEND", "none")
+    CREDENTIAL_VAULT_KMS_KEY_ID: Optional[str] = os.getenv("CREDENTIAL_VAULT_KMS_KEY_ID")
+    CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND: bool = (
+        os.getenv("CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND", "false").lower() == "true"
+    )
     DEMO_USER_PASSWORD: str = Field(default=os.getenv("DEMO_USER_PASSWORD", ""), repr=False, exclude=True)
     DEMO_ADMIN_PASSWORD: str = Field(default=os.getenv("DEMO_ADMIN_PASSWORD", ""), repr=False, exclude=True)
     AUTH_MODE: str = os.getenv("AUTH_MODE", "demo")
