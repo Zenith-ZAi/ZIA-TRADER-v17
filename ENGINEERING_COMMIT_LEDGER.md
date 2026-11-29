@@ -71,3 +71,33 @@ migrado para header. Suíte completa: **444 passed, 1 warning**.
 
 **Contratos preservados:** nenhum gate, limiar, risco, sizing ou permissão de
 ordem alterado; live/autonomia/ensemble runtime seguem desabilitados.
+
+## Unidade 4 — 2026-11-29 — Prova negativa de isolamento cross-tenant (P0-3)
+
+**Arquivos:** `tests/test_tenant_isolation_api.py` (novo),
+`scripts/sandbox/setup_environment.sh` (compileall sem `.venv`), documentos de
+engenharia.
+
+**Objetivo:** provar por teste se um principal autenticado consegue ler/escrever
+dados de outro tenant nos endpoints de escrita.
+
+**Resultado — o gate NÃO passa, e isso é o achado:**
+
+- Passam (invariantes reais): escrita sem autenticação é 401 em `/order`,
+  `/core/sync`, `/market-data/collect` e `/trading/start`; o payload de `/order`
+  não altera `account_id` de `trading_engine`/`execution_engine`/`order_manager`
+  nem cria estado em conta estrangeira.
+- Falha (gap documentado): dois principais distintos leem a mesma conta. Teste
+  `test_two_principals_see_only_their_own_account` marcado
+  `xfail(strict=True)` — quando o isolamento existir, o XPASS obrigará revisão.
+- Causa raiz: `api/` não consome `core/client_scope.py`; `account_id` é
+  `"default_account"` fixo em `core/engine.py`, `execution/execution_engine.py`,
+  `execution/order_manager.py`, `execution/oco_manager.py`, `core/manager.py` e
+  `api/routers/operations.py`.
+
+**Decisão:** não improvisar isolamento sobre o caminho de ordens. Registrado
+como bloqueio **B8** com pré-requisito de arquitetura. Nenhum gate, limiar,
+risco ou permissão alterado.
+
+**Ambiente:** `scripts/sandbox/setup_environment.sh` reexecutado com EXIT 0
+(4/4 etapas, 119 pacotes compatíveis, PostgreSQL operante).

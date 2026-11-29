@@ -36,11 +36,20 @@ Legenda de status (não intercambiáveis): `IMPLEMENTED` · `TESTED` · `VERIFIE
    aceita `Authorization: Bearer`, recusa `?token=` por default (401 + close
    1008) e só permite com `WS_ALLOW_QUERY_TOKEN=true` explícito. 4 testes novos;
    suíte **444 passed**.
+7. **P0-3 executado e bloqueado (B8) — isolamento cross-tenant**: prova negativa
+   em `tests/test_tenant_isolation_api.py`. Escrita sem autenticação é 401 e o
+   payload de `/order` não troca a conta efetiva (invariantes que passam). A
+   propriedade de isolamento **não** existe: `api/` não consome
+   `core/client_scope.py` e todo o caminho usa `default_account` fixo; o teste
+   correspondente é `xfail(strict=True)`. Bloqueio B8 registrado em
+   `ENGINEERING_BLOCKERS.md` com pré-requisito de arquitetura.
 
 ## Próximas unidades (ordem recomendada)
 
 1. **P0 — Vault de credenciais com KMS** (hoje inexistente em `security/`).
-2. **P0 — Teste negativo cross-tenant** em endpoints de escrita.
+2. **P0 — Desbloquear B8**: decidir vínculo JWT → `PrincipalV1`/tenant e
+   propagar `account_id` pela cadeia de execução (ou declarar modo single-tenant
+   explícito e remover o `xfail`). Requer decisão do responsável.
 3. **P1 — Writer financeiro autoritativo** e reconciliação multi-ativo.
 4. **P2 — Observer contínuo e ponte multi-ativo.**
 5. **Fase 3** só com dataset autorizado + proveniência + timezone/gaps.

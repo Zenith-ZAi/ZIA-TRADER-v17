@@ -46,13 +46,28 @@ classificação abaixo cita a evidência usada.
 - Bloqueio: exige decisão de provedor KMS. Pode ser implementado com interface
   abstrata + backend local de teste, mantendo produção `BLOCKED`.
 
-### P0-3 · Isolamento de tenant/usuário — `COMPLETE_NOT_FULLY_VERIFIED`
+### P0-3 · Isolamento de tenant/usuário — `BLOCKED_BY_DEPENDENCY` (B8)
 
-- `core/client_scope.py` + `tests/test_client_scope.py`,
-  `tests/test_postgres_client_scope.py` (executado com PostgreSQL real nesta
-  sessão).
-- Falta: prova de isolamento em todas as consultas financeiras e teste negativo
-  cross-tenant em endpoints de escrita.
+Prova negativa executada em 2026-11-29 (`tests/test_tenant_isolation_api.py`):
+
+- **Vale hoje:** escrita sem autenticação é 401 (`/order`, `/core/sync`,
+  `/market-data/collect`, `/trading/start`); payload de `/order` **não** troca a
+  conta efetiva (`trading_engine`, `execution_engine` e `order_manager` seguem em
+  `default_account`; nenhuma posição/estado é criado na conta estrangeira
+  informada no payload).
+- **Não vale hoje:** dois principais distintos leem a **mesma** conta. O teste
+  `test_two_principals_see_only_their_own_account` é `xfail(strict=True)` e
+  falha exatamente por isso — evidência reproduzível do gap.
+- Causa raiz: `core/client_scope.py` existe e é fail-closed, mas **nenhum**
+  módulo de `api/` o consome; `account_id="default_account"` é fixo em
+  `core/engine.py`, `execution/execution_engine.py`, `execution/order_manager.py`,
+  `execution/oco_manager.py`, `core/manager.py` e `api/routers/operations.py`.
+- Pré-requisito exato para desbloquear: decisão de arquitetura sobre o vínculo
+  JWT → tenant/principal e propagação de `account_id` pela cadeia de execução.
+  Implementar isolamento sem isso exigiria inventar semântica de tenant e
+  tocaria caminho de ordem — proibido por política de gate.
+- Enquanto B8 estiver aberto, o sistema é **single-tenant por construção**;
+  habilitar múltiplos usuários com dados financeiros distintos é inseguro.
 
 ### P0-4 · Writer financeiro autoritativo — `PARTIALLY_IMPLEMENTED`
 

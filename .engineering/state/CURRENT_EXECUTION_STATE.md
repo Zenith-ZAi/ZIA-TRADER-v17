@@ -1,35 +1,39 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-29T17:12Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-29T17:43Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
-LAST COMPLETED PHASE: **6 (parcial, P0)** — WebSocket auth sem token em query
-LAST COMPLETED MODULE: `api/dependencies.py::authenticate_websocket`
+LAST COMPLETED PHASE: **6 (parcial, P0)** — prova negativa de isolamento cross-tenant
+LAST COMPLETED MODULE: `tests/test_tenant_isolation_api.py` (P0-3, gate executado)
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
-LAST VERIFIED COMMIT: ver `git log -3` na branch (HEAD após push desta sessão)
+LAST VERIFIED COMMIT: HEAD da branch após o push desta sessão
 CURRENT BRANCH: `fix/ai-model-contracts`
-WORKING TREE STATUS: limpo após o commit da unidade 3
+WORKING TREE STATUS: limpo após o commit da unidade 4
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **444** (suíte completa com PostgreSQL 16.15)
+TESTS PASSED: **446** (+2 invariantes de isolamento) · **1 xfailed** documentado
 TESTS FAILED: 0
-TESTS BLOCKED: dataset autorizado, exchange real, Redis, Docker (ver
-`ENGINEERING_BLOCKERS.md`)
+TESTS BLOCKED: B1 dataset, B2 exchange, B3 KMS, B4 Redis, B5 Docker, B6 treino,
+B8 isolamento cross-tenant (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
-CURRENT BLOCKER: nenhum para a próxima unidade; vault KMS depende de decisão de
-provedor (B3)
-REMAINING DEPENDENCIES: KMS (B3), dataset OHLCV (B1), credenciais de exchange (B2)
-NEXT IMPLEMENTATION UNIT: **P0-3 — prova negativa de isolamento cross-tenant em
-endpoints de escrita** (`core/client_scope.py`, `api/routers/*`)
-EXACT NEXT ACTION: adicionar `tests/test_client_scope_isolation.py` com dois
-tenants reais (SQLite + PostgreSQL via `TEST_DATABASE_URL`), provando que escrita
-e leitura cruzadas falham com 403/404 e que nenhuma linha vaza entre escopos;
-corrigir qualquer consulta que não aplique `client_scope`.
+CURRENT BLOCKER: **B8** — API não consome `core/client_scope.py`;
+`account_id="default_account"` fixo. Desbloquear exige decisão de arquitetura
+(JWT `iss`/`sub` → `PrincipalV1`/`TenantMembershipV1` + propagação de
+`account_id`), não código improvisado.
+REMAINING DEPENDENCIES: decisão B8/B3, dataset OHLCV (B1), credenciais (B2)
+NEXT IMPLEMENTATION UNIT: **B7 — simetria de lock no `mark_rollback`** (única
+unidade P1 independente e testável sem decisão externa)
+EXACT NEXT ACTION: em `learning/model_registry.py::mark_rollback`, adquirir
+`pg_advisory_xact_lock(hashtextextended(model_name))` **antes** dos row locks
+(como em `activate`), e adicionar em `tests/test_model_registry_concurrency.py`
+um teste que dispare `activate(candidate)` e `mark_rollback(active, backup)` em
+paralelo, provando que resta exatamente uma versão `active` e nenhuma
+`drift_hold` órfã.
 
 ## RECOVERY INSTRUCTIONS
 
 1. `git clone https://github.com/Zenith-ZAi/ZIA-TRADER-v17.git && cd ZIA-TRADER-v17`
 2. `git checkout fix/ai-model-contracts && git pull`
 3. `bash scripts/sandbox/setup_environment.sh`
-4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 444 passed
+4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 446 passed, 1 xfailed
 5. Ler este arquivo + `ENGINEERING_PHASE_TRACKER.md`; retomar do
    `EXACT NEXT ACTION`.
 6. Não reconstruir módulos verificados; não descartar alterações não commitadas.
@@ -43,3 +47,5 @@ corrigir qualquer consulta que não aplique `client_scope`.
 - Arquitetura `aarch64`: resultado local não substitui o CI `x86_64`.
 - WebSocket: credencial só via header `Authorization: Bearer`; `?token=` recusado
   por default (`WS_ALLOW_QUERY_TOKEN=true` é exceção de transição).
+- `xfail(strict=True)` em `test_two_principals_see_only_their_own_account` é
+  intencional: NÃO remover sem implementar B8.

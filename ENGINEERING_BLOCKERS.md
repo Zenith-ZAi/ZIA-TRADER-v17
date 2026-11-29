@@ -22,6 +22,7 @@ Registro de bloqueios reais, com o pré-requisito exato que falta. Atualizado
 | B5 | Docker ausente no Sandbox | Ambiente | Docker daemon | Build de imagem validado apenas no CI |
 | B6 | Treino pesado (LSTM/Transformer) | Recurso | VPS/GPU dedicada | Nenhum artefato neural aprovado |
 | B7 | `mark_rollback` sem advisory lock | Risco residual de código | Teste de estresse que reproduza inconsistência | Nenhuma inconsistência observada; monitorar |
+| B8 | **Isolamento cross-tenant nos endpoints de escrita** | Arquitetura | Mapear JWT (`iss`/`sub`) → `PrincipalV1`/`TenantMembershipV1` e propagar `account_id` por `ExecutionEngine`/`OrderManager`/`OCOManager`; decidir modo single-tenant explícito ou multi-tenant | Nenhum endpoint de `api/` consome `core/client_scope.py`; todo o caminho usa `account_id="default_account"` fixo. Qualquer usuário autenticado opera a mesma conta. `tests/test_tenant_isolation_api.py::test_two_principals_see_only_their_own_account` está `xfail(strict=True)` como prova documentada |
 
 ## Regras mantidas
 

@@ -25,7 +25,8 @@ uv pip sync --python .venv/bin/python --torch-backend cpu requirements.lock
 uv pip check
 
 echo "[3/4] compileall"
-python -m compileall -q .
+# Exclui .venv: as dependências de terceiros emitem SyntaxWarning que poluem o log.
+python -m compileall -q -x '(^|/)\.venv/' .
 
 if [[ "$SKIP_POSTGRES" == "1" ]]; then
   echo "[4/4] PostgreSQL ignorado por flag; integrações de banco ficarão SKIPPED"
