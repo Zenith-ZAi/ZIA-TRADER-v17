@@ -1,7 +1,7 @@
 # ENGINEERING_COMPLETION_AUDIT
 
 Auditoria de 2026-11-29 sobre `fix/ai-model-contracts` (baseline `581b9c6`),
-232 arquivos `.py`, 70 arquivos de teste, suíte **440 passed / 0 skipped / 1
+232 arquivos `.py`, 71 arquivos de teste, suíte **444 passed / 0 skipped / 1
 warning** com PostgreSQL 16.15 local.
 
 Regra aplicada: **existir arquivo não significa módulo completo**. Cada
@@ -11,29 +11,31 @@ classificação abaixo cita a evidência usada.
 
 | Status | Quantidade | Módulos |
 | --- | --- | --- |
-| `COMPLETE_VERIFIED` | 4 | features/schema, artifact bundle, registry transacional, gates de segurança de execução |
+| `COMPLETE_VERIFIED` | 5 | features/schema, artifact bundle, registry transacional, gates de segurança de execução, auth de WebSocket |
 | `COMPLETE_NOT_FULLY_VERIFIED` | 5 | API auth/RBAC, client scope, migrations, monitoring, equity ledger (audit-only) |
 | `PARTIALLY_IMPLEMENTED` | 4 | regime OOS, observer contínuo, reconciliação, adapters de exchange |
 | `MISSING` | 3 | vault KMS, ponte multi-ativo, writer financeiro autoritativo completo |
 | `BLOCKED_BY_DEPENDENCY` | 3 | treino OOS (dataset), LSTM/Transformer runtime (artefato aprovado), homologação de exchange (credenciais) |
-| `CRITICAL_SECURITY_GAP` | 1 | autenticação de WebSocket por token em query string |
+| `CRITICAL_SECURITY_GAP` | 0 | — (P0-1 resolvido em 2026-11-29) |
 | `REGRESSION_DETECTED` | 0 | nenhuma regressão observada |
 
 ## P0 — Segurança e integridade
 
-### P0-1 · WebSocket auth com token em query string — `CRITICAL_SECURITY_GAP`
+### P0-1 · WebSocket auth sem token em query string — `COMPLETE_VERIFIED`
 
-- Arquivo: `api/dependencies.py::authenticate_websocket` (linha 118), usado em
-  `api/routers/engines.py:38` (`/ws/dashboard`).
-- Funcionalidade existente: valida JWT, exige `sub`, exige role de trader.
-- Falha: **única** via de credencial é `?token=` na URL — vaza em logs de proxy,
-  histórico, Referer e telemetria; contraria o requisito explícito de não usar
-  query parameter.
-- Correção requerida: aceitar `Authorization: Bearer` no handshake; recusar
-  `?token=` por default (fail-closed), com opt-in explícito documentado.
-- Teste requerido: handshake com header aceito; `?token=` recusado; token
-  inválido/expirado recusado; role insuficiente recusado.
-- Ordem: **próxima unidade** (P0, independente de dados externos).
+- Arquivos: `api/dependencies.py::authenticate_websocket` (+ `_bearer_token`),
+  `api/routers/engines.py:38` (`/ws/dashboard`), `config/settings.py`
+  (`WS_ALLOW_QUERY_TOKEN`, default `false`).
+- Comportamento agora: credencial lida de `Authorization: Bearer <jwt>`;
+  `?token=` é **recusado por default** com 401 e fechamento 1008; a exceção de
+  compatibilidade exige `WS_ALLOW_QUERY_TOKEN=true` explícito.
+- Validação preservada: JWT verificado com `SECRET_KEY`/`ALGORITHM`, `sub`
+  obrigatório, role de trader exigida, conexão fechada com código 1008.
+- Evidência: `tests/test_websocket_auth.py` (4 casos: header aceito, query
+  recusada, ausência/header inválido/scheme errado recusados, opt-in explícito)
+  e `tests/test_api.py` migrado para header. Suíte: 444 passed.
+- Risco residual: clientes externos que ainda usam `?token=` precisam migrar
+  para o header; o opt-in existe apenas para transição auditada.
 
 ### P0-2 · Vault de credenciais com KMS — `MISSING`
 
@@ -122,7 +124,7 @@ determinística homologado. 6 vCPU/7 GiB não comportam treino; requer VPS.
 | 5 | Isolamento usuário/tenant | `COMPLETE_NOT_FULLY_VERIFIED` | ver P0-3 |
 | 6 | Vault KMS | `MISSING` | ver P0-2 |
 | 7 | Gateway de exchange homologado | `BLOCKED_BY_DEPENDENCY` | adapters existem; homologação exige credenciais e ambiente real |
-| 8 | WebSocket sem token em query | `CRITICAL_SECURITY_GAP` | ver P0-1 |
+| 8 | WebSocket sem token em query | `COMPLETE_VERIFIED` | ver P0-1 |
 
 ## Fase 7 — Integração
 
@@ -132,11 +134,10 @@ contratos de API, migrations, persistência de execução, reconexão de WS.
 
 ## Backlog priorizado
 
-1. **P0-1** WS auth por header (próxima unidade, independente).
-2. **P0-2** Vault com interface KMS + backend local, produção `BLOCKED`.
-3. **P0-3** Teste negativo cross-tenant em endpoints de escrita.
-4. **P0-4** Writer autoritativo + reconciliação.
-5. **P1** Observer contínuo com lease/retomada.
-6. **P1** Ponte multi-ativo sobre `client_scope` e ledger estáveis.
-7. **P2** Drift/monitoramento estendido.
-8. **Fase 3/5** somente com dataset autorizado e VPS de treino.
+1. **P0-2** Vault com interface KMS + backend local, produção `BLOCKED`.
+2. **P0-3** Teste negativo cross-tenant em endpoints de escrita.
+3. **P0-4** Writer autoritativo + reconciliação.
+4. **P1** Observer contínuo com lease/retomada.
+5. **P1** Ponte multi-ativo sobre `client_scope` e ledger estáveis.
+6. **P2** Drift/monitoramento estendido.
+7. **Fase 3/5** somente com dataset autorizado e VPS de treino.

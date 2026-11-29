@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     LIVE_KILL_SWITCH: bool = os.getenv("LIVE_KILL_SWITCH", "true").lower() == "true"
     NEURAL_MODELS_ENABLED: bool = os.getenv("NEURAL_MODELS_ENABLED", "false").lower() == "true"
     DEMO_AUTH_ENABLED: bool = os.getenv("DEMO_AUTH_ENABLED", "false").lower() == "true"
+    # Token de WebSocket em query string vaza em logs/proxies/histórico; por
+    # default só o header Authorization: Bearer é aceito (fail-closed).
+    WS_ALLOW_QUERY_TOKEN: bool = os.getenv("WS_ALLOW_QUERY_TOKEN", "false").lower() == "true"
     DEMO_USER_PASSWORD: str = Field(default=os.getenv("DEMO_USER_PASSWORD", ""), repr=False, exclude=True)
     DEMO_ADMIN_PASSWORD: str = Field(default=os.getenv("DEMO_ADMIN_PASSWORD", ""), repr=False, exclude=True)
     AUTH_MODE: str = os.getenv("AUTH_MODE", "demo")

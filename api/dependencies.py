@@ -115,10 +115,35 @@ async def get_trader_user(
     return current_user
 
 
+def _bearer_token(websocket: WebSocket) -> str | None:
+    """Extrai o token do header Authorization: Bearer do handshake."""
+    header = websocket.headers.get("authorization")
+    if not header:
+        return None
+    scheme, _, value = header.partition(" ")
+    if scheme.lower() != "bearer" or not value.strip():
+        return None
+    return value.strip()
+
+
 def authenticate_websocket(websocket: WebSocket) -> dict[str, Any]:
-    token = websocket.query_params.get("token")
+    """Autentica o handshake sem expor credenciais em query string.
+
+    A credencial deve vir no header `Authorization: Bearer <jwt>`. Token em
+    `?token=` vaza em logs de proxy, histórico e telemetria, portanto é
+    recusado por padrão; `WS_ALLOW_QUERY_TOKEN=true` é uma exceção explícita de
+    compatibilidade, nunca o caminho preferido.
+    """
     settings = websocket.app.state.settings
     unauthorized = HTTPException(status_code=401, detail="Token inválido")
+    query_token = websocket.query_params.get("token")
+    allow_query_token = bool(getattr(settings, "WS_ALLOW_QUERY_TOKEN", False))
+    if query_token and not allow_query_token:
+        raise HTTPException(
+            status_code=401,
+            detail="Token em query string não é aceito; use o header Authorization: Bearer",
+        )
+    token = _bearer_token(websocket) or (query_token if allow_query_token else None)
     if not token:
         raise HTTPException(status_code=401, detail="Token obrigatório")
     payload = verify_token(

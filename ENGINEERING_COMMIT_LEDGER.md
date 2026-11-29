@@ -51,3 +51,23 @@ testes determinísticos de corrida perdida (hook em `Session.flush`).
 
 **Contratos protegidos:** `artifact_sha256` inalterado; 3 parametrizações de
 bundle incompleto continuam passando; nenhum limiar/sinal/permissão tocado.
+
+## Unidade 3 — 2026-11-29 — WebSocket sem credencial em query string (P0)
+
+**Arquivos:** `api/dependencies.py`, `config/settings.py`,
+`tests/test_websocket_auth.py` (novo), `tests/test_api.py`.
+
+**Gap:** `authenticate_websocket` aceitava o JWT apenas via `?token=` na URL —
+credencial vaza em logs de proxy, histórico, Referer e telemetria.
+
+**Correção:** header `Authorization: Bearer` como única via default; `?token=`
+recusado com 401 e fechamento 1008; opt-in explícito via
+`WS_ALLOW_QUERY_TOKEN=true` (default `false`). Validação JWT, `sub` e role de
+trader preservadas.
+
+**Testes:** 4 casos novos (header aceito; query recusada; sem header/header
+inválido/scheme errado recusados; opt-in explícito aceito) + `tests/test_api.py`
+migrado para header. Suíte completa: **444 passed, 1 warning**.
+
+**Contratos preservados:** nenhum gate, limiar, risco, sizing ou permissão de
+ordem alterado; live/autonomia/ensemble runtime seguem desabilitados.

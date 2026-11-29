@@ -32,12 +32,15 @@ Legenda de status (não intercambiáveis): `IMPLEMENTED` · `TESTED` · `VERIFIE
 5. **Correção de defeito real**: `register()` vazava `IntegrityError` bruto na
    corrida perdida; agora devolve a linha vencedora (hashes iguais) ou
    `ValueError` determinístico (hashes diferentes), sem duplicar métricas.
+6. **P0-1 resolvido — WebSocket sem token em query**: `authenticate_websocket`
+   aceita `Authorization: Bearer`, recusa `?token=` por default (401 + close
+   1008) e só permite com `WS_ALLOW_QUERY_TOKEN=true` explícito. 4 testes novos;
+   suíte **444 passed**.
 
 ## Próximas unidades (ordem recomendada)
 
-1. **P0 — WebSocket auth sem token em query** (`api/dependencies.py`): aceitar
-   `Authorization: Bearer`, recusar `?token=` por default (fail-closed).
-2. **P1 — Vault de credenciais com KMS** (hoje inexistente em `security/`).
+1. **P0 — Vault de credenciais com KMS** (hoje inexistente em `security/`).
+2. **P0 — Teste negativo cross-tenant** em endpoints de escrita.
 3. **P1 — Writer financeiro autoritativo** e reconciliação multi-ativo.
 4. **P2 — Observer contínuo e ponte multi-ativo.**
 5. **Fase 3** só com dataset autorizado + proveniência + timezone/gaps.
