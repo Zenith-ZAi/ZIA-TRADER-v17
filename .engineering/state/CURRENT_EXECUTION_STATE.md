@@ -5,7 +5,8 @@ Atualizado: **2026-11-29T18:22Z** · Sessão: Sandbox Manus (`sandbox:root`)
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado
 LAST COMPLETED MODULE: `security/envelope_vault.py` + `security/kms_client.py`
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
-LAST VERIFIED COMMIT: ver `git log -1` (unidade 8, AWS KMS)
+LAST VERIFIED COMMIT: `4ae8184` (unidade 8, AWS KMS) — CI verde: test 1m18s,
+container 1m22s, CodeRabbit skipping; `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`
 CURRENT BRANCH: `fix/ai-model-contracts`
 WORKING TREE STATUS: limpo após o commit da unidade 8
 MODIFIED FILES: nenhum pendente
