@@ -78,6 +78,14 @@ def production_configuration_errors(config: Any) -> list[str]:
 
 def validate_startup_configuration(config: Any) -> None:
     """Fail closed before initializing DB, providers, or engine tasks."""
+    tenant_mode = str(getattr(config, "TENANT_MODE", "single")).strip().lower()
+    if tenant_mode != "single":
+        # B8: sem isolamento cross-tenant, aceitar multi-tenant significaria que
+        # qualquer principal autenticado operaria a mesma conta financeira.
+        raise RuntimeError(
+            "TENANT_MODE diferente de single bloqueado: isolamento multi-tenant não "
+            "implementado (bloqueio B8); use uma implantação por tenant"
+        )
     if bool(getattr(config, "AUTO_START_ENGINES", False)) and requires_live_authorization(config):
         raise RuntimeError("autostart live bloqueado: rearm durável ainda não homologado")
     errors = production_configuration_errors(config)

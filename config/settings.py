@@ -47,6 +47,10 @@ class Settings(BaseSettings):
     # Token de WebSocket em query string vaza em logs/proxies/histórico; por
     # default só o header Authorization: Bearer é aceito (fail-closed).
     WS_ALLOW_QUERY_TOKEN: bool = os.getenv("WS_ALLOW_QUERY_TOKEN", "false").lower() == "true"
+    # Isolamento multi-tenant não está implementado (bloqueio B8). O sistema é
+    # single-tenant por construção: um account_id por implantação. "multi" é
+    # recusado no startup para impedir implantação insegura.
+    TENANT_MODE: str = os.getenv("TENANT_MODE", "single")
     DEMO_USER_PASSWORD: str = Field(default=os.getenv("DEMO_USER_PASSWORD", ""), repr=False, exclude=True)
     DEMO_ADMIN_PASSWORD: str = Field(default=os.getenv("DEMO_ADMIN_PASSWORD", ""), repr=False, exclude=True)
     AUTH_MODE: str = os.getenv("AUTH_MODE", "demo")
@@ -394,6 +398,17 @@ class Settings(BaseSettings):
                 raise ValueError("provider keyed duplicado")
             seen.add(name)
             normalized.append(name)
+        return normalized
+
+    @field_validator("TENANT_MODE")
+    @classmethod
+    def _validate_tenant_mode(cls, value: str) -> str:
+        normalized = str(value).strip().lower()
+        if normalized != "single":
+            raise ValueError(
+                "TENANT_MODE=multi recusado: isolamento multi-tenant não implementado "
+                "(bloqueio B8); a implantação é single-tenant com um account_id"
+            )
         return normalized
 
     # Built-in pydantic-settings sources: explicit kwargs > environment > _env_file/.env

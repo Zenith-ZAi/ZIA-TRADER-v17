@@ -5,15 +5,18 @@ fail-closed no nível de repositório, mas **nenhum** endpoint de `api/` consome
 esse módulo; todo o caminho de execução usa `account_id="default_account"`
 fixo (`core/engine.py`, `execution/order_manager.py`, `api/routers/operations.py`).
 
-Este arquivo fixa três invariantes:
+Decisão de 2026-11-29 (B8): o produto é **single-tenant explícito**. Um
+`account_id` por implantação; `TENANT_MODE=multi` é recusado no startup porque
+o vínculo JWT → tenant não existe. Este arquivo fixa quatro invariantes:
 
 1. Escrita sem autenticação é recusada (401) — vale hoje.
 2. O payload de `/order` **não** pode escolher outra conta/tenant — vale hoje e
    protege contra a introdução de escalada por campo de payload.
-3. Dois principais distintos deveriam ver apenas a própria conta — **não vale
-   hoje**; o teste é `xfail(strict=True)` para documentar o gap B8 sem fingir
-   aprovação. Quando o isolamento for implementado, o teste passará e o `strict`
-   obrigará a removê-lo da lista de falhas esperadas.
+3. `TENANT_MODE` diferente de `single` é recusado antes do startup (Settings e
+   `validate_startup_configuration`), impedindo implantação multi-tenant
+   insegura enquanto o isolamento não existir.
+4. Em single-tenant, todos os principais autenticados compartilham a conta da
+   implantação — comportamento documentado, não acidente.
 """
 from __future__ import annotations
 
@@ -47,7 +50,18 @@ def _login(client: TestClient, username: str, password: str) -> dict[str, str]:
 def _seed_account(db_manager, account_id: str, initial_capital: float) -> None:
     session = db_manager.SessionLocal()
     try:
-        session.add(AccountState(account_id=account_id, balance=initial_capital, initial_capital=initial_capital))
+        existing = session.query(AccountState).filter(AccountState.account_id == account_id).first()
+        if existing is None:
+            session.add(
+                AccountState(
+                    account_id=account_id,
+                    balance=initial_capital,
+                    initial_capital=initial_capital,
+                )
+            )
+        else:
+            existing.balance = initial_capital
+            existing.initial_capital = initial_capital
         session.commit()
     finally:
         session.close()
@@ -93,16 +107,37 @@ def test_order_payload_cannot_select_a_foreign_account(monkeypatch, tmp_path):
         assert db_manager.get_account_state("tenant-b-account") is None
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="B8: API não aplica client_scope; todo usuário lê account_id='default_account'",
-)
-def test_two_principals_see_only_their_own_account(monkeypatch, tmp_path):
+def test_multi_tenant_mode_is_refused_before_startup():
+    """B8: multi-tenant é recusado; a implantação é single-tenant por contrato."""
+    from types import SimpleNamespace
+
+    from config.startup_validation import validate_startup_configuration
+
+    for value in ("multi", "MULTI", "shared"):
+        with pytest.raises(RuntimeError, match="B8"):
+            validate_startup_configuration(SimpleNamespace(TENANT_MODE=value))
+
+
+def test_settings_reject_multi_tenant_mode(monkeypatch, tmp_path):
+    from pydantic import ValidationError
+
+    monkeypatch.setenv("TENANT_MODE", "multi")
+    with pytest.raises(ValidationError, match="TENANT_MODE"):
+        Settings(_env_file=None)
+
+
+def test_single_tenant_contract_shares_deployment_account(monkeypatch, tmp_path):
+    """Contrato explícito de B8: um tenant por implantação.
+
+    Em modo single-tenant todos os principais autenticados operam a mesma conta
+    da implantação (RBAC continua valendo). Isso é seguro apenas com um tenant
+    por deployment; `TENANT_MODE=multi` é recusado no startup.
+    """
     app = _app(monkeypatch, tmp_path)
+    assert app.state.settings.TENANT_MODE == "single"
     with TestClient(app) as client:
         db_manager = app.state.runtime.db_manager
-        _seed_account(db_manager, "tenant-a-account", 100.0)
-        _seed_account(db_manager, "tenant-b-account", 900.0)
+        _seed_account(db_manager, "default_account", 100.0)
 
         admin_headers = _login(client, "admin", _ADMIN_PASSWORD)
         user_headers = _login(client, "user", _USER_PASSWORD)
@@ -112,6 +147,6 @@ def test_two_principals_see_only_their_own_account(monkeypatch, tmp_path):
         assert admin_status.status_code == 200, admin_status.text
         assert user_status.status_code == 200, user_status.text
 
-        # Propriedade desejada: cada principal vê apenas o capital da própria conta.
+        # Documentado e intencional em single-tenant: a mesma conta é servida.
         assert admin_status.json()["initial_capital"] == 100.0
-        assert user_status.json()["initial_capital"] == 900.0
+        assert user_status.json()["initial_capital"] == 100.0
