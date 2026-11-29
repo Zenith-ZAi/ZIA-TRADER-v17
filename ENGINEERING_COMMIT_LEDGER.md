@@ -101,3 +101,48 @@ risco ou permissão alterado.
 
 **Ambiente:** `scripts/sandbox/setup_environment.sh` reexecutado com EXIT 0
 (4/4 etapas, 119 pacotes compatíveis, PostgreSQL operante).
+
+## Unidade 5 — 2026-11-29 — Decisão B8: single-tenant explícito
+
+**Arquivos:** `config/settings.py` (`TENANT_MODE`), `config/startup_validation.py`,
+`tests/test_tenant_isolation_api.py`, `docs/ENGINEERING_DECISION_B8_TENANCY.md`.
+
+**Decisão:** uma implantação por tenant. `TENANT_MODE` aceita apenas `single`;
+`multi`/`shared` falham na validação de Settings e em
+`validate_startup_configuration` (defesa em profundidade). O contrato de conta
+compartilhada em single-tenant fica documentado e testado; o `xfail` anterior foi
+removido, então a suíte não tem mais falha esperada.
+
+**Por que não multi-tenant agora:** o motor híbrido (regras + ML) converge em um
+único `OrderManager`/`ExecutionEngine`/`RiskGuard`/`EquityLedger`; introduzir
+dimensão de tenant exigiria provisionamento, backfill de posições/ledger e
+contrato de risco por tenant. Fazer isso por conveniência arriscaria misturar
+P&L entre tenants — o dano que o isolamento deve evitar.
+
+## Unidade 6 — 2026-11-29 — B7: simetria de lock no `mark_rollback`
+
+**Arquivos:** `learning/model_registry.py`, `tests/test_model_registry_concurrency.py`.
+
+**Mudança:** `mark_rollback` passa a adquirir `pg_advisory_xact_lock` na mesma
+ordem de `activate` (linha → advisory). Teste novo dispara `activate(candidate)`
+e `mark_rollback(active, backup)` em paralelo e exige exatamente uma versão
+`active`, sem estado órfão.
+
+**Honestidade técnica:** o teste **passa também sem a mudança** — os row locks já
+serializam o caso. Não há defeito reproduzível; a mudança é defesa em
+profundidade e consistência de ordem de aquisição, registrada como tal (não como
+correção de bug).
+
+## Unidade 7 — 2026-11-29 — B3: interface de cofre fail-closed
+
+**Arquivos:** `security/credential_vault.py` (novo), `config/settings.py`
+(`CREDENTIAL_VAULT_*`), `tests/test_credential_vault.py` (novo).
+
+**Escopo entregue:** contrato `CredentialVault`/`CredentialRef`, erros sem valor
+de segredo, `UnavailableVault` (default), `InMemoryVault` (somente teste, com
+opt-in explícito e proibido em produção/staging) e `build_vault` fail-closed para
+`none`, `kms` e backend desconhecido.
+
+**Não entregue (B3 aberto):** backend KMS real, envelope encryption, rotação,
+auditoria de acesso e integração com `execution/`. Credenciais de exchange
+continuam vindo de Settings/env; nenhuma delas foi movida ou logada.

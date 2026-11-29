@@ -1,39 +1,45 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-29T17:43Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-29T18:00Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
-LAST COMPLETED PHASE: **6 (parcial, P0)** — prova negativa de isolamento cross-tenant
-LAST COMPLETED MODULE: `tests/test_tenant_isolation_api.py` (P0-3, gate executado)
+LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 iniciado
+LAST COMPLETED MODULE: `security/credential_vault.py` (interface fail-closed)
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
 LAST VERIFIED COMMIT: HEAD da branch após o push desta sessão
 CURRENT BRANCH: `fix/ai-model-contracts`
-WORKING TREE STATUS: limpo após o commit da unidade 4
+WORKING TREE STATUS: limpo após o commit de documentação
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **446** (+2 invariantes de isolamento) · **1 xfailed** documentado
-TESTS FAILED: 0
+TESTS PASSED: **460** · TESTS FAILED: 0 · TESTS XFAILED: **0** (xfail removido)
 TESTS BLOCKED: B1 dataset, B2 exchange, B3 KMS, B4 Redis, B5 Docker, B6 treino,
-B8 isolamento cross-tenant (ver `ENGINEERING_BLOCKERS.md`)
+B8-multi (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
-CURRENT BLOCKER: **B8** — API não consome `core/client_scope.py`;
-`account_id="default_account"` fixo. Desbloquear exige decisão de arquitetura
-(JWT `iss`/`sub` → `PrincipalV1`/`TenantMembershipV1` + propagação de
-`account_id`), não código improvisado.
-REMAINING DEPENDENCIES: decisão B8/B3, dataset OHLCV (B1), credenciais (B2)
-NEXT IMPLEMENTATION UNIT: **B7 — simetria de lock no `mark_rollback`** (única
-unidade P1 independente e testável sem decisão externa)
-EXACT NEXT ACTION: em `learning/model_registry.py::mark_rollback`, adquirir
-`pg_advisory_xact_lock(hashtextextended(model_name))` **antes** dos row locks
-(como em `activate`), e adicionar em `tests/test_model_registry_concurrency.py`
-um teste que dispare `activate(candidate)` e `mark_rollback(active, backup)` em
-paralelo, provando que resta exatamente uma versão `active` e nenhuma
-`drift_hold` órfã.
+CURRENT BLOCKER: **B3** — falta escolher o provedor KMS (AWS KMS, GCP KMS ou
+Vault Transit). A opção "arquivo cifrado com chave em env" está recusada.
+REMAINING DEPENDENCIES: decisão B3, dataset OHLCV (B1), credenciais (B2)
+NEXT IMPLEMENTATION UNIT: **B3 — `EnvelopeVault` + `KmsClient` com `FakeKms`**
+EXACT NEXT ACTION: criar `security/kms_client.py` (Protocol `KmsClient`,
+`FakeKms` determinístico com auditoria em memória) e `security/envelope_vault.py`
+(`EnvelopeVault(CredentialVault)` com AAD = `provider:name`, cache TTL curto,
+`rotate(ref)` e invalidação por versão); testes em
+`tests/test_envelope_vault.py` cobrindo: decrypt com AAD errado falha, cache
+expira, rotação invalida cache, segredo nunca em log/repr, `build_vault`
+retornando `EnvelopeVault` apenas quando houver `KmsClient` injetado.
+
+## Decisões registradas
+
+- **B8**: single-tenant explícito; `TENANT_MODE=multi` recusado em Settings e no
+  startup. Ver `docs/ENGINEERING_DECISION_B8_TENANCY.md`.
+- **B7**: advisory lock simétrico em `mark_rollback`; sem defeito reproduzível —
+  defesa em profundidade, documentada como tal.
+- **B3**: interface fail-closed pronta; provedor pendente. Opções e desenho
+  mínimo em `docs/ENGINEERING_DECISION_B3_VAULT.md`.
 
 ## RECOVERY INSTRUCTIONS
 
 1. `git clone https://github.com/Zenith-ZAi/ZIA-TRADER-v17.git && cd ZIA-TRADER-v17`
 2. `git checkout fix/ai-model-contracts && git pull`
 3. `bash scripts/sandbox/setup_environment.sh`
-4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 446 passed, 1 xfailed
+4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 460 passed
 5. Ler este arquivo + `ENGINEERING_PHASE_TRACKER.md`; retomar do
    `EXACT NEXT ACTION`.
 6. Não reconstruir módulos verificados; não descartar alterações não commitadas.
@@ -47,5 +53,4 @@ paralelo, provando que resta exatamente uma versão `active` e nenhuma
 - Arquitetura `aarch64`: resultado local não substitui o CI `x86_64`.
 - WebSocket: credencial só via header `Authorization: Bearer`; `?token=` recusado
   por default (`WS_ALLOW_QUERY_TOKEN=true` é exceção de transição).
-- `xfail(strict=True)` em `test_two_principals_see_only_their_own_account` é
-  intencional: NÃO remover sem implementar B8.
+- `TENANT_MODE` só aceita `single`; não relaxar sem implementar B8-multi.

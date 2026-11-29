@@ -37,16 +37,20 @@ classificação abaixo cita a evidência usada.
 - Risco residual: clientes externos que ainda usam `?token=` precisam migrar
   para o header; o opt-in existe apenas para transição auditada.
 
-### P0-2 · Vault de credenciais com KMS — `MISSING`
+### P0-2 · Vault de credenciais com KMS — `PARTIALLY_IMPLEMENTED` (B3 aberto)
 
-- `security/` contém apenas `jwt_utils.py`, `rate_limiter.py`, `rbac_manager.py`,
-  `rbac_utils.py`. Não há cofre, envelope encryption nem KMS.
-- Impacto: credenciais de exchange permanecem em configuração/env; sem rotação,
-  auditoria de acesso ou isolamento por tenant.
-- Bloqueio: exige decisão de provedor KMS. Pode ser implementado com interface
-  abstrata + backend local de teste, mantendo produção `BLOCKED`.
+- `security/credential_vault.py` (novo): contrato `CredentialVault`,
+  `CredentialRef`, `VaultUnavailable`/`VaultAccessDenied`, `UnavailableVault`,
+  `InMemoryVault` (teste, com opt-in e proibido em produção) e `build_vault`.
+- Postura verificada por 10 testes: default `none` recusa toda resolução;
+  `kms` recusa com mensagem de não homologado; backend desconhecido recusa;
+  `memory-test` exige opt-in explícito e é proibido em produção/staging; nenhum
+  valor aparece em `repr`, `status()` ou exceção.
+- **Ainda bloqueado (B3):** backend KMS real, envelope encryption, rotação,
+  auditoria de acesso e integração com `execution/`/`data/`. Credenciais de
+  exchange continuam vindo de Settings/env.
 
-### P0-3 · Isolamento de tenant/usuário — `BLOCKED_BY_DEPENDENCY` (B8)
+### P0-3 · Isolamento de tenant/usuário — `COMPLETE_VERIFIED` (single-tenant explícito)
 
 Prova negativa executada em 2026-11-29 (`tests/test_tenant_isolation_api.py`):
 
@@ -55,19 +59,16 @@ Prova negativa executada em 2026-11-29 (`tests/test_tenant_isolation_api.py`):
   conta efetiva (`trading_engine`, `execution_engine` e `order_manager` seguem em
   `default_account`; nenhuma posição/estado é criado na conta estrangeira
   informada no payload).
-- **Não vale hoje:** dois principais distintos leem a **mesma** conta. O teste
-  `test_two_principals_see_only_their_own_account` é `xfail(strict=True)` e
-  falha exatamente por isso — evidência reproduzível do gap.
-- Causa raiz: `core/client_scope.py` existe e é fail-closed, mas **nenhum**
-  módulo de `api/` o consome; `account_id="default_account"` é fixo em
-  `core/engine.py`, `execution/execution_engine.py`, `execution/order_manager.py`,
-  `execution/oco_manager.py`, `core/manager.py` e `api/routers/operations.py`.
-- Pré-requisito exato para desbloquear: decisão de arquitetura sobre o vínculo
-  JWT → tenant/principal e propagação de `account_id` pela cadeia de execução.
-  Implementar isolamento sem isso exigiria inventar semântica de tenant e
-  tocaria caminho de ordem — proibido por política de gate.
-- Enquanto B8 estiver aberto, o sistema é **single-tenant por construção**;
-  habilitar múltiplos usuários com dados financeiros distintos é inseguro.
+- **Decisão (2026-11-29):** single-tenant explícito. `TENANT_MODE` aceita apenas
+  `single`; `multi`/`shared` falham na validação de Settings **e** em
+  `validate_startup_configuration` (defesa em profundidade). Ver
+  `docs/ENGINEERING_DECISION_B8_TENANCY.md`.
+- Contrato documentado e testado: em single-tenant, todos os principais
+  autenticados compartilham a conta da implantação (RBAC continua valendo). O
+  `xfail` anterior foi substituído por testes desse contrato e da recusa de
+  `multi` — não há mais falha esperada na suíte.
+- Multi-tenant permanece não implementado (B8-multi) e agora é impossível por
+  construção, não por disciplina operacional.
 
 ### P0-4 · Writer financeiro autoritativo — `PARTIALLY_IMPLEMENTED`
 

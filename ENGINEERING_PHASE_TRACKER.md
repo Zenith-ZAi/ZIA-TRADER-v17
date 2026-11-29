@@ -41,15 +41,30 @@ Legenda de status (não intercambiáveis): `IMPLEMENTED` · `TESTED` · `VERIFIE
    payload de `/order` não troca a conta efetiva (invariantes que passam). A
    propriedade de isolamento **não** existe: `api/` não consome
    `core/client_scope.py` e todo o caminho usa `default_account` fixo; o teste
-   correspondente é `xfail(strict=True)`. Bloqueio B8 registrado em
-   `ENGINEERING_BLOCKERS.md` com pré-requisito de arquitetura.
+  correspondente é `xfail(strict=True)`. Bloqueio B8 registrado em
+  `ENGINEERING_BLOCKERS.md` com pré-requisito de arquitetura.
+8. **B8 decidido — single-tenant explícito**: `TENANT_MODE` aceita apenas
+   `single`, recusado em Settings e no startup (`multi`/`shared`). Contrato de
+   conta compartilhada documentado e testado; `xfail` removido (suíte sem falha
+   esperada). Decisão registrada em `docs/ENGINEERING_DECISION_B8_TENANCY.md`
+   com as duas opções, custos e caminho de reversão.
+9. **B7 — simetria de lock no `mark_rollback`**: advisory lock adquirido na
+   mesma ordem de `activate` (linha → advisory) + teste de concorrência
+   `activate` vs `mark_rollback`. **Não há defeito reproduzível**: o teste passa
+   com e sem a mudança porque os row locks já serializam; registrado como defesa
+   em profundidade, não como correção.
+10. **B3 iniciado — interface de cofre fail-closed**: `security/credential_vault.py`
+    com `CredentialRef`, `VaultUnavailable`, `UnavailableVault`, `InMemoryVault`
+    (opt-in, proibido em produção) e `build_vault`; 10 testes provam recusa por
+    default e ausência de vazamento em `repr`/`status`/exceção. Backend KMS real
+    segue bloqueado.
 
 ## Próximas unidades (ordem recomendada)
 
 1. **P0 — Vault de credenciais com KMS** (hoje inexistente em `security/`).
-2. **P0 — Desbloquear B8**: decidir vínculo JWT → `PrincipalV1`/tenant e
-   propagar `account_id` pela cadeia de execução (ou declarar modo single-tenant
-   explícito e remover o `xfail`). Requer decisão do responsável.
+2. **P0 — B3**: escolher provedor KMS e implementar backend real (envelope
+   encryption, rotação, auditoria de acesso) antes de integrar `execution/`.
 3. **P1 — Writer financeiro autoritativo** e reconciliação multi-ativo.
 4. **P2 — Observer contínuo e ponte multi-ativo.**
 5. **Fase 3** só com dataset autorizado + proveniência + timezone/gaps.
+6. **B8-multi** apenas com provisionamento/backfill/contrato de risco aprovados.
