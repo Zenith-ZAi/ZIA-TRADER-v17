@@ -46,3 +46,8 @@ checkpoints/
 .DS_Store
 .vscode/
 .idea/
+
+# Engenharia: logs e temporários não versionados
+.engineering/logs/
+.engineering/temporary/
+.engineering/experiments/
