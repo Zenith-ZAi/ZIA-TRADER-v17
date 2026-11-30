@@ -44,6 +44,35 @@ class Settings(BaseSettings):
     LIVE_KILL_SWITCH: bool = os.getenv("LIVE_KILL_SWITCH", "true").lower() == "true"
     NEURAL_MODELS_ENABLED: bool = os.getenv("NEURAL_MODELS_ENABLED", "false").lower() == "true"
     DEMO_AUTH_ENABLED: bool = os.getenv("DEMO_AUTH_ENABLED", "false").lower() == "true"
+    # Token de WebSocket em query string vaza em logs/proxies/histórico; por
+    # default só o header Authorization: Bearer é aceito (fail-closed).
+    WS_ALLOW_QUERY_TOKEN: bool = os.getenv("WS_ALLOW_QUERY_TOKEN", "false").lower() == "true"
+    # Isolamento multi-tenant não está implementado (bloqueio B8). O sistema é
+    # single-tenant por construção: um account_id por implantação. "multi" é
+    # recusado no startup para impedir implantação insegura.
+    TENANT_MODE: str = os.getenv("TENANT_MODE", "single")
+    # Cofre de credenciais (B3): default "none" recusa toda resolução. "kms"
+    # existe como alvo, mas permanece indisponível até homologação auditada.
+    CREDENTIAL_VAULT_BACKEND: str = os.getenv("CREDENTIAL_VAULT_BACKEND", "none")
+    CREDENTIAL_VAULT_KMS_KEY_ID: Optional[str] = os.getenv("CREDENTIAL_VAULT_KMS_KEY_ID")
+    CREDENTIAL_VAULT_KMS_REGION: Optional[str] = os.getenv("CREDENTIAL_VAULT_KMS_REGION")
+    CREDENTIAL_VAULT_CACHE_TTL_SECONDS: float = float(
+        os.getenv("CREDENTIAL_VAULT_CACHE_TTL_SECONDS", "30")
+    )
+    # Persistência do ciphertext (B3). "database" grava em
+    # credential_ciphertext_v1 e é o único backend aceito em produção/staging;
+    # "memory" existe para testes e é recusado fora de desenvolvimento.
+    CREDENTIAL_VAULT_STORE_BACKEND: str = os.getenv(
+        "CREDENTIAL_VAULT_STORE_BACKEND", "database"
+    )
+    # Credencial de exchange (B2): "auto" usa o cofre quando configurado e só
+    # aceita ambiente em desenvolvimento; "vault" exige cofre; "environment" é
+    # recusado em produção/staging.
+    EXCHANGE_CREDENTIAL_SOURCE: str = os.getenv("EXCHANGE_CREDENTIAL_SOURCE", "auto")
+    EXCHANGE_CREDENTIAL_PROVIDER: str = os.getenv("EXCHANGE_CREDENTIAL_PROVIDER", "binance")
+    CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND: bool = (
+        os.getenv("CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND", "false").lower() == "true"
+    )
     DEMO_USER_PASSWORD: str = Field(default=os.getenv("DEMO_USER_PASSWORD", ""), repr=False, exclude=True)
     DEMO_ADMIN_PASSWORD: str = Field(default=os.getenv("DEMO_ADMIN_PASSWORD", ""), repr=False, exclude=True)
     AUTH_MODE: str = os.getenv("AUTH_MODE", "demo")
@@ -391,6 +420,17 @@ class Settings(BaseSettings):
                 raise ValueError("provider keyed duplicado")
             seen.add(name)
             normalized.append(name)
+        return normalized
+
+    @field_validator("TENANT_MODE")
+    @classmethod
+    def _validate_tenant_mode(cls, value: str) -> str:
+        normalized = str(value).strip().lower()
+        if normalized != "single":
+            raise ValueError(
+                "TENANT_MODE=multi recusado: isolamento multi-tenant não implementado "
+                "(bloqueio B8); a implantação é single-tenant com um account_id"
+            )
         return normalized
 
     # Built-in pydantic-settings sources: explicit kwargs > environment > _env_file/.env

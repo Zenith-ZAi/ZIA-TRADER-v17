@@ -1,0 +1,232 @@
+# ENGINEERING_COMMIT_LEDGER
+
+Registro de commits por unidade lógica validada. SHA preenchido após o push.
+
+## Baseline herdado
+
+| SHA | Escopo | Testes |
+| --- | --- | --- |
+| `a77d96f` | `test: configure pytest import path` | infra de descoberta |
+| `581b9c6` | `fix: harden model feature and artifact contracts` (RSI, schema `v2`, bundle fail-closed, regime OHLC) | 435 passed com PostgreSQL local |
+
+PR [#39](https://github.com/Zenith-ZAi/ZIA-TRADER-v17/pull/39) — `OPEN`,
+`MERGEABLE`, base `master` `360073b`.
+
+## Unidade 1 — 2026-11-29 — Harness de sandbox e estado persistente
+
+**Escopo:** `scripts/sandbox/setup_environment.sh`, `scripts/sandbox/run_tests.sh`,
+`scripts/sandbox/checkpoint.py`, `.engineering/` (state/checkpoints/logs),
+`SANDBOX_ENVIRONMENT_REPORT.md`, `ENGINEERING_PHASE_TRACKER.md`,
+`ENGINEERING_PROTECTED_BASELINE.md`, `ENGINEERING_COMPLETION_AUDIT.md`,
+`ENGINEERING_DEPENDENCY_MAP.md`, `ENGINEERING_BLOCKERS.md`, este ledger.
+
+**Por que:** cada sessão do Sandbox era reconstruída do zero, consumindo tokens
+em redescoberta. O harness torna o ambiente reproduzível em um comando e o
+estado auditável no Git.
+
+**Validação:** `setup_environment.sh` executado (venv + `uv pip sync` + `uv pip
+check` 119 pacotes + PostgreSQL); `run_tests.sh regression` executado;
+`checkpoint.py` gerou checkpoint com hashes de arquivos protegidos.
+
+## Unidade 2 — 2026-11-29 — Concorrência e idempotência do registry
+
+**Arquivos:** `learning/model_registry.py`,
+`tests/test_model_registry_concurrency.py`.
+
+**Defeito:** na corrida entre dois `register()` da mesma versão, o perdedor
+recebia `IntegrityError` cru (`duplicate key value violates unique constraint
+"model_registry_version_key"`), vazando detalhe de schema e quebrando a
+idempotência esperada.
+
+**Correção:** captura `IntegrityError`, faz rollback e reconsulta a versão:
+hashes iguais ⇒ devolve a linha vencedora (idempotente, sem duplicar métricas);
+hashes diferentes ⇒ `ValueError("versão já registrada com hashes diferentes")`.
+Se a linha não existir, re-levanta (fail-closed).
+
+**Testes:** 5 casos contra PostgreSQL real — ativação concorrente com uma única
+`active`, registro idêntico concorrente idempotente, conflito de hash, e dois
+testes determinísticos de corrida perdida (hook em `Session.flush`).
+
+**Regressão:** suíte completa **440 passed, 1 warning** (era 435).
+
+**Contratos protegidos:** `artifact_sha256` inalterado; 3 parametrizações de
+bundle incompleto continuam passando; nenhum limiar/sinal/permissão tocado.
+
+## Unidade 3 — 2026-11-29 — WebSocket sem credencial em query string (P0)
+
+**Arquivos:** `api/dependencies.py`, `config/settings.py`,
+`tests/test_websocket_auth.py` (novo), `tests/test_api.py`.
+
+**Gap:** `authenticate_websocket` aceitava o JWT apenas via `?token=` na URL —
+credencial vaza em logs de proxy, histórico, Referer e telemetria.
+
+**Correção:** header `Authorization: Bearer` como única via default; `?token=`
+recusado com 401 e fechamento 1008; opt-in explícito via
+`WS_ALLOW_QUERY_TOKEN=true` (default `false`). Validação JWT, `sub` e role de
+trader preservadas.
+
+**Testes:** 4 casos novos (header aceito; query recusada; sem header/header
+inválido/scheme errado recusados; opt-in explícito aceito) + `tests/test_api.py`
+migrado para header. Suíte completa: **444 passed, 1 warning**.
+
+**Contratos preservados:** nenhum gate, limiar, risco, sizing ou permissão de
+ordem alterado; live/autonomia/ensemble runtime seguem desabilitados.
+
+## Unidade 4 — 2026-11-29 — Prova negativa de isolamento cross-tenant (P0-3)
+
+**Arquivos:** `tests/test_tenant_isolation_api.py` (novo),
+`scripts/sandbox/setup_environment.sh` (compileall sem `.venv`), documentos de
+engenharia.
+
+**Objetivo:** provar por teste se um principal autenticado consegue ler/escrever
+dados de outro tenant nos endpoints de escrita.
+
+**Resultado — o gate NÃO passa, e isso é o achado:**
+
+- Passam (invariantes reais): escrita sem autenticação é 401 em `/order`,
+  `/core/sync`, `/market-data/collect` e `/trading/start`; o payload de `/order`
+  não altera `account_id` de `trading_engine`/`execution_engine`/`order_manager`
+  nem cria estado em conta estrangeira.
+- Falha (gap documentado): dois principais distintos leem a mesma conta. Teste
+  `test_two_principals_see_only_their_own_account` marcado
+  `xfail(strict=True)` — quando o isolamento existir, o XPASS obrigará revisão.
+- Causa raiz: `api/` não consome `core/client_scope.py`; `account_id` é
+  `"default_account"` fixo em `core/engine.py`, `execution/execution_engine.py`,
+  `execution/order_manager.py`, `execution/oco_manager.py`, `core/manager.py` e
+  `api/routers/operations.py`.
+
+**Decisão:** não improvisar isolamento sobre o caminho de ordens. Registrado
+como bloqueio **B8** com pré-requisito de arquitetura. Nenhum gate, limiar,
+risco ou permissão alterado.
+
+**Ambiente:** `scripts/sandbox/setup_environment.sh` reexecutado com EXIT 0
+(4/4 etapas, 119 pacotes compatíveis, PostgreSQL operante).
+
+## Unidade 5 — 2026-11-29 — Decisão B8: single-tenant explícito
+
+**Arquivos:** `config/settings.py` (`TENANT_MODE`), `config/startup_validation.py`,
+`tests/test_tenant_isolation_api.py`, `docs/ENGINEERING_DECISION_B8_TENANCY.md`.
+
+**Decisão:** uma implantação por tenant. `TENANT_MODE` aceita apenas `single`;
+`multi`/`shared` falham na validação de Settings e em
+`validate_startup_configuration` (defesa em profundidade). O contrato de conta
+compartilhada em single-tenant fica documentado e testado; o `xfail` anterior foi
+removido, então a suíte não tem mais falha esperada.
+
+**Por que não multi-tenant agora:** o motor híbrido (regras + ML) converge em um
+único `OrderManager`/`ExecutionEngine`/`RiskGuard`/`EquityLedger`; introduzir
+dimensão de tenant exigiria provisionamento, backfill de posições/ledger e
+contrato de risco por tenant. Fazer isso por conveniência arriscaria misturar
+P&L entre tenants — o dano que o isolamento deve evitar.
+
+## Unidade 6 — 2026-11-29 — B7: simetria de lock no `mark_rollback`
+
+**Arquivos:** `learning/model_registry.py`, `tests/test_model_registry_concurrency.py`.
+
+**Mudança:** `mark_rollback` passa a adquirir `pg_advisory_xact_lock` na mesma
+ordem de `activate` (linha → advisory). Teste novo dispara `activate(candidate)`
+e `mark_rollback(active, backup)` em paralelo e exige exatamente uma versão
+`active`, sem estado órfão.
+
+**Honestidade técnica:** o teste **passa também sem a mudança** — os row locks já
+serializam o caso. Não há defeito reproduzível; a mudança é defesa em
+profundidade e consistência de ordem de aquisição, registrada como tal (não como
+correção de bug).
+
+## Unidade 7 — 2026-11-29 — B3: interface de cofre fail-closed
+
+**Arquivos:** `security/credential_vault.py` (novo), `config/settings.py`
+(`CREDENTIAL_VAULT_*`), `tests/test_credential_vault.py` (novo).
+
+**Escopo entregue:** contrato `CredentialVault`/`CredentialRef`, erros sem valor
+de segredo, `UnavailableVault` (default), `InMemoryVault` (somente teste, com
+opt-in explícito e proibido em produção/staging) e `build_vault` fail-closed para
+`none`, `kms` e backend desconhecido.
+
+**Não entregue (B3 aberto):** backend KMS real, envelope encryption, rotação,
+auditoria de acesso e integração com `execution/`. Credenciais de exchange
+continuam vindo de Settings/env; nenhuma delas foi movida ou logada.
+
+
+## Unidade 8 — 2026-11-29 — B3: AWS KMS + EnvelopeVault
+
+**Arquivos:** `security/kms_client.py` (novo), `security/envelope_vault.py` (novo),
+`security/credential_vault.py` (`build_vault` → `aws-kms`), `config/settings.py`
+(`CREDENTIAL_VAULT_KMS_REGION`, `CREDENTIAL_VAULT_CACHE_TTL_SECONDS`),
+`tests/test_envelope_vault.py` (novo), `tests/test_credential_vault.py`.
+
+**Provedor:** AWS KMS (opção A da decisão B3).
+
+**Entregue:** `KmsClient` (Protocol), `FakeKms` determinístico com amarração de
+contexto via HMAC, `AwsKmsClient` com import tardio de `boto3` e erros
+normalizados sem vazar plaintext; `EnvelopeVault` com `EncryptionContext` =
+`provider`/`credential`, cache com TTL e invalidação por versão, `put`/`rotate`/
+`resolve`/`status` sem expor segredo, e store de ciphertext plugável.
+
+**Testes (10):** roundtrip com contexto correto; falha com contexto trocado;
+blob movido entre credenciais falha; cache evita decrypt repetido e expira por
+TTL; rotação incrementa versão e invalida cache; `rotate` exige credencial
+existente; `build_vault` falha fechado sem chave e sem `boto3`; `kms` genérico
+aponta para `aws-kms`; wrapper AWS envia `EncryptionContext` e não vaza erro.
+
+**Ainda aberto (B3):** `boto3` não está no lockfile (mudança de dependência
+exige regeneração validada), store de ciphertext é de processo (não durável),
+sem teste de integração com KMS real e sem integração com `execution/`.
+Suíte: **470 passed, 0 failed, 0 xfail**.
+
+## Unidade 9 — 2026-11-29 — B3: boto3 no lock e store durável
+
+**Arquivos:** `requirements.txt`, `requirements.lock` (regenerado com o comando
+documentado no cabeçalho), `database.py` (`CredentialCiphertextV1`),
+`migrations/versions/d4b8f1c7a2e5_credential_ciphertext_v1.py`,
+`security/envelope_vault.py` (`SqlCiphertextStore`,
+`build_sql_ciphertext_store`, normalização de erro de store),
+`security/kms_client.py` (cliente boto3 com falha fechada),
+`security/credential_vault.py` (store por configuração), `config/settings.py`
+(`CREDENTIAL_VAULT_STORE_BACKEND`), `tests/test_ciphertext_store.py` (12),
+`tests/test_envelope_vault.py`, `tests/test_client_scope.py`.
+
+**Dependência:** `boto3==1.43.62` já constava em `requirements.constraints.txt`;
+passou a ser declarado em `requirements.txt`. Lock regenerado com
+`uv pip compile requirements.txt -c requirements.constraints.txt --python-version 3.12
+--torch-backend cpu --universal --emit-index-url --generate-hashes`, +28 linhas
+(boto3, botocore, s3transfer, jmespath) e uma reflow cosmética de marker do
+`uvloop` (semanticamente idêntica). Instalado com `uv pip sync --torch-backend cpu`.
+
+**Store durável:** tabela `credential_ciphertext_v1` sem coluna de plaintext,
+unique `(provider, credential)`, `version >= 1`, ciphertext não vazio. `put` usa
+`SELECT ... FOR UPDATE` e incrementa versão; corrida de inserção inicial é
+resolvida por retry em `IntegrityError`. Downgrade recusa tabela com linhas.
+
+**Achados de auditoria:** (1) erro de banco vazava como `OperationalError` cru —
+agora normalizado em `VaultError`; (2) o teste herdado
+`test_build_vault_aws_kms_is_fail_closed_without_key_or_boto3` passava por
+acidente (backend default `none`) e foi reescrito para exercitar AWS KMS;
+(3) `Settings` resolve `os.getenv` no import, então testes devem injetar
+configuração explicitamente.
+
+Suíte: **483 passed, 0 failed, 0 xfail**.
+
+## Unidade 10 — 2026-11-30 — B2: credencial de exchange via cofre
+
+**Arquivos:** `security/exchange_credentials.py` (novo),
+`execution/binance_adapter.py`, `execution/market_connector.py` (`CCXTAdapter`),
+`config/settings.py` (`EXCHANGE_CREDENTIAL_SOURCE`, `EXCHANGE_CREDENTIAL_PROVIDER`),
+`config/startup_validation.py` (gate de produção),
+`tests/test_exchange_credentials.py` (17), `docs/ENGINEERING_B2_EXCHANGE_CREDENTIALS.md`.
+
+**Regra:** cofre configurado manda e erro de cofre nunca cai para ambiente;
+ambiente só em desenvolvimento e rotulado `source="environment"`; produção/
+staging sem cofre recusa; `required=False` mantém leitura pública sem relaxar
+as regras. Erros traduzidos para `BinanceAdapterError`/`MarketConnectorError`,
+sem valor de segredo em mensagem.
+
+**Gate de startup:** em produção/staging com `BINANCE_MODE` em testnet/demo/live,
+`CREDENTIAL_VAULT_BACKEND` é obrigatório e `EXCHANGE_CREDENTIAL_SOURCE=environment`
+é recusado. `BINANCE_MODE=simulated` não exige cofre.
+
+**Pendente (externo):** checklist de 8 itens de homologação, incluindo conta
+testnet, chaves no cofre, janela, limites de risco, reconciliação, observabilidade,
+rollback e assinatura do proprietário. Gate de execução real permanece fechado.
+
+Suíte: **500 passed, 0 failed, 0 xfail**.

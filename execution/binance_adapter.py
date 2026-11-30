@@ -20,6 +20,11 @@ import httpx
 import pandas as pd
 
 from config.settings import Settings
+from security.exchange_credentials import (
+    ExchangeCredentials,
+    ExchangeCredentialsUnavailable,
+    resolve_exchange_credentials,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -42,10 +47,23 @@ class BinanceSpotAdapter:
     ALLOWED_HOSTS = {"testnet.binance.vision", "demo-api.binance.com"}
     INTERVALS = {"1m", "3m", "5m", "10m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w", "1M"}
 
-    def __init__(self, settings: Settings, session: Optional[Any] = None):
+    def __init__(
+        self,
+        settings: Settings,
+        session: Optional[Any] = None,
+        credentials: Optional[ExchangeCredentials] = None,
+    ):
         self.settings = settings
-        self.api_key = settings.BINANCE_API_KEY
-        self.secret_key = settings.BINANCE_SECRET_KEY
+        # B2: credencial vem do cofre quando configurado; ambiente só em dev.
+        try:
+            resolved = credentials or resolve_exchange_credentials(
+                settings, provider="binance", required=False
+            )
+        except ExchangeCredentialsUnavailable as exc:
+            raise BinanceAdapterError(str(exc)) from None
+        self.credentials = resolved
+        self.api_key = resolved.api_key if resolved is not None else None
+        self.secret_key = resolved.secret_key if resolved is not None else None
         self.base_url = self._normalize_base_url(settings.BINANCE_BASE_URL)
         self.session = session
         self.http_client = None if session is not None else httpx.AsyncClient(

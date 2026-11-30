@@ -9,6 +9,7 @@ from typing import Any
 
 import numpy as np
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 from database import ModelMetric, ModelRegistry
 
@@ -20,18 +21,16 @@ _ARTIFACT_FILES = ("rf_model.joblib", "xgb_model.joblib", "ensemble_metadata.jso
 def artifact_sha256(model_dir: str | Path) -> str:
     """Hash ordenado dos artefatos de inferência do Ensemble."""
     root = Path(model_dir)
+    missing = [name for name in _ARTIFACT_FILES if not (root / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"artefatos obrigatórios ausentes em {root}: {', '.join(missing)}")
     digest = hashlib.sha256()
-    found = False
     for name in _ARTIFACT_FILES:
         path = root / name
-        if path.is_file():
-            found = True
-            digest.update(name.encode("utf-8"))
-            with path.open("rb") as handle:
-                for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-                    digest.update(chunk)
-    if not found:
-        raise FileNotFoundError(f"nenhum artefato conhecido em {root}")
+        digest.update(name.encode("utf-8"))
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
     return digest.hexdigest()
 
 
@@ -129,6 +128,18 @@ class ModelRegistryStore:
             db.commit()
             db.refresh(row)
             return row
+        except IntegrityError:
+            # Corrida entre dois registros da mesma versão: a constraint unique
+            # decide o vencedor. O perdedor precisa de resultado determinístico
+            # (idempotente com hashes iguais, ValueError com hashes diferentes),
+            # nunca de IntegrityError bruto vazando detalhe de schema.
+            db.rollback()
+            winner = db.query(ModelRegistry).filter(ModelRegistry.version == str(version)).first()
+            if winner is None:
+                raise
+            if winner.artifact_sha256 != artifact_hash or winner.dataset_sha256 != dataset_hash:
+                raise ValueError("versão já registrada com hashes diferentes") from None
+            return winner
         except Exception:
             db.rollback()
             raise
@@ -214,6 +225,14 @@ class ModelRegistryStore:
                 raise LookupError(f"versão ativa não encontrada: {current_version}")
             if current.status != "active":
                 raise ValueError("rollback só pode iniciar a partir da versão active")
+            # Mesma ordem de aquisição de `activate` (linha → advisory) para
+            # serializar promoção e rollback do mesmo modelo; sem isso, um
+            # activate concorrente pode sobrescrever a versão restaurada.
+            if db.bind is not None and db.bind.dialect.name == "postgresql":
+                db.execute(
+                    text("SELECT pg_advisory_xact_lock(hashtextextended(:model_name, 0))"),
+                    {"model_name": current.model_name},
+                )
             current.status = "drift_hold"
             if restored_version:
                 if str(restored_version) == str(current_version):

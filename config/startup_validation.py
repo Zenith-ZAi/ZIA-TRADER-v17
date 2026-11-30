@@ -57,6 +57,21 @@ def production_configuration_errors(config: Any) -> list[str]:
     if not bool(getattr(config, "SHADOW_MODE_ENABLED", False)):
         errors.append("SHADOW_MODE_ENABLED deve permanecer true durante homologação")
 
+    # B2: em produção, credencial de exchange só pode vir do cofre (B3).
+    exchange_mode = str(getattr(config, "BINANCE_MODE", "simulated")).strip().lower()
+    if exchange_mode in {"testnet", "demo", "live"}:
+        vault_backend = str(getattr(config, "CREDENTIAL_VAULT_BACKEND", "none")).strip().lower()
+        if vault_backend in {"", "none"}:
+            errors.append(
+                "credencial de exchange exige CREDENTIAL_VAULT_BACKEND configurado "
+                "em produção/staging (B2/B3)"
+            )
+        credential_source = str(getattr(config, "EXCHANGE_CREDENTIAL_SOURCE", "auto")).strip().lower()
+        if credential_source == "environment":
+            errors.append(
+                "EXCHANGE_CREDENTIAL_SOURCE=environment é proibido em produção/staging"
+            )
+
     if not bool(getattr(config, "REQUIRE_PERSISTENT_DATABASE", False)):
         errors.append("REQUIRE_PERSISTENT_DATABASE deve ser true")
     if not bool(getattr(config, "REQUIRE_PERSISTENT_REDIS", False)):
@@ -78,6 +93,14 @@ def production_configuration_errors(config: Any) -> list[str]:
 
 def validate_startup_configuration(config: Any) -> None:
     """Fail closed before initializing DB, providers, or engine tasks."""
+    tenant_mode = str(getattr(config, "TENANT_MODE", "single")).strip().lower()
+    if tenant_mode != "single":
+        # B8: sem isolamento cross-tenant, aceitar multi-tenant significaria que
+        # qualquer principal autenticado operaria a mesma conta financeira.
+        raise RuntimeError(
+            "TENANT_MODE diferente de single bloqueado: isolamento multi-tenant não "
+            "implementado (bloqueio B8); use uma implantação por tenant"
+        )
     if bool(getattr(config, "AUTO_START_ENGINES", False)) and requires_live_authorization(config):
         raise RuntimeError("autostart live bloqueado: rearm durável ainda não homologado")
     errors = production_configuration_errors(config)

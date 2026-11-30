@@ -48,7 +48,9 @@ def test_demo_login_and_public_user(monkeypatch, tmp_path):
         )
         assert dashboard_response.status_code == 200
 
-        with client.websocket_connect(f"/ws/dashboard?token={token}") as websocket:
+        with client.websocket_connect(
+            "/ws/dashboard", headers={"Authorization": f"Bearer {token}"}
+        ) as websocket:
             runtime_status = websocket.receive_json()
             assert "runtime" in runtime_status
 
@@ -62,7 +64,9 @@ def test_demo_login_and_public_user(monkeypatch, tmp_path):
         assert runtime.trading_manager.exchange_connector.is_connected
 
         # Reabrir a mesma conexão autenticada simula o ciclo de reconnect do cliente.
-        with client.websocket_connect(f"/ws/dashboard?token={token}") as websocket:
+        with client.websocket_connect(
+            "/ws/dashboard", headers={"Authorization": f"Bearer {token}"}
+        ) as websocket:
             runtime_status = websocket.receive_json()
             assert "runtime" in runtime_status
 

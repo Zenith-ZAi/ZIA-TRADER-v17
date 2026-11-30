@@ -9,6 +9,7 @@ from sqlalchemy import (
     Index,
     Integer,
     JSON,
+    LargeBinary,
     Numeric,
     String,
     Text,
@@ -639,3 +640,40 @@ class BrokerAccountV1(Base):
     account_ref = Column(String(255), nullable=False)
     status = Column(String(16), nullable=False, default="active", server_default="active")
     created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+
+class CredentialCiphertextV1(Base):
+    """Ciphertext de credencial de exchange (B3, envelope encryption via AWS KMS).
+
+    Invariante de schema: a tabela **não** possui coluna de plaintext. O valor
+    guardado é o blob devolvido pelo KMS, amarrado à credencial pelo
+    `EncryptionContext` (`provider`/`credential`), o que impede reaproveitar um
+    blob em outra credencial. A versão sobe a cada `put`/rotação e é usada pelo
+    cache do cofre para invalidar entradas antigas.
+    """
+
+    __tablename__ = "credential_ciphertext_v1"
+    __table_args__ = (
+        UniqueConstraint(
+            "provider",
+            "credential",
+            name="uq_credential_ciphertext_v1_identity",
+        ),
+        CheckConstraint("version >= 1", name="ck_credential_ciphertext_v1_version_positive"),
+        CheckConstraint(
+            "length(trim(provider)) > 0 AND length(trim(credential)) > 0",
+            name="ck_credential_ciphertext_v1_identity_nonempty",
+        ),
+        CheckConstraint(
+            "length(ciphertext) > 0", name="ck_credential_ciphertext_v1_ciphertext_nonempty"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    provider = Column(String(64), nullable=False)
+    credential = Column(String(128), nullable=False)
+    version = Column(Integer, nullable=False, default=1, server_default="1")
+    ciphertext = Column(LargeBinary, nullable=False)
+    kms_key_id = Column(String(256), nullable=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+    updated_at = Column(DateTime(timezone=True), nullable=False, default=utc_now, onupdate=utc_now)

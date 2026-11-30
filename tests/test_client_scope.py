@@ -302,7 +302,9 @@ def test_client_scope_migration_is_additive_and_downgrade_requires_empty_tables(
     engine = create_engine(database_url)
     try:
         with engine.connect() as connection:
-            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "c3f1e2a9b7d4"
+            # `head` inclui o store de ciphertext do cofre (d4b8f1c7a2e5), que é
+            # aditivo e não altera as tabelas de client-scope.
+            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "d4b8f1c7a2e5"
             assert set(_SCOPE_TABLE_NAMES).issubset(set(inspect(engine).get_table_names()))
             assert {fk["referred_table"] for fk in inspect(engine).get_foreign_keys("broker_account_v1")} == {
                 "tenant_v1"
