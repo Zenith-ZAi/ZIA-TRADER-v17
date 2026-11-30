@@ -118,12 +118,43 @@ def build_vault(settings: Any) -> CredentialVault:
         return UnavailableVault("CREDENTIAL_VAULT_BACKEND não configurado (B3)")
     if backend in {"aws-kms", "aws_kms"}:
         # Import tardio: evita ciclo (kms_client importa VaultUnavailable daqui).
-        from security.envelope_vault import EnvelopeVault
+        from security.envelope_vault import (
+            EnvelopeVault,
+            InMemoryCiphertextStore,
+            build_sql_ciphertext_store,
+        )
         from security.kms_client import AwsKmsClient
 
+        store_backend = str(
+            getattr(settings, "CREDENTIAL_VAULT_STORE_BACKEND", "database") or "database"
+        ).strip().lower()
+        environment = str(getattr(settings, "ENVIRONMENT", "development")).strip().lower()
+        key_id = str(getattr(settings, "CREDENTIAL_VAULT_KMS_KEY_ID", "") or "")
+        if store_backend in {"database", "sql", "postgres", "postgresql"}:
+            database_url = str(getattr(settings, "DATABASE_URL", "") or "").strip()
+            if not database_url:
+                return UnavailableVault(
+                    "CREDENTIAL_VAULT_STORE_BACKEND=database exige DATABASE_URL (B3)"
+                )
+            try:
+                store = build_sql_ciphertext_store(database_url, key_id=key_id or None)
+            except Exception as exc:  # noqa: BLE001 - URL inválida é fail-closed
+                return UnavailableVault(
+                    f"store de ciphertext indisponível ({type(exc).__name__})"
+                )
+        elif store_backend in {"memory", "memory-test"}:
+            if environment in _PRODUCTION_ENVIRONMENTS:
+                return UnavailableVault(
+                    "store de ciphertext em memória é proibido em produção/staging (B3)"
+                )
+            store = InMemoryCiphertextStore()
+        else:
+            return UnavailableVault(
+                f"CREDENTIAL_VAULT_STORE_BACKEND desconhecido: {store_backend}"
+            )
         try:
             kms = AwsKmsClient(
-                str(getattr(settings, "CREDENTIAL_VAULT_KMS_KEY_ID", "") or ""),
+                key_id,
                 region_name=getattr(settings, "CREDENTIAL_VAULT_KMS_REGION", None),
             )
         except VaultUnavailable as exc:
@@ -131,6 +162,7 @@ def build_vault(settings: Any) -> CredentialVault:
             return UnavailableVault(str(exc))
         return EnvelopeVault(
             kms,
+            store,
             cache_ttl_seconds=float(getattr(settings, "CREDENTIAL_VAULT_CACHE_TTL_SECONDS", 30.0)),
         )
     if backend == "kms":

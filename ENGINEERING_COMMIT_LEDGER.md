@@ -173,3 +173,36 @@ aponta para `aws-kms`; wrapper AWS envia `EncryptionContext` e não vaza erro.
 exige regeneração validada), store de ciphertext é de processo (não durável),
 sem teste de integração com KMS real e sem integração com `execution/`.
 Suíte: **470 passed, 0 failed, 0 xfail**.
+
+## Unidade 9 — 2026-11-29 — B3: boto3 no lock e store durável
+
+**Arquivos:** `requirements.txt`, `requirements.lock` (regenerado com o comando
+documentado no cabeçalho), `database.py` (`CredentialCiphertextV1`),
+`migrations/versions/d4b8f1c7a2e5_credential_ciphertext_v1.py`,
+`security/envelope_vault.py` (`SqlCiphertextStore`,
+`build_sql_ciphertext_store`, normalização de erro de store),
+`security/kms_client.py` (cliente boto3 com falha fechada),
+`security/credential_vault.py` (store por configuração), `config/settings.py`
+(`CREDENTIAL_VAULT_STORE_BACKEND`), `tests/test_ciphertext_store.py` (12),
+`tests/test_envelope_vault.py`, `tests/test_client_scope.py`.
+
+**Dependência:** `boto3==1.43.62` já constava em `requirements.constraints.txt`;
+passou a ser declarado em `requirements.txt`. Lock regenerado com
+`uv pip compile requirements.txt -c requirements.constraints.txt --python-version 3.12
+--torch-backend cpu --universal --emit-index-url --generate-hashes`, +28 linhas
+(boto3, botocore, s3transfer, jmespath) e uma reflow cosmética de marker do
+`uvloop` (semanticamente idêntica). Instalado com `uv pip sync --torch-backend cpu`.
+
+**Store durável:** tabela `credential_ciphertext_v1` sem coluna de plaintext,
+unique `(provider, credential)`, `version >= 1`, ciphertext não vazio. `put` usa
+`SELECT ... FOR UPDATE` e incrementa versão; corrida de inserção inicial é
+resolvida por retry em `IntegrityError`. Downgrade recusa tabela com linhas.
+
+**Achados de auditoria:** (1) erro de banco vazava como `OperationalError` cru —
+agora normalizado em `VaultError`; (2) o teste herdado
+`test_build_vault_aws_kms_is_fail_closed_without_key_or_boto3` passava por
+acidente (backend default `none`) e foi reescrito para exercitar AWS KMS;
+(3) `Settings` resolve `os.getenv` no import, então testes devem injetar
+configuração explicitamente.
+
+Suíte: **483 passed, 0 failed, 0 xfail**.

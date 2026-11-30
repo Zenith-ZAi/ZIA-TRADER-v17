@@ -107,7 +107,8 @@ def test_missing_credential_and_swapped_ciphertext_fail_closed():
         vault.resolve(_OTHER)
 
 
-def test_build_vault_aws_kms_is_fail_closed_without_key_or_boto3(monkeypatch, tmp_path):
+def test_build_vault_aws_kms_is_fail_closed_without_key_or_credentials(monkeypatch, tmp_path):
+    """Sem chave, sem região ou sem credencial AWS, o cofre nunca cai para env."""
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'vault.db'}")
     monkeypatch.setenv("CREDENTIAL_VAULT_BACKEND", "aws-kms")
     settings = Settings(_env_file=None)
@@ -116,11 +117,23 @@ def test_build_vault_aws_kms_is_fail_closed_without_key_or_boto3(monkeypatch, tm
     monkeypatch.setenv("CREDENTIAL_VAULT_KMS_KEY_ID", "arn:aws:kms:sa-east-1:1:key/abc")
     settings = Settings(_env_file=None)
     vault = build_vault(settings)
-    # Neste ambiente boto3 não está instalado; se estiver, o cliente real exige
-    # rede e credenciais — em ambos os casos o cofre não resolve offline.
-    assert isinstance(vault, UnavailableVault)
+    # `boto3` está no lockfile, mas este ambiente não tem região/credencial AWS:
+    # a construção falha fechada (UnavailableVault) ou o cliente existe e a
+    # resolução falha em VaultError. Nunca há fallback silencioso.
     with pytest.raises(VaultError):
         vault.resolve(_REF)
+
+
+def test_build_vault_aws_kms_with_region_never_leaks_secret(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'vault3.db'}")
+    monkeypatch.setenv("CREDENTIAL_VAULT_BACKEND", "aws-kms")
+    monkeypatch.setenv("CREDENTIAL_VAULT_KMS_KEY_ID", "arn:aws:kms:sa-east-1:1:key/abc")
+    monkeypatch.setenv("CREDENTIAL_VAULT_KMS_REGION", "sa-east-1")
+    vault = build_vault(Settings(_env_file=None))
+    if not isinstance(vault, UnavailableVault):
+        with pytest.raises(VaultError) as excinfo:
+            vault.resolve(_REF)
+        assert "secret" not in str(excinfo.value).lower()
 
 
 def test_generic_kms_backend_points_to_aws_kms(monkeypatch, tmp_path):

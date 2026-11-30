@@ -25,3 +25,5 @@ ccxt>=4.4.0
 forex-python>=1.8
 yfinance>=0.2.40
 passlib[bcrypt]
+# Cliente AWS KMS para o cofre de credenciais (B3); import tardio em security/kms_client.py
+boto3==1.43.62

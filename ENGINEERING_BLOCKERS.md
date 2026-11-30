@@ -16,8 +16,8 @@ Registro de bloqueios reais, com o pré-requisito exato que falta. Atualizado
 | ID | Bloqueio | Tipo | Pré-requisito exato | Impacto |
 | --- | --- | --- | --- | --- |
 | B1 | Dataset OHLCV autorizado | Dependência externa | Fonte aprovada + instrumento, timeframe, timezone, política de gaps e período | Fase 3/5 não avança; nenhuma promoção de modelo |
-| B2 | Homologação de exchange | Dependência externa | Credenciais de sandbox/testnet + critérios de homologação assinados | Gate de execução real permanece fechado |
-| B3 | KMS para credenciais | Implementação parcial (provedor decidido) | `boto3` no lockfile (regeneração validada), store durável de ciphertext, teste de integração com AWS KMS real e integração com `execution/` | Provedor **AWS KMS** escolhido; `KmsClient`/`EnvelopeVault` implementados e fail-closed. Cofre não pode ser `APPROVED` e credenciais seguem em Settings/env |
+| B2 | Homologação de exchange | Dependência externa + integração de credenciais | Credenciais de sandbox/testnet + critérios de homologação assinados pelo proprietário | Resolução de credencial via cofre implementada com fallback negado em produção; gate de execução real permanece fechado até assinatura |
+| B3 | KMS para credenciais | Implementação completa em código, homologação pendente | Teste de integração contra AWS KMS real (conta/credencial), CloudTrail habilitado e plano de rotação assinado | `boto3` no lockfile (hash-pinned), store durável `credential_ciphertext_v1` com migração e downgrade bloqueado. Cofre segue não `APPROVED`; nenhuma credencial real foi provisionada |
 | B4 | Redis ausente no Sandbox | Ambiente | Serviço Redis ou fakes formalizados | Lease/lock distribuído não validado em serviço real |
 | B5 | Docker ausente no Sandbox | Ambiente | Docker daemon | Build de imagem validado apenas no CI |
 | B6 | Treino pesado (LSTM/Transformer) | Recurso | VPS/GPU dedicada | Nenhum artefato neural aprovado |

@@ -1,6 +1,6 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-29T18:22Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-30T01:15Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado
 LAST COMPLETED MODULE: `security/envelope_vault.py` + `security/kms_client.py`
@@ -10,17 +10,17 @@ container 1m22s, CodeRabbit skipping; `mergeable=MERGEABLE`, `mergeStateStatus=C
 CURRENT BRANCH: `fix/ai-model-contracts`
 WORKING TREE STATUS: limpo após o commit da unidade 8
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **470** · TESTS FAILED: 0 · TESTS XFAILED: **0**
+TESTS PASSED: **483** · TESTS FAILED: 0 · TESTS XFAILED: **0**
 TESTS BLOCKED: B1 dataset, B2 exchange, B3 homologação (boto3/store durável),
 B4 Redis, B5 Docker, B6 treino, B8-multi (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
-CURRENT BLOCKER: **B3 (parcial)** — provedor decidido (AWS KMS), `KmsClient` e
-`EnvelopeVault` implementados; falta `boto3` no lockfile, store durável,
-integração com `execution/` e homologação contra KMS real.
+CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta teste de
+integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
 REMAINING DEPENDENCIES: regeneração do lock com `boto3`, dataset OHLCV (B1),
 credenciais (B2), decisão de merge do PR #39
-NEXT IMPLEMENTATION UNIT: **B3-homologação** ou **B2** (credenciais), a critério
-do proprietário; o merge do PR #39 aguarda autorização explícita
+NEXT IMPLEMENTATION UNIT: **B2** — resolução de credencial de exchange via cofre
+(aprovada pelo proprietário nesta rodada); squash merge do PR #39 autorizado
+para depois de B2
 EXACT NEXT ACTION: aguardar decisão do proprietário entre (a) autorizar o squash
 merge do PR #39 (estratégia em `docs/ENGINEERING_MERGE_STRATEGY_PR39.md`),
 (b) adicionar `boto3` ao lock com regeneração validada, ou (c) iniciar B2.
@@ -41,7 +41,7 @@ Nada deve ser iniciado sem essa escolha.
 1. `git clone https://github.com/Zenith-ZAi/ZIA-TRADER-v17.git && cd ZIA-TRADER-v17`
 2. `git checkout fix/ai-model-contracts && git pull`
 3. `bash scripts/sandbox/setup_environment.sh`
-4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 470 passed
+4. `bash scripts/sandbox/run_tests.sh regression` — esperado: 483 passed
 5. Ler este arquivo + `ENGINEERING_PHASE_TRACKER.md`; retomar do
    `EXACT NEXT ACTION`.
 6. Não reconstruir módulos verificados; não descartar alterações não commitadas.

@@ -4,9 +4,18 @@ Data: 2026-11-29 · Status: **provedor escolhido: AWS KMS** (opção A)
 
 Implementado: `security/kms_client.py` (`KmsClient`, `FakeKms`, `AwsKmsClient`)
 e `security/envelope_vault.py` (`EnvelopeVault`, `CiphertextStore`,
-`InMemoryCiphertextStore`), com 10 testes. Pendente para homologação:
-`boto3` no lockfile, store durável de ciphertext, teste de integração contra
-o KMS real e integração com `execution/`.
+`InMemoryCiphertextStore`, `SqlCiphertextStore`), com 22 testes dedicados.
+
+**Fechado nesta rodada:** `boto3==1.43.62` declarado em `requirements.txt` e
+travado no `requirements.lock` com hashes (boto3/botocore/s3transfer/jmespath),
+instalado com o mesmo `uv pip sync --torch-backend cpu` do CI; store durável em
+`credential_ciphertext_v1` (migração `d4b8f1c7a2e5`, sem coluna de plaintext,
+downgrade bloqueado com linhas); erros de store normalizados em `VaultError`;
+`build_vault` recusa store em memória em produção/staging.
+
+**Ainda aberto para `APPROVED`:** teste de integração contra AWS KMS real
+(exige conta/credencial), auditoria CloudTrail habilitada e plano de rotação
+assinado. A integração com `execution/` é a unidade B2.
 
 ## O que já existe (não depende do provedor)
 

@@ -4,9 +4,10 @@ Provedor escolhido: **AWS KMS**. Este módulo não guarda segredos: apenas
 cifra/decifra bytes com contexto de criptografia (`EncryptionContext`), que é o
 mecanismo do KMS para amarrar um ciphertext à sua credencial (AAD).
 
-`boto3` **não** é dependência do projeto (o lockfile é hash-pinned e um bump
-exige regeneração validada). Por isso o import é tardio: sem `boto3`, a
-construção falha fechada com `VaultUnavailable`, nunca cai para env.
+`boto3` é dependência declarada em `requirements.txt` e travada em
+`requirements.lock` (boto3/botocore/s3transfer/jmespath, hash-pinned). O import
+continua tardio para que ambientes sem o pacote sigam falhando fechado com
+`VaultUnavailable`, nunca caindo para env.
 """
 from __future__ import annotations
 
@@ -109,14 +110,20 @@ class AwsKmsClient:
         if client is not None:
             self._client = client
             return
-        try:  # import tardio: boto3 não faz parte do lockfile atual
+        try:  # import tardio: mantém o cofre indisponível sem o pacote
             import boto3  # type: ignore[import-not-found]
         except ModuleNotFoundError:
             raise VaultUnavailable(
-                "boto3 não instalado; AWS KMS indisponível (adicione boto3 em mudança "
-                "de dependência validada antes de habilitar o cofre)"
+                "boto3 não instalado; AWS KMS indisponível (instale a partir de "
+                "requirements.lock antes de habilitar o cofre)"
             ) from None
-        self._client = boto3.client("kms", region_name=region_name)
+        try:
+            self._client = boto3.client("kms", region_name=region_name)
+        except Exception as exc:  # noqa: BLE001 - credencial/região ausente é fail-closed
+            raise VaultUnavailable(
+                "AWS KMS indisponível: cliente não pôde ser criado "
+                f"({type(exc).__name__}); verifique região e credencial da instância"
+            ) from None
 
     def encrypt(self, plaintext: bytes, *, context: Mapping[str, str]) -> bytes:
         _canonical_context(context)  # valida antes de chamar a rede

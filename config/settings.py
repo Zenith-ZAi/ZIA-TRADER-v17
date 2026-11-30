@@ -59,6 +59,12 @@ class Settings(BaseSettings):
     CREDENTIAL_VAULT_CACHE_TTL_SECONDS: float = float(
         os.getenv("CREDENTIAL_VAULT_CACHE_TTL_SECONDS", "30")
     )
+    # Persistência do ciphertext (B3). "database" grava em
+    # credential_ciphertext_v1 e é o único backend aceito em produção/staging;
+    # "memory" existe para testes e é recusado fora de desenvolvimento.
+    CREDENTIAL_VAULT_STORE_BACKEND: str = os.getenv(
+        "CREDENTIAL_VAULT_STORE_BACKEND", "database"
+    )
     CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND: bool = (
         os.getenv("CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND", "false").lower() == "true"
     )
