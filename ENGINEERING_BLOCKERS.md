@@ -11,12 +11,12 @@ Registro de bloqueios reais, com o pré-requisito exato que falta. Atualizado
 | `pip install -r requirements.lock` falhava (`torch+cpu`) | Uso de `uv pip sync --torch-backend cpu`, igual ao CI |
 | Estado de execução perdido entre sessões | `.engineering/state/` + `ENGINEERING_PHASE_TRACKER.md` versionados |
 | Sem Redis no Sandbox (B4) | Instalado Redis 7.0.15; `scripts/sandbox/redis_local.sh` sobe instância em loopback; 11 testes de serviço real (`ZIA_REDIS_TEST_URL`, SKIPPED sem serviço) e correção do TOCTOU em `renew_lock`/`release_lock` via `EVAL` CAS |
+| Sem dataset OHLCV autorizado (B1) | Ingerido o arquivo público da Binance: BTCUSDT+ETHUSDT, 1h, 2022-01→2025-11, 94 arquivos, 34.319 barras/símbolo, cobertura 0,999971, manifesto com SHA-256; `train_oos` executado nos dados reais (candidato rejeitado pelo gate de calibração) |
 
 ## Abertos
 
 | ID | Bloqueio | Tipo | Pré-requisito exato | Impacto |
 | --- | --- | --- | --- | --- |
-| B1 | Dataset OHLCV autorizado | Dependência externa | Fonte aprovada + instrumento, timeframe, timezone, política de gaps e período | Fase 3/5 não avança; nenhuma promoção de modelo |
 | B2 | Homologação de exchange | **Fechado na Spot Testnet** (2026-11-30T04:43Z); resta migrar a credencial do `.env` para o cofre (B3) | Provedor de cofre ativo (AWS KMS) e `EXCHANGE_CREDENTIAL_SOURCE` sem override de ambiente | Tentativa 3: `time()` ok, saldos presentes, compra `19193747` e venda `19193751` `FILLED` (0,001 BTC), saldo final `9999.99999 USDT`, posição zerada; sonda de credencial 10/10 PASS. Demo Trading segue 451 por região (não bloqueia). Ver `docs/ENGINEERING_B2_HOMOLOGATION_RUN.md` |
 | B3 | KMS para credenciais | **Credencial recebida; bloqueado por política IAM** | Adicionar `kms:DescribeKey/Encrypt/Decrypt/GenerateDataKey` na key policy **e** na IAM policy do usuário `Manus-ZiaV17` para a CMK `us-east-2` (ver `docs/ENGINEERING_B3_KMS_ACCESS_FIX.md`) | `sts:GetCallerIdentity` ok; `DescribeKey`, `Encrypt` e `GenerateDataKey` retornam `AccessDeniedException` em `us-east-2`. Região do arquivo (`us-east-1`) divergia da chave — harness agora deriva a região do ARN |
 | B5 | Docker ausente no Sandbox | Ambiente | Docker daemon | Build de imagem validado apenas no CI |

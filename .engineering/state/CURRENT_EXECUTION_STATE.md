@@ -1,32 +1,43 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-30T19:28Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-30T22:20Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado,
 B2 homologado na Spot Testnet, B4 fechado com Redis real
-LAST COMPLETED MODULE: B6 — harness de treino sintético determinístico; B3 com
-credencial real (bloqueado por política IAM); spec do B1 proposta
+LAST COMPLETED MODULE: B1 — ingestão do arquivo público da Binance (94 ZIPs,
+34.319 barras/símbolo, manifesto SHA-256) e treino real executado
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
-LAST VERIFIED COMMIT: `8b78c21` em `master` (squash do PR #44, B4 Redis);
+LAST VERIFIED COMMIT: `5589339` em `master` (squash do PR #45, B6 + KMS + B1 spec);
 tag `v0.2.0-eng-contracts-security` publicada em `2bd5f41`
-CURRENT BRANCH: `feat/b6-harness-b1-spec` (a partir de `master`)
-WORKING TREE STATUS: commit da unidade 11 (B6 + B3 política + B1 spec)
+CURRENT BRANCH: `feat/b1-ingestion` (a partir de `master`)
+WORKING TREE STATUS: commit da unidade 12 (B1 ingestão)
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **519** · TESTS FAILED: 0 · TESTS XFAILED: **0**
-TESTS BLOCKED: B1 dataset, B3 homologação AWS KMS (política), B5 Docker,
-B6 treino real, B8-multi (ver `ENGINEERING_BLOCKERS.md`)
+TESTS PASSED: **530** · TESTS FAILED: 0 · TESTS XFAILED: **0**
+TESTS BLOCKED: B3 homologação AWS KMS (política), B5 Docker, B8-multi
+(ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
 CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta teste de
 integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
-REMAINING DEPENDENCIES: permissões IAM/key policy do KMS (B3), confirmação da spec
-B1 (fonte/instrumentos/timeframe/período)
-NEXT IMPLEMENTATION UNIT: **B1 ingestão** (`scripts/dataset/fetch_binance_archive.py`
-+ manifesto SHA-256) após confirmação da spec; B3 fecha ao aplicar as políticas
+REMAINING DEPENDENCIES: permissões IAM/key policy do KMS (B3) e decisão sobre o
+gap de 2023-03-24T13:00Z no dataset
+NEXT IMPLEMENTATION UNIT: **B6 sobre dados reais** — varredura de features/
+hiperparâmetros para tentar passar o gate de calibração; B3 fecha ao aplicar as políticas
 EXACT NEXT ACTION: (1) B3 — aplicar key policy + IAM policy de
 `docs/ENGINEERING_B3_KMS_ACCESS_FIX.md` e rodar
-`python scripts/homologation/aws_kms_audit.py` (esperado status PASSED, exit 0);
-(2) B1 — confirmar a spec de `docs/ENGINEERING_B1_DATASET_SPEC.md` e implementar o
-fetcher; (3) B6 — reexecutar o harness com o dataset real após B1.
+`python scripts/homologation/aws_kms_audit.py` (esperado PASSED, exit 0);
+(2) B6 real — `scripts/dataset/validate_ingested_dataset.py` com `data/raw/binance/spot/*.csv.gz`;
+(3) decidir tratamento do gap `2023-03-24T13:00Z` (padrão: manter, sem interpolar).
+
+## B1 — dataset ingerido (atualizado)
+
+- 94 ZIPs de `data.binance.vision` (BTCUSDT+ETHUSDT, 1h, 2022-01→2025-11) em 176,7 s.
+- 34.319 barras por símbolo, cobertura 0,999971, 1 gap compartilhado em
+  `2023-03-24T13:00Z` (falha da exchange; não interpolado).
+- Manifesto versionado: `data/manifests/binance_spot_1h_2022-01_2025-11.json`
+  (SHA-256 por ZIP, por mês e por consolidado).
+- Formato `.csv.gz` (sem `pyarrow` no lock); `load_ohlcv` foi estendido para aceitar.
+- `train_oos` nos dados reais → `rejected` (F1 0,366; Sharpe 0,090; Brier 0,625).
+- Evidência: `docs/ENGINEERING_B1_INGESTION_RUN.md`.
 
 ## B3 — credencial real recebida (atualizado)
 

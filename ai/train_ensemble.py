@@ -16,12 +16,15 @@ import pandas as pd
 
 def load_ohlcv(path: str | Path) -> pd.DataFrame:
     source = Path(path)
-    if source.suffix.lower() == ".csv":
+    suffixes = [suffix.lower() for suffix in source.suffixes]
+    # O dataset do B1 é armazenado comprimido (`.csv.gz`) para caber no
+    # repositório de trabalho; pandas descomprime nativamente.
+    if suffixes[-2:] == [".csv", ".gz"] or suffixes[-1:] == [".csv"]:
         frame = pd.read_csv(source)
-    elif source.suffix.lower() in {".parquet", ".pq"}:
+    elif suffixes[-1:] in ([".parquet"], [".pq"]):
         frame = pd.read_parquet(source)
     else:
-        raise ValueError("dataset deve ser CSV ou Parquet")
+        raise ValueError("dataset deve ser CSV, CSV.GZ ou Parquet")
     timestamp_column = "timestamp" if "timestamp" in frame.columns else "open_time" if "open_time" in frame.columns else None
     if timestamp_column:
         frame[timestamp_column] = pd.to_datetime(frame[timestamp_column], utc=True, errors="raise")

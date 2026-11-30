@@ -342,3 +342,25 @@ rejeitadas pelo gate de calibração, mostrando que o gate não é carimbo.
 e o download real de `BTCUSDT-1h-2025-01.zip` trouxe 744 barras, enquanto
 `api.binance.com` segue 451. Aguarda confirmação de fonte/instrumentos/timeframe/período.
 Suíte: 519 passed, 2 skipped.
+
+## Unidade 12 — 2026-11-30 — B1: ingestão do arquivo público da Binance
+**Arquivos:** `scripts/dataset/fetch_binance_archive.py`, `tests/test_b1_archive_fetcher.py`
+(11 testes), `ai/train_ensemble.py` (loader aceita `.csv.gz`), `.gitignore`
+(`data/raw/`), `docs/ENGINEERING_B1_INGESTION_RUN.md`,
+`docs/ENGINEERING_B1_DATASET_SPEC.md` (status executado),
+`data/manifests/binance_spot_1h_2022-01_2025-11.json`.
+**Execução:** 94 ZIPs (2 símbolos × 47 meses) em 176,7 s; BTCUSDT e ETHUSDT com
+34.319 barras cada, cobertura 0,999971 e 1 gap compartilhado
+(`2023-03-24T13:00Z`, falha da exchange, documentada e não interpolada);
+`dataset_sha256` por símbolo no manifesto.
+**Achado:** `load_ohlcv` só aceitava `.csv`/`.parquet` — o dataset ingerido em
+`.csv.gz` (formato padrão, pois `pyarrow` não está no lock) não era consumível;
+loader estendido e coberto por teste.
+**Aceitação:** `train_oos` sobre BTCUSDT (34.319 barras) → `rejected`
+(F1 0,366; Sharpe 0,090; Brier 0,625; ECE 0,035), sem artefato persistido.
+O gate barra candidato descalibrado em dados reais.
+**Validação Testnet (repetida):** compra `19512358` e venda `19512375` `FILLED`
+(0,001 BTC), saldo final `9999.99998 USDT`; sonda de credencial 10/10 PASS.
+**B3:** auditoria reexecutada — segue `AccessDeniedException` em `us-east-2`
+(políticas ainda não aplicadas na AWS).
+Suíte: 530 passed, 2 skipped.

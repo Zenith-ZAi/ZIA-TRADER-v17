@@ -1,7 +1,7 @@
 # B1 — Especificação do dataset autorizado (proposta para aprovação)
 
-Data: 2026-11-30T19:27Z · Status: **PROPOSTA** — aguarda confirmação do
-proprietário para virar decisão registrada.
+Data: 2026-11-30T19:27Z · Status: **APROVADA e EXECUTADA** em 2026-11-30T22:13Z
+(ver `docs/ENGINEERING_B1_INGESTION_RUN.md`) — parâmetros abaixo são os vigentes.
 
 ## Evidência de acesso (medida neste Sandbox)
 
@@ -50,11 +50,15 @@ trades, taker base/quote, ignore), 44 KB. Sem chave, sem autenticação.
 6. `dataset_sha256` consolidado entra no metadata do treino — é o que amarra
    modelo a dataset no registry.
 
-### Layout de armazenamento
+### Layout de armazenamento (executado)
+
+Formato padrão **`.csv.gz`** (determinístico), com `--format parquet` disponível
+quando `pyarrow` estiver instalado. O loader de treino aceita `.csv.gz`.
 
 ```
 data/raw/binance/spot/BTCUSDT/1h/BTCUSDT-1h-2022-01.zip
-data/raw/binance/spot/BTCUSDT/1h/BTCUSDT-1h-2022-01.parquet
+data/raw/binance/spot/BTCUSDT/1h/BTCUSDT-1h-2022-01.csv.gz
+data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz   # consolidado
 data/raw/binance/spot/ETHUSDT/1h/...
 data/manifests/binance_spot_1h_2022-01_2025-11.json
 ```
@@ -79,9 +83,9 @@ apenas o manifesto é versionado.
   300 s máxima por request; histórico menor.
 - **CryptoCompare**: exige chave de API (401 hoje) — só com credencial.
 
-## Decisão pendente
+## Decisão
 
-Confirmar (ou ajustar) os quatro parâmetros: **fonte**, **instrumentos**,
-**timeframe** e **período**. Com o "ok", a próxima unidade implementa
-`scripts/dataset/fetch_binance_archive.py` (download idempotente + manifesto
-SHA-256 + conversão para Parquet) e roda a ingestão de ponta a ponta.
+Parâmetros **confirmados pelo proprietário** e executados: 94 arquivos, 47 meses,
+2 símbolos, 34.319 barras por símbolo, cobertura 0,999971, 1 gap compartilhado
+(`2023-03-24T13:00Z`). Implementação em `scripts/dataset/fetch_binance_archive.py`,
+evidência em `docs/ENGINEERING_B1_INGESTION_RUN.md`.
