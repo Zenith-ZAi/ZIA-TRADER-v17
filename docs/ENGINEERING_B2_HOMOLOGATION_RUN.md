@@ -111,3 +111,60 @@ para uma VPS/instância em região aceita pela Binance e rodar
 `binance-connector` e `python-dotenv`, executa o mesmo fluxo). É o caminho que
 casa com a recomendação de baixa latência perto da exchange, mas exige
 infraestrutura sua.
+
+---
+
+# B2 — Homologação na Binance Spot Testnet (tentativa 3) — APROVADO
+
+Data: 2026-11-30T04:43Z · Ambiente: Sandbox Manus (aarch64) · Scripts:
+`teste_testnet.py` e `scripts/homologation/b2_credentials_probe.py` · Endpoint:
+`https://testnet.binance.vision` · Credencial: Spot Testnet (chaves de 64
+caracteres, allowlist de IP desativada), importada por
+`.engineering/import_testnet_env.py` sem eco em log.
+
+## Execução do fluxo de ordens
+
+| Passo | Resultado | Evidência |
+| --- | --- | --- |
+| 0. Guarda de endpoint | **ok** | host `testnet.binance.vision`, HTTPS, produção recusada |
+| 1. `client.time()` | **ok** | `serverTime=1796013776047` |
+| 2. Saldos iniciais | **ok** | BNB=1, BTC=1, ETH=1, USDT=10000 |
+| 3. Compra a mercado 0,001 BTC | **FILLED** | `orderId=19193747`, `executedQty=0.00100000`, `quoteQty=60.27401000` |
+| 4. Venda a mercado 0,001 BTC | **FILLED** | `orderId=19193751`, `executedQty=0.00100000`, `quoteQty=60.27400000` |
+| 5. Saldo final | **ok** | USDT `9999.99999000` |
+| 6. Posição zerada | **ok** | BTC=1 (estoque de testnet intacto) |
+| 7. Veredito do script | **APROVADO** | compra e venda `FILLED`, round-trip completo |
+
+Custo do round-trip: `-0.00001 USDT` (spread/slippage de testnet). Nenhuma
+credencial foi impressa; o script só emite IDs, status e quantidades.
+
+## Prova do caminho de credencial do código (B2)
+
+`b2_credentials_probe.py` exercita `security/exchange_credentials.py` e o cliente
+CCXT em modo sandbox, **sem enviar ordens**:
+
+| Verificação | Resultado |
+| --- | --- |
+| Credencial resolvida pelo código | **PASS** |
+| Origem declarada `environment` | **PASS** |
+| Par de chaves completo (64/64) | **PASS** |
+| `repr`/`describe` sem valores de segredo | **PASS** |
+| Produção recusa credencial via ambiente | **PASS** |
+| Cofre configurado (`aws-kms`) não cai para ambiente | **PASS** |
+| Override `environment` barrado em produção | **PASS** |
+| Endpoint restrito à Spot Testnet | **PASS** |
+| Ticker público `BTC/USDT` | **PASS** (`last=60286.66`) |
+| Saldo privado autenticado | **PASS** (517 ativos com saldo > 0) |
+
+Veredito: `RESULTADO: APROVADO — credencial B2 aceita pela Spot Testnet (sem ordens)`.
+
+## Estado do B2
+
+- Caminho de credencial (código) **validado** contra a exchange real de testnet.
+- Fluxo de ordens (compra/venda a mercado, round-trip) **validado** com ordens
+  `FILLED` e IDs registrados acima.
+- Ambiente Demo Trading (`demo-api.binance.com`) permanece **HTTP 451** por
+  região — não é bloqueio de chave; a homologação foi concluída na Spot Testnet,
+  que é o alvo canônico de teste.
+- Pendente para fechar B2 em produção: credencial no cofre AWS KMS (B3) em vez
+  de `.env`, e `EXCHANGE_CREDENTIAL_SOURCE` sem override de ambiente.

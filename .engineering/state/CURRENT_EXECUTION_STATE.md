@@ -1,29 +1,43 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-30T03:29Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-30T04:45Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
-LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado
-LAST COMPLETED MODULE: `security/exchange_credentials.py` (B2) e cofre B3 durável
+LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado,
+B2 homologado na Spot Testnet
+LAST COMPLETED MODULE: homologação B2 na Spot Testnet (`teste_testnet.py` +
+`scripts/homologation/b2_credentials_probe.py`), 10/10 verificações PASS e
+round-trip de ordens FILLED (19193747 / 19193751)
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
-LAST VERIFIED COMMIT: `2bd5f41` em `master` (squash do PR #39) — CI de `master`
-verde; tag `v0.2.0-eng-contracts-security` publicada
-CURRENT BRANCH: `feat/b2-attempt2-demo` (a partir de `master`)
-WORKING TREE STATUS: limpo após o commit da unidade 8
+LAST VERIFIED COMMIT: `17e466a` em `master` (squash do PR #42, tentativa 2);
+tag `v0.2.0-eng-contracts-security` publicada em `2bd5f41`
+CURRENT BRANCH: `feat/b2-testnet-approved` (a partir de `master`)
+WORKING TREE STATUS: commit da unidade 9 (homologação B2 aprovada)
 MODIFIED FILES: nenhum pendente
 TESTS PASSED: **500** · TESTS FAILED: 0 · TESTS XFAILED: **0**
-TESTS BLOCKED: B1 dataset, B2 exchange, B3 homologação (boto3/store durável),
-B4 Redis, B5 Docker, B6 treino, B8-multi (ver `ENGINEERING_BLOCKERS.md`)
+TESTS BLOCKED: B1 dataset, B3 homologação AWS KMS, B4 Redis, B5 Docker, B6 treino,
+B8-multi (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
 CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta teste de
 integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
-REMAINING DEPENDENCIES: regeneração do lock com `boto3`, dataset OHLCV (B1),
-credenciais (B2), decisão de merge do PR #39
+REMAINING DEPENDENCIES: `ZIA_AWS_KMS_KEY_ID` + credencial AWS (B3), dataset OHLCV
+(B1), Redis local (B4), decisão de escopo de B1
 NEXT IMPLEMENTATION UNIT: **B4** (Redis real no Sandbox) — prioridade recomendada
-em `docs/ENGINEERING_BACKLOG_PRIORITY.md`; B2/B3 aguardam ação do proprietário
-EXACT NEXT ACTION: (1) B2 — corrigir permissão/IP da chave de Testnet e reexecutar
-`python teste_testnet.py`; (2) B3 — exportar `ZIA_AWS_KMS_KEY_ID` + credencial AWS e
-rodar `python scripts/homologation/aws_kms_audit.py`; (3) B4 — instalar Redis e
-trocar fakes por serviço real nos testes de lease/lock.
+em `docs/ENGINEERING_BACKLOG_PRIORITY.md`; B3 aguarda ação do proprietário
+EXACT NEXT ACTION: (1) B4 — instalar Redis, subir serviço local e trocar fakes por
+serviço real nos testes de lease/lock; (2) B3 — exportar `ZIA_AWS_KMS_KEY_ID` +
+credencial AWS e rodar `python scripts/homologation/aws_kms_audit.py`;
+(3) B1 — decisão de fonte/instrumento/timeframe para destravar Fases 3/4/5.
+
+## B2 — estado da homologação (atualizado)
+
+- **Spot Testnet: APROVADO** em 2026-11-30T04:43Z — `time()` ok, saldos
+  BNB/BTC/ETH/USDT presentes, compra e venda a mercado de 0,001 BTC ambas
+  `FILLED`, saldo final `9999.99999 USDT`, posição zerada.
+- Caminho de credencial do código validado (10/10 PASS), incluindo recusa em
+  produção e fail-closed com cofre configurado.
+- Demo Trading (`demo-api.binance.com`) segue **HTTP 451** por região do IP do
+  Sandbox; não bloqueia B2, pois a Testnet é o alvo de homologação.
+- Evidência completa em `docs/ENGINEERING_B2_HOMOLOGATION_RUN.md` (tentativa 3).
 
 ## Decisões registradas
 
