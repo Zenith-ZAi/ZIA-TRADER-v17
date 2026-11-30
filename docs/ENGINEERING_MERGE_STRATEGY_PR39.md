@@ -1,21 +1,22 @@
 # Estratégia de merge — PR #39
 
-Levantado em 2026-11-29T18:20Z. Base `master`, head `fix/ai-model-contracts`.
+Levantado em 2026-11-29T18:20Z, atualizado em 2026-11-30T01:22Z. Base `master`,
+head `fix/ai-model-contracts`.
 
 ## Estado verificado
 
 | Item | Valor |
 | --- | --- |
 | Estado | `OPEN`, não-draft, `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN` |
-| Commits | 10 (11 após a unidade B3/KMS) |
-| Arquivos | 34 (+2 arquivos do KMS e 1 doc após o push) |
-| Diff | +2145 / −16 |
-| CI | `test` SUCCESS, `container` SUCCESS, CodeRabbit `SKIPPED` |
+| Commits | 14 |
+| Arquivos | 50 |
+| Diff | +3942 / −23 |
+| CI | `test` SUCCESS (1m32s), `container` SUCCESS (1m37s), CodeRabbit `SKIPPED` |
 | Revisão humana | **nenhuma** (`reviewDecision` vazio) |
 | Proteção de `master` | **ausente** (`Branch not protected`) — sem required checks/reviews |
-| Dependências/migrations | **não alteradas** (sem `requirements*`, `*.lock`, `migrations/`, `Dockerfile`) |
+| Dependências/migrations | **alteradas de propósito**: `boto3==1.43.62` no `requirements.txt`/`requirements.lock` (hash-pinned) e migração aditiva `d4b8f1c7a2e5` (`credential_ciphertext_v1`); `Dockerfile` intacto |
 | Scan de segredos no diff | limpo (sem chaves AWS/GitHub/privadas) |
-| Suíte local (PostgreSQL 16) | 460 passed antes do KMS; número final no ledger |
+| Suíte local (PostgreSQL 16) | **500 passed**, 0 failed, 0 xfail |
 
 ## Riscos
 
@@ -27,8 +28,11 @@ Levantado em 2026-11-29T18:20Z. Base `master`, head `fix/ai-model-contracts`.
 3. **Sem homologação de produção**: o PR não habilita live, autonomia, ensemble
    runtime, ordens reais nem multi-tenant. Não deve ser lido como "pronto para
    produção".
-4. **KMS sem integração real**: `aws-kms` falha fechado sem `boto3`/credenciais;
-   aprovar o PR não homologa o cofre.
+4. **KMS sem integração real**: `boto3` está no lock e o store é durável, mas
+   não houve teste contra AWS KMS real; aprovar o PR não homologa o cofre.
+5. **Migração nova**: `d4b8f1c7a2e5` precisa ser aplicada no deploy antes de
+   habilitar `CREDENTIAL_VAULT_BACKEND=aws-kms`; sem a tabela o cofre falha
+   fechado (`VaultError`), não cai para env.
 
 ## Estratégia recomendada: squash merge
 
@@ -49,7 +53,9 @@ Contratos de IA: RSI/schema v2/bundle fail-closed, regime OHLC (herdado de #39)
 Registry: concorrência determinística (register idempotente) + lock simétrico
 Engenharia: harness de sandbox, estado de execução e relatórios auditáveis
 Segurança: WS por header Bearer; single-tenant explícito (B8); cofre fail-closed (B3)
-Testes: 460+ passed com PostgreSQL 16 real; nenhum xfail
+Testes: 500 passed com PostgreSQL 16 real; nenhum xfail
+Dependências: boto3/botocore/s3transfer/jmespath hash-pinned no lock
+Migração: d4b8f1c7a2e5 (credential_ciphertext_v1, aditiva, downgrade bloqueado)
 Fora de escopo: live trading, autonomia, multi-tenant, homologação de exchange/KMS
 ```
 
@@ -71,11 +77,12 @@ Fora de escopo: live trading, autonomia, multi-tenant, homologação de exchange
 - [x] CI `test` + `container` verdes no head atual
 - [x] Suíte local completa com PostgreSQL real, 0 failed, 0 xfail
 - [x] Contratos protegidos intactos (RSI, schema v2, bundle, regime)
-- [x] Sem alteração de dependências, migrations, Dockerfile ou compose
+- [x] Dependências e migração revisadas e justificadas (boto3 + `credential_ciphertext_v1`); Dockerfile/compose intactos
 - [x] Sem segredos no diff
 - [x] Gates de execução seguem fechados (live/autonomia/neural)
 - [ ] Revisão humana registrada — **pendente** (CodeRabbit não substitui)
-- [ ] Aprovação explícita do proprietário para o merge — **pendente**
+- [x] Aprovação explícita do proprietário para o merge — concedida em 2026-11-30,
+  condicionada a fechar B3 (boto3 + store durável) e iniciar B2 antes do merge
 
 ## Pós-merge
 
