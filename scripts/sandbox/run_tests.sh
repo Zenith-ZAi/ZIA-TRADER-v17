@@ -26,9 +26,17 @@ if pg_isready -h 127.0.0.1 -p 5432 >/dev/null 2>&1; then
   export TEST_DATABASE_URL="${TEST_DATABASE_URL:-postgresql+psycopg2://postgres:postgres@127.0.0.1:5432/zia_test}"
 fi
 
+# B4: com Redis local ativo, os testes de servico real rodam em vez de serem
+# pulados. Sem Redis (ex.: CI) eles ficam SKIPPED — nenhum servico obrigatorio.
+if [[ -z "${ZIA_REDIS_TEST_URL:-}" ]] && command -v redis-cli >/dev/null 2>&1 \
+   && redis-cli -h 127.0.0.1 -p 6379 ping >/dev/null 2>&1; then
+  export ZIA_REDIS_TEST_URL="redis://127.0.0.1:6379/0"
+fi
+
 case "$MODE" in
   unit)
     unset TEST_DATABASE_URL
+    unset ZIA_REDIS_TEST_URL
     python -m pytest -q tests -m "not integration" "$@" 2>&1 | tee "$LOG"
     ;;
   integration)
