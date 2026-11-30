@@ -65,6 +65,11 @@ class Settings(BaseSettings):
     CREDENTIAL_VAULT_STORE_BACKEND: str = os.getenv(
         "CREDENTIAL_VAULT_STORE_BACKEND", "database"
     )
+    # Credencial de exchange (B2): "auto" usa o cofre quando configurado e só
+    # aceita ambiente em desenvolvimento; "vault" exige cofre; "environment" é
+    # recusado em produção/staging.
+    EXCHANGE_CREDENTIAL_SOURCE: str = os.getenv("EXCHANGE_CREDENTIAL_SOURCE", "auto")
+    EXCHANGE_CREDENTIAL_PROVIDER: str = os.getenv("EXCHANGE_CREDENTIAL_PROVIDER", "binance")
     CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND: bool = (
         os.getenv("CREDENTIAL_VAULT_ALLOW_INSECURE_TEST_BACKEND", "false").lower() == "true"
     )

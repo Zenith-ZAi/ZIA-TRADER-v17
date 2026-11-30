@@ -16,7 +16,7 @@ Registro de bloqueios reais, com o pré-requisito exato que falta. Atualizado
 | ID | Bloqueio | Tipo | Pré-requisito exato | Impacto |
 | --- | --- | --- | --- | --- |
 | B1 | Dataset OHLCV autorizado | Dependência externa | Fonte aprovada + instrumento, timeframe, timezone, política de gaps e período | Fase 3/5 não avança; nenhuma promoção de modelo |
-| B2 | Homologação de exchange | Dependência externa + integração de credenciais | Credenciais de sandbox/testnet + critérios de homologação assinados pelo proprietário | Resolução de credencial via cofre implementada com fallback negado em produção; gate de execução real permanece fechado até assinatura |
+| B2 | Homologação de exchange | Integração pronta; homologação externa pendente | Conta testnet/demo, chaves provisionadas no cofre, janela e critérios assinados (checklist de 8 itens em `docs/ENGINEERING_B2_EXCHANGE_CREDENTIALS.md`) | Credencial resolvida por `security/exchange_credentials.py` (cofre manda, ambiente só em dev, produção recusa ambiente); startup recusa produção sem cofre quando `BINANCE_MODE` é testnet/demo/live |
 | B3 | KMS para credenciais | Implementação completa em código, homologação pendente | Teste de integração contra AWS KMS real (conta/credencial), CloudTrail habilitado e plano de rotação assinado | `boto3` no lockfile (hash-pinned), store durável `credential_ciphertext_v1` com migração e downgrade bloqueado. Cofre segue não `APPROVED`; nenhuma credencial real foi provisionada |
 | B4 | Redis ausente no Sandbox | Ambiente | Serviço Redis ou fakes formalizados | Lease/lock distribuído não validado em serviço real |
 | B5 | Docker ausente no Sandbox | Ambiente | Docker daemon | Build de imagem validado apenas no CI |

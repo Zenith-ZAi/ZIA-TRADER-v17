@@ -308,14 +308,30 @@ class CCXTAdapter:
         if exchange_class is None:
             raise MarketConnectorError(f"exchange CCXT não suportada: {exchange_name}")
         options = {"defaultType": self.market_type}
+        api_key, secret_key = self._credential_pair()
         self.exchange = exchange_class({
-            "apiKey": getattr(self.settings, "BINANCE_API_KEY", None),
-            "secret": getattr(self.settings, "BINANCE_SECRET_KEY", None),
+            "apiKey": api_key,
+            "secret": secret_key,
             "enableRateLimit": True,
             "options": options,
         })
         await self.exchange.load_markets()
         self.is_connected = True
+
+    def _credential_pair(self) -> tuple[str | None, str | None]:
+        """B2: credencial via cofre; ambiente apenas em desenvolvimento."""
+        from security.exchange_credentials import (
+            ExchangeCredentialsUnavailable,
+            resolve_exchange_credentials,
+        )
+
+        try:
+            credentials = resolve_exchange_credentials(self.settings, required=False)
+        except ExchangeCredentialsUnavailable as exc:
+            raise MarketConnectorError(str(exc)) from None
+        if credentials is None:
+            return None, None
+        return credentials.api_key, credentials.secret_key
 
     async def close(self) -> None:
         if self.exchange is not None:

@@ -206,3 +206,27 @@ acidente (backend default `none`) e foi reescrito para exercitar AWS KMS;
 configuração explicitamente.
 
 Suíte: **483 passed, 0 failed, 0 xfail**.
+
+## Unidade 10 — 2026-11-30 — B2: credencial de exchange via cofre
+
+**Arquivos:** `security/exchange_credentials.py` (novo),
+`execution/binance_adapter.py`, `execution/market_connector.py` (`CCXTAdapter`),
+`config/settings.py` (`EXCHANGE_CREDENTIAL_SOURCE`, `EXCHANGE_CREDENTIAL_PROVIDER`),
+`config/startup_validation.py` (gate de produção),
+`tests/test_exchange_credentials.py` (17), `docs/ENGINEERING_B2_EXCHANGE_CREDENTIALS.md`.
+
+**Regra:** cofre configurado manda e erro de cofre nunca cai para ambiente;
+ambiente só em desenvolvimento e rotulado `source="environment"`; produção/
+staging sem cofre recusa; `required=False` mantém leitura pública sem relaxar
+as regras. Erros traduzidos para `BinanceAdapterError`/`MarketConnectorError`,
+sem valor de segredo em mensagem.
+
+**Gate de startup:** em produção/staging com `BINANCE_MODE` em testnet/demo/live,
+`CREDENTIAL_VAULT_BACKEND` é obrigatório e `EXCHANGE_CREDENTIAL_SOURCE=environment`
+é recusado. `BINANCE_MODE=simulated` não exige cofre.
+
+**Pendente (externo):** checklist de 8 itens de homologação, incluindo conta
+testnet, chaves no cofre, janela, limites de risco, reconciliação, observabilidade,
+rollback e assinatura do proprietário. Gate de execução real permanece fechado.
+
+Suíte: **500 passed, 0 failed, 0 xfail**.

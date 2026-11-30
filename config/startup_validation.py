@@ -57,6 +57,21 @@ def production_configuration_errors(config: Any) -> list[str]:
     if not bool(getattr(config, "SHADOW_MODE_ENABLED", False)):
         errors.append("SHADOW_MODE_ENABLED deve permanecer true durante homologação")
 
+    # B2: em produção, credencial de exchange só pode vir do cofre (B3).
+    exchange_mode = str(getattr(config, "BINANCE_MODE", "simulated")).strip().lower()
+    if exchange_mode in {"testnet", "demo", "live"}:
+        vault_backend = str(getattr(config, "CREDENTIAL_VAULT_BACKEND", "none")).strip().lower()
+        if vault_backend in {"", "none"}:
+            errors.append(
+                "credencial de exchange exige CREDENTIAL_VAULT_BACKEND configurado "
+                "em produção/staging (B2/B3)"
+            )
+        credential_source = str(getattr(config, "EXCHANGE_CREDENTIAL_SOURCE", "auto")).strip().lower()
+        if credential_source == "environment":
+            errors.append(
+                "EXCHANGE_CREDENTIAL_SOURCE=environment é proibido em produção/staging"
+            )
+
     if not bool(getattr(config, "REQUIRE_PERSISTENT_DATABASE", False)):
         errors.append("REQUIRE_PERSISTENT_DATABASE deve ser true")
     if not bool(getattr(config, "REQUIRE_PERSISTENT_REDIS", False)):
