@@ -1,13 +1,13 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-30T01:18Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-30T01:31Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado
 LAST COMPLETED MODULE: `security/exchange_credentials.py` (B2) e cofre B3 durável
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
-LAST VERIFIED COMMIT: `4ae8184` (unidade 8, AWS KMS) — CI verde: test 1m18s,
-container 1m22s, CodeRabbit skipping; `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`
-CURRENT BRANCH: `fix/ai-model-contracts`
+LAST VERIFIED COMMIT: `2bd5f41` em `master` (squash do PR #39) — CI de `master`
+verde; tag `v0.2.0-eng-contracts-security` publicada
+CURRENT BRANCH: `chore/post-merge-pr39` (a partir de `master`)
 WORKING TREE STATUS: limpo após o commit da unidade 8
 MODIFIED FILES: nenhum pendente
 TESTS PASSED: **500** · TESTS FAILED: 0 · TESTS XFAILED: **0**
@@ -18,11 +18,11 @@ CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta tes
 integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
 REMAINING DEPENDENCIES: regeneração do lock com `boto3`, dataset OHLCV (B1),
 credenciais (B2), decisão de merge do PR #39
-NEXT IMPLEMENTATION UNIT: **merge do PR #39** (squash, autorizado) e depois
-homologação B2/B3 com credenciais reais
-EXACT NEXT ACTION: com CI verde no head final, executar squash merge do PR #39
-seguindo `docs/ENGINEERING_MERGE_STRATEGY_PR39.md` (título/corpo sugeridos),
-verificar CI em `master`, manter a branch e registrar o squash commit no ledger.
+NEXT IMPLEMENTATION UNIT: **homologação B2/B3** com credenciais reais (externa)
+ou próxima unidade de engenharia a definir pelo proprietário
+EXACT NEXT ACTION: PR #39 já mesclado (`2bd5f41`). Retomar de `master`; a próxima
+unidade depende de decisão do proprietário entre homologar B2/B3 com credenciais
+reais ou abrir nova frente. Não reabrir gates fechados sem autorização.
 
 ## Decisões registradas
 

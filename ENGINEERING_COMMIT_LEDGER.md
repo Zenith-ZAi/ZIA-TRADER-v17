@@ -230,3 +230,21 @@ testnet, chaves no cofre, janela, limites de risco, reconciliação, observabili
 rollback e assinatura do proprietário. Gate de execução real permanece fechado.
 
 Suíte: **500 passed, 0 failed, 0 xfail**.
+
+## Unidade 11 — 2026-11-30 — Squash merge do PR #39
+
+**PR:** #39 `fix/ai-model-contracts` → `master`, 14 commits, 50 arquivos,
++3942/−23. Checks finais no head `f1cd3f8`: `test` 1m31s, `container` 1m18s,
+CodeRabbit `skipping`; `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`.
+
+**Merge:** squash em 2026-11-30T01:25:25Z, commit `2bd5f41`
+(`feat: contratos de modelo, harness de engenharia e hardening de seguranca (#39)`).
+Branch `fix/ai-model-contracts` **mantida** (`delete_branch_on_merge=false`),
+como decidido na estratégia. Tag `v0.2.0-eng-contracts-security` publicada no
+commit do merge.
+
+**Pós-merge verificado:** CI em `master` no SHA `2bd5f41` = `success`
+(run 46334797829). Nenhum gate de execução foi aberto pelo merge: live trading,
+autonomia, neural/ensemble runtime, ordens reais e multi-tenant seguem fechados.
+
+**Observação:** este registro é documentação; o código já está em `master`.
