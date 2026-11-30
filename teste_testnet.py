@@ -22,7 +22,9 @@ from urllib.parse import urlparse
 from binance.spot import Spot
 from dotenv import load_dotenv
 
-ALLOWED_HOST = "testnet.binance.vision"
+# Apenas ambientes de fundos virtuais: Spot Testnet e Demo Trading.
+# api.binance.com (producao) nunca e aceito.
+ALLOWED_HOSTS = {"testnet.binance.vision", "demo-api.binance.com"}
 SYMBOL = "BTCUSDT"
 QUANTITY = "0.001"
 WATCHED_ASSETS = ("USDT", "BTC", "ETH", "BNB")
@@ -48,9 +50,10 @@ def load_testnet_config() -> tuple[str, str, str]:
     parsed = urlparse(base_url)
     if parsed.scheme != "https":
         raise TestnetGuardError("a URL da testnet precisa ser HTTPS")
-    if parsed.hostname != ALLOWED_HOST:
+    if parsed.hostname not in ALLOWED_HOSTS:
         raise TestnetGuardError(
-            f"host recusado ({parsed.hostname}); este script so opera em {ALLOWED_HOST}"
+            f"host recusado ({parsed.hostname}); este script so opera em "
+            f"{sorted(ALLOWED_HOSTS)}"
         )
     if parsed.path not in {"", "/"}:
         base_url = f"{parsed.scheme}://{parsed.netloc}"
@@ -92,7 +95,7 @@ def main() -> int:
         print(f"[ERRO] {exc}")
         return 2
 
-    print(f"[0] endpoint autorizado: {base_url} (fundos virtuais de testnet)")
+    print(f"[0] endpoint autorizado: {base_url} (fundos virtuais de demo/testnet)")
 
     client = Spot(api_key=api_key, api_secret=api_secret, base_url=base_url)
 
