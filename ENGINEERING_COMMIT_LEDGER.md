@@ -248,3 +248,25 @@ commit do merge.
 autonomia, neural/ensemble runtime, ordens reais e multi-tenant seguem fechados.
 
 **Observação:** este registro é documentação; o código já está em `master`.
+
+## Unidade 12 — 2026-11-30 — Harness de homologação (B2/B3) e revisão de backlog
+
+**Arquivos:** `teste_testnet.py`, `scripts/homologation/aws_kms_audit.py`,
+`tests/test_aws_kms_integration.py` (gated), `docs/ENGINEERING_B2_HOMOLOGATION_RUN.md`,
+`docs/ENGINEERING_B3_KMS_AUDIT.md`, `docs/ENGINEERING_BACKLOG_PRIORITY.md`.
+
+**B2 (tentativa 1):** guarda de endpoint e `time()` ok; `account()` recusado com
+401/-2015. Diagnóstico: assinatura própria reproduz a recusa (não é o conector),
+offset de relógio −277 ms, IP de saída `37.142.149.243`, demo/mainnet com HTTP
+451. Nenhuma ordem enviada; B2 permanece aberto.
+
+**B3 (auditoria):** harness com 5 verificações (DescribeKey, roundtrip, contexto
+errado, store durável com rotação, ausência de plaintext no banco) e teste de
+integração gated. Execução retornou `BLOCKED` (`exit=2`) porque o Sandbox não tem
+credencial AWS; testes ficam `SKIPPED` com razão explícita — pular não aprova.
+
+**Backlog:** B1 é o gargalo de valor (trava Fases 3/4/5); B4 é o melhor retorno
+por esforço (Redis no próprio Sandbox, sem credencial); B6 depende de B1 +
+hardware; B8-multi segue fechado por decisão de produto.
+
+Suíte: 500 passed + 2 skipped (gated por credencial AWS).
