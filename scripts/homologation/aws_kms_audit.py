@@ -39,6 +39,18 @@ CONTEXT = {"provider": "binance", "credential": "api_key"}
 WRONG_CONTEXT = {"provider": "binance", "credential": "api_secret"}
 
 
+def _region_from_arn(key_id: str) -> str | None:
+    """ARN de CMK carrega a regiao: `arn:aws:kms:<region>:<account>:key/<id>`.
+
+    Usar a regiao errada devolve `NotFoundException`, que parece "chave nao
+    existe" quando na verdade e configuracao (visto na homologacao real).
+    """
+    parts = key_id.split(":")
+    if len(parts) >= 6 and parts[0] == "arn" and parts[2] == "kms":
+        return parts[3] or None
+    return None
+
+
 def _fail(reason: str) -> int:
     print(json.dumps({"status": "FAILED", "reason": reason}, ensure_ascii=False))
     return 1
@@ -46,7 +58,10 @@ def _fail(reason: str) -> int:
 
 def main() -> int:
     key_id = (os.getenv("ZIA_AWS_KMS_KEY_ID") or "").strip()
-    region = (os.getenv("ZIA_AWS_KMS_REGION") or os.getenv("AWS_REGION") or "").strip()
+    arn_region = _region_from_arn(key_id)
+    explicit_region = (os.getenv("ZIA_AWS_KMS_REGION") or "").strip()
+    region = (explicit_region or arn_region or os.getenv("AWS_REGION") or "").strip()
+    region_source = "env" if explicit_region else ("arn" if arn_region else "AWS_REGION")
     if not key_id:
         print(
             json.dumps(
@@ -80,10 +95,13 @@ def main() -> int:
         raw = session.client("kms")
         described = raw.describe_key(KeyId=key_id)["KeyMetadata"]
     except Exception as exc:  # noqa: BLE001
-        return _fail(f"DescribeKey falhou: {type(exc).__name__}")
+        code = getattr(exc, "response", {}).get("Error", {}).get("Code") if hasattr(exc, "response") else None
+        detail = f"{type(exc).__name__}{f' ({code})' if code else ''}"
+        return _fail(f"DescribeKey falhou: {detail} na regiao {region or 'default'}")
 
     evidence: dict[str, object] = {
         "status": "PASSED",
+        "region": {"used": region or "default", "source": region_source},
         "key": {
             "arn_suffix": str(described.get("Arn", ""))[-12:],
             "state": described.get("KeyState"),
