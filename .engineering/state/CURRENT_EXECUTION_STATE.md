@@ -1,32 +1,43 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-30T04:45Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-30T05:41Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado,
-B2 homologado na Spot Testnet
-LAST COMPLETED MODULE: homologação B2 na Spot Testnet (`teste_testnet.py` +
-`scripts/homologation/b2_credentials_probe.py`), 10/10 verificações PASS e
-round-trip de ordens FILLED (19193747 / 19193751)
+B2 homologado na Spot Testnet, B4 fechado com Redis real
+LAST COMPLETED MODULE: B4 — Redis 7.0.15 real no Sandbox, 11 testes de serviço
+real e correção do TOCTOU de `renew_lock`/`release_lock` via `EVAL` CAS
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
-LAST VERIFIED COMMIT: `17e466a` em `master` (squash do PR #42, tentativa 2);
+LAST VERIFIED COMMIT: `256c094` em `master` (squash do PR #43, homologação B2);
 tag `v0.2.0-eng-contracts-security` publicada em `2bd5f41`
-CURRENT BRANCH: `feat/b2-testnet-approved` (a partir de `master`)
-WORKING TREE STATUS: commit da unidade 9 (homologação B2 aprovada)
+CURRENT BRANCH: `feat/b4-redis-real` (a partir de `master`)
+WORKING TREE STATUS: commit da unidade 10 (B4 Redis real)
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **500** · TESTS FAILED: 0 · TESTS XFAILED: **0**
-TESTS BLOCKED: B1 dataset, B3 homologação AWS KMS, B4 Redis, B5 Docker, B6 treino,
+TESTS PASSED: **511** · TESTS FAILED: 0 · TESTS XFAILED: **0**
+TESTS BLOCKED: B1 dataset, B3 homologação AWS KMS, B5 Docker, B6 treino,
 B8-multi (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
 CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta teste de
 integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
 REMAINING DEPENDENCIES: `ZIA_AWS_KMS_KEY_ID` + credencial AWS (B3), dataset OHLCV
-(B1), Redis local (B4), decisão de escopo de B1
-NEXT IMPLEMENTATION UNIT: **B4** (Redis real no Sandbox) — prioridade recomendada
-em `docs/ENGINEERING_BACKLOG_PRIORITY.md`; B3 aguarda ação do proprietário
-EXACT NEXT ACTION: (1) B4 — instalar Redis, subir serviço local e trocar fakes por
-serviço real nos testes de lease/lock; (2) B3 — exportar `ZIA_AWS_KMS_KEY_ID` +
-credencial AWS e rodar `python scripts/homologation/aws_kms_audit.py`;
-(3) B1 — decisão de fonte/instrumento/timeframe para destravar Fases 3/4/5.
+(B1), decisão de escopo de B1
+NEXT IMPLEMENTATION UNIT: **B6 pré-requisito leve** (harness de treino com dados
+sintéticos determinísticos) ou **B3** se a credencial AWS chegar; B1 depende de decisão
+EXACT NEXT ACTION: (1) `bash scripts/sandbox/redis_local.sh start` e depois
+`bash scripts/sandbox/run_tests.sh regression` (esperado 511 passed, 2 skipped);
+(2) B3 — exportar `ZIA_AWS_KMS_KEY_ID` + credencial AWS e rodar
+`python scripts/homologation/aws_kms_audit.py`; (3) B1 — decisão de
+fonte/instrumento/timeframe para destravar Fases 3/4/5.
+
+## B4 — Redis real (atualizado)
+
+- Redis **7.0.15** instalado no Sandbox; `scripts/sandbox/redis_local.sh` sobe
+  instância efêmera em `127.0.0.1:6379` (loopback, sem systemd).
+- `tests/test_redis_real_service.py`: **11 testes**, gated por
+  `ZIA_REDIS_TEST_URL` (11 SKIPPED sem serviço, CI intacto).
+- Achado corrigido: `renew_lock`/`release_lock` usavam `GET` + `EXPIRE`/`DEL`,
+  com janela TOCTOU que podia apagar o lock de outro dono; agora é `EVAL` CAS.
+- `run_tests.sh` detecta Redis local e exporta a variável automaticamente.
+- Evidência em `docs/ENGINEERING_B4_REDIS_HOMOLOGATION.md`.
 
 ## B2 — estado da homologação (atualizado)
 

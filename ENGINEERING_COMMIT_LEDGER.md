@@ -305,3 +305,18 @@ fail-closed com cofre configurado e `repr`/`describe` sem segredo.
 **Decisão:** B2 fechado na Testnet; a pendência restante é operacional
 (credencial no cofre B3), não de código.
 Suíte: 500 passed, 2 skipped.
+
+## Unidade 10 — 2026-11-30 — B4: Redis real e correção TOCTOU dos locks
+**Arquivos:** `scripts/sandbox/redis_local.sh` (start/stop/status/url),
+`tests/test_redis_real_service.py` (11 testes gated por `ZIA_REDIS_TEST_URL`),
+`infra/redis_cache.py` (`EVAL` compare-and-swap em `renew_lock`/`release_lock`),
+`scripts/sandbox/run_tests.sh` (detecção automática do Redis local),
+`docs/ENGINEERING_B4_REDIS_HOMOLOGATION.md`.
+**Ambiente:** Redis 7.0.15 instalado via apt no Sandbox, instância efêmera em
+`127.0.0.1:6379` (loopback, sem systemd, dados em `/tmp/zia-redis`).
+**Achado:** `GET` + `EXPIRE`/`DEL` abria janela em que o TTL expirava e o `DEL`
+do dono antigo apagava o lock recém-adquirido por outro dono. Corrigido com
+compare-and-swap atômico no servidor; fallback em memória mantém o caminho
+antigo, e falha de `EVAL` é fail-closed (nunca cai para o caminho não atômico).
+**Resultado:** 11 passed no arquivo isolado (11 skipped sem a variável);
+suíte completa **511 passed, 2 skipped** com Redis e PostgreSQL reais.

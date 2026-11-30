@@ -9,6 +9,23 @@ from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
+# Compare-and-swap atômico no servidor: sem janela entre ler o dono e agir.
+# Necessário porque um `get` seguido de `delete` pode apagar o lock de outro
+# dono caso o TTL expire entre as duas chamadas (B4).
+_RELEASE_SCRIPT = """
+if redis.call('GET', KEYS[1]) == ARGV[1] then
+    return redis.call('DEL', KEYS[1])
+end
+return 0
+"""
+
+_RENEW_SCRIPT = """
+if redis.call('GET', KEYS[1]) == ARGV[1] then
+    return redis.call('EXPIRE', KEYS[1], ARGV[2])
+end
+return 0
+"""
+
 
 class _InMemoryFallback:
     """Store local de testes/desenvolvimento; não é fonte de verdade para autonomia."""
@@ -182,17 +199,22 @@ class RedisCache:
         return RedisLease(self, key, token, ttl_seconds, renew_seconds).start()
 
     async def renew_lock(self, key: str, token: str, ttl_seconds: int = 30) -> bool:
+        ttl = max(2, int(ttl_seconds))
         try:
+            if self.is_persistent:
+                return bool(await self._call("eval", _RENEW_SCRIPT, 1, key, token, ttl))
             current = await self._call("get", key)
             if current != token:
                 return False
-            return bool(await self._call("expire", key, max(2, int(ttl_seconds))))
+            return bool(await self._call("expire", key, ttl))
         except Exception as exc:
             logger.warning("Falha ao renovar lock %s: %s", key, exc)
             return False
 
     async def release_lock(self, key: str, token: str) -> bool:
         try:
+            if self.is_persistent:
+                return bool(await self._call("eval", _RELEASE_SCRIPT, 1, key, token))
             current = await self._call("get", key)
             if current != token:
                 return False
