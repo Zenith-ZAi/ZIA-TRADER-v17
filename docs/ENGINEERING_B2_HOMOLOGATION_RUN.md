@@ -65,3 +65,49 @@ Segurança: as credenciais ficaram apenas em `.env` (modo `600`, coberto por
 `.gitignore`, confirmado com `git check-ignore`); nenhum valor foi impresso em
 log, terminal, commit ou neste relatório. O IP de saída registrado é
 infraestrutura do Sandbox, não segredo.
+
+---
+
+# Tentativa 2 — credenciais de Demo Trading (`demo-api.binance.com`)
+
+Data: 2026-11-30T03:28Z · Credenciais rotacionadas (par novo, 64/64 caracteres) ·
+Endpoint no `.env`: `https://demo-api.binance.com`
+
+## Resultado: bloqueio regional (HTTP 451), antes de qualquer autenticação
+
+| Verificação | Resultado | Interpretação |
+| --- | --- | --- |
+| `GET /api/v3/time` no demo (público) | **451** | bloqueio por IP/região, não por chave |
+| `GET /api/v3/account` no demo (assinado) | **451** | a chave sequer é avaliada |
+| Mesma URL com User-Agent de navegador | **451** | não é filtro de cliente |
+| IPv6 | indisponível no Sandbox | não há rota alternativa |
+| IP de saída | `37.142.149.243` | região restrita para o ambiente demo |
+| `GET /api/v3/time` na Testnet | **200** | Testnet continua alcançável |
+| Mesmas chaves novas na Testnet (assinado) | **401 / -2015** | são chaves do ambiente demo, não da Testnet |
+
+Mensagem da exchange: `Service unavailable from a restricted location according
+to 'b. Eligibility' in https://www.binance.com/en/terms`.
+
+## Conclusão
+
+O bloqueio é de **rede/região**, não de credencial: o endpoint de Demo Trading
+recusa qualquer requisição originada do IP do Sandbox, inclusive públicas. Não
+há, neste ambiente, proxy, IPv6 ou segundo ambiente autorizado que ofereça outra
+saída — verificado com `manus-device` (apenas o Sandbox está disponível).
+
+Nenhuma ordem foi enviada, nenhum saldo foi lido. B2 permanece aberto.
+
+## Dois caminhos para destravar
+
+**A. Chaves da Spot Testnet (mais rápido, funciona daqui).** Em
+`testnet.binance.vision`, criar/ajustar chave com "Enable Reading" e "Enable Spot
+& Margin Trading", allowlist de IP desativada ou contendo `37.142.149.243`, e
+apontar `BINANCE_TESTNET_URL=https://testnet.binance.vision`. O script roda sem
+mudança.
+
+**B. Executar em host de região permitida.** Copiar `teste_testnet.py` e `.env`
+para uma VPS/instância em região aceita pela Binance e rodar
+`bash scripts/homologation/run_smoke.sh` (cria venv isolado, instala
+`binance-connector` e `python-dotenv`, executa o mesmo fluxo). É o caminho que
+casa com a recomendação de baixa latência perto da exchange, mas exige
+infraestrutura sua.

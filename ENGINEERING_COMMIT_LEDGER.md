@@ -270,3 +270,20 @@ por esforço (Redis no próprio Sandbox, sem credencial); B6 depende de B1 +
 hardware; B8-multi segue fechado por decisão de produto.
 
 Suíte: 500 passed + 2 skipped (gated por credencial AWS).
+
+## Unidade 13 — 2026-11-30 — B2 tentativa 2 (Demo Trading) e bundle portátil
+
+**Arquivos:** `teste_testnet.py` (guarda aceita Spot Testnet e Demo Trading,
+nunca `api.binance.com`), `scripts/homologation/run_smoke.sh` (venv isolado),
+`docs/ENGINEERING_B2_HOMOLOGATION_RUN.md` (tentativa 2).
+
+**Resultado:** `demo-api.binance.com` responde **HTTP 451** inclusive em
+`/api/v3/time` público — bloqueio por IP/região, independente de User-Agent, sem
+IPv6 disponível e sem segundo ambiente autorizado (`manus-device` lista apenas o
+Sandbox). As chaves novas, testadas contra a Testnet, retornam 401/-2015 (são do
+ambiente demo). Nenhuma ordem enviada; B2 aberto.
+
+**Caminhos:** (A) chaves de Spot Testnet com permissões e IP liberados; (B)
+executar `run_smoke.sh` em host de região permitida.
+
+Suíte: 500 passed, 2 skipped (inalterada; apenas script e docs).

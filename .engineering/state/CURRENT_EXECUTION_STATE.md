@@ -1,13 +1,13 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-30T03:03Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-30T03:29Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado
 LAST COMPLETED MODULE: `security/exchange_credentials.py` (B2) e cofre B3 durável
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
 LAST VERIFIED COMMIT: `2bd5f41` em `master` (squash do PR #39) — CI de `master`
 verde; tag `v0.2.0-eng-contracts-security` publicada
-CURRENT BRANCH: `feat/homologation-harness` (a partir de `master`)
+CURRENT BRANCH: `feat/b2-attempt2-demo` (a partir de `master`)
 WORKING TREE STATUS: limpo após o commit da unidade 8
 MODIFIED FILES: nenhum pendente
 TESTS PASSED: **500** · TESTS FAILED: 0 · TESTS XFAILED: **0**
