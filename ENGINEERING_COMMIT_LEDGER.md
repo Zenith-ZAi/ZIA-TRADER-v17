@@ -320,3 +320,25 @@ compare-and-swap atômico no servidor; fallback em memória mantém o caminho
 antigo, e falha de `EVAL` é fail-closed (nunca cai para o caminho não atômico).
 **Resultado:** 11 passed no arquivo isolado (11 skipped sem a variável);
 suíte completa **511 passed, 2 skipped** com Redis e PostgreSQL reais.
+
+## Unidade 11 — 2026-11-30 — B3 (credencial real, bloqueio de política) + B6 (harness sintético) + B1 (spec)
+**Arquivos:** `scripts/homologation/aws_kms_audit.py` (região derivada do ARN e
+código de erro na falha), `tests/test_kms_audit_region.py` (3 testes),
+`learning/synthetic_dataset.py`, `scripts/homologation/b6_training_harness.py`,
+`tests/test_b6_synthetic_harness.py` (5 testes),
+`docs/ENGINEERING_B3_KMS_ACCESS_FIX.md`, `docs/ENGINEERING_B6_TRAINING_HARNESS.md`,
+`docs/ENGINEERING_B1_DATASET_SPEC.md`.
+**B3:** credencial AWS carregada em `~/.aws` e `/home/ubuntu/.zia/aws-kms.env`
+(modo 600, fora do repositório). `sts:GetCallerIdentity` ok (conta `034926093592`,
+usuário `Manus-ZiaV17`); `DescribeKey`/`Encrypt`/`GenerateDataKey` retornam
+`AccessDeniedException` na região correta (`us-east-2`, derivada do ARN). Bloqueio
+é de política, não de código; políticas exatas (key policy + IAM) documentadas.
+**B6:** gerador sintético determinístico (fingerprint SHA-256, invariantes OHLCV,
+grade UTC sem gaps) e harness que roda `train_oos` real com registry SQLite;
+duas execuções com seed 42 produzem fingerprint, decisão e F1 idênticos
+(`deterministic=true`, `gates_consistent=true`); três seeds independentes são
+rejeitadas pelo gate de calibração, mostrando que o gate não é carimbo.
+**B1:** spec proposta com evidência de acesso — `data.binance.vision` responde 200
+e o download real de `BTCUSDT-1h-2025-01.zip` trouxe 744 barras, enquanto
+`api.binance.com` segue 451. Aguarda confirmação de fonte/instrumentos/timeframe/período.
+Suíte: 519 passed, 2 skipped.
