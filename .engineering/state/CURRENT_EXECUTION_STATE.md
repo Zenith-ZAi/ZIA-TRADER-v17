@@ -1,13 +1,13 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-30T01:31Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-11-30T03:03Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado
 LAST COMPLETED MODULE: `security/exchange_credentials.py` (B2) e cofre B3 durável
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
 LAST VERIFIED COMMIT: `2bd5f41` em `master` (squash do PR #39) — CI de `master`
 verde; tag `v0.2.0-eng-contracts-security` publicada
-CURRENT BRANCH: `chore/post-merge-pr39` (a partir de `master`)
+CURRENT BRANCH: `feat/homologation-harness` (a partir de `master`)
 WORKING TREE STATUS: limpo após o commit da unidade 8
 MODIFIED FILES: nenhum pendente
 TESTS PASSED: **500** · TESTS FAILED: 0 · TESTS XFAILED: **0**
@@ -18,11 +18,12 @@ CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta tes
 integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
 REMAINING DEPENDENCIES: regeneração do lock com `boto3`, dataset OHLCV (B1),
 credenciais (B2), decisão de merge do PR #39
-NEXT IMPLEMENTATION UNIT: **homologação B2/B3** com credenciais reais (externa)
-ou próxima unidade de engenharia a definir pelo proprietário
-EXACT NEXT ACTION: PR #39 já mesclado (`2bd5f41`). Retomar de `master`; a próxima
-unidade depende de decisão do proprietário entre homologar B2/B3 com credenciais
-reais ou abrir nova frente. Não reabrir gates fechados sem autorização.
+NEXT IMPLEMENTATION UNIT: **B4** (Redis real no Sandbox) — prioridade recomendada
+em `docs/ENGINEERING_BACKLOG_PRIORITY.md`; B2/B3 aguardam ação do proprietário
+EXACT NEXT ACTION: (1) B2 — corrigir permissão/IP da chave de Testnet e reexecutar
+`python teste_testnet.py`; (2) B3 — exportar `ZIA_AWS_KMS_KEY_ID` + credencial AWS e
+rodar `python scripts/homologation/aws_kms_audit.py`; (3) B4 — instalar Redis e
+trocar fakes por serviço real nos testes de lease/lock.
 
 ## Decisões registradas
 
