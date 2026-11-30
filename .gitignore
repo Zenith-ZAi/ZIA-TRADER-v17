@@ -19,6 +19,8 @@ __pycache__/
 venv/
 
 # Dados e artefatos locais
+# Dataset B1 é reproduzível por URL + SHA-256 no manifesto; o binário não entra no Git.
+data/raw/
 data/*.db
 data/*.csv
 data/public_backtest_comparison.json
