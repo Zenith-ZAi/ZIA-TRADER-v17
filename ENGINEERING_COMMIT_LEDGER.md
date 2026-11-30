@@ -287,3 +287,21 @@ ambiente demo). Nenhuma ordem enviada; B2 aberto.
 executar `run_smoke.sh` em host de região permitida.
 
 Suíte: 500 passed, 2 skipped (inalterada; apenas script e docs).
+
+## Unidade 9 — 2026-11-30 — B2 homologado na Spot Testnet (tentativa 3)
+**Arquivos:** `scripts/homologation/b2_credentials_probe.py` (sonda de credencial
+e de endpoint, somente leitura), `docs/ENGINEERING_B2_HOMOLOGATION_RUN.md`
+(tentativa 3), `.engineering/state/CURRENT_EXECUTION_STATE.md`,
+`ENGINEERING_BLOCKERS.md`.
+**Credencial:** chaves de Spot Testnet (64/64) importadas para `.env` (modo 600,
+ignorado pelo Git) por `.engineering/import_testnet_env.py`, que valida host
+(`testnet.binance.vision`), esquema HTTPS e tamanho — sem eco de valores.
+**Resultado:** `time()` ok (`serverTime=1796013776047`); saldos BNB=1, BTC=1,
+ETH=1, USDT=10000; compra a mercado 0,001 BTC `FILLED` (`orderId=19193747`,
+`quoteQty=60.27401000`); venda a mercado 0,001 BTC `FILLED`
+(`orderId=19193751`, `quoteQty=60.27400000`); saldo final `9999.99999 USDT`;
+posição zerada. Sonda de credencial: 10/10 PASS, incluindo recusa em produção,
+fail-closed com cofre configurado e `repr`/`describe` sem segredo.
+**Decisão:** B2 fechado na Testnet; a pendência restante é operacional
+(credencial no cofre B3), não de código.
+Suíte: 500 passed, 2 skipped.
