@@ -364,3 +364,23 @@ O gate barra candidato descalibrado em dados reais.
 **B3:** auditoria reexecutada — segue `AccessDeniedException` em `us-east-2`
 (políticas ainda não aplicadas na AWS).
 Suíte: 530 passed, 2 skipped.
+
+## Unidade 13 — segurança da conexão e estudo de calibração (2026-12-01)
+
+**Escopo:** laudo de segurança da conexão com a exchange, estudo de calibração/features
+no BTCUSDT real e métrica de skill de Brier (aditiva).
+**Segurança:** 0 ocorrências dos segredos em 13,66 MB de histórico Git; `.env` `600` e
+ignorado (rastreado apenas em `a074b02`, com placeholders, removido em `a020497`);
+sem `verify=False`; host fixado; mainnet atrás de gate duplo. Repositório é **público**
+e o IP de egresso é dinâmico — ambos registrados como risco operacional.
+**Achado B6:** gate `brier < 0,2` exige BSS 0,681 em 3 classes (inatingível). Baselines:
+uniforme 0,6667; climatologia 0,6232; modelo 0,6254 (skill ~0,3%). Melhor experimento
+(features estendidas + isotônica): Brier 0,6216, BSS 0,0099, ECE 0,0213.
+**Sharpe:** negativo em todas as 8 regras de posição testadas (atrito 15 bps × turnover
+0,265/barra). Hipótese h12/±0,3% + confiança 0,55 dá +0,52 em 1 de 12 configs, sem
+walk-forward — registrada, **não promovida**.
+**Código:** `learning/probability_skill.py` (novo), skill em `probability_metrics`
+(`reference_priors` sem vazamento), `train_oos(min_brier_skill=None)` + CLI, evidência
+do B1 com BSS; 8 testes novos. Nenhum gate foi afrouxado.
+**B3:** auditoria reexecutada — segue `AccessDeniedException` em `us-east-2`.
+Suíte: 538 passed, 2 skipped.

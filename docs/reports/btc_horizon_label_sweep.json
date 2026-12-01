@@ -1,0 +1,125 @@
+{
+  "source": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+  "configs": {
+    "h3_t0.001": {
+      "rows_test": 6824,
+      "label_distribution": {
+        "2": 0.4261,
+        "0": 0.408,
+        "1": 0.1658
+      },
+      "prior_brier": 0.627815,
+      "brier": 0.623628,
+      "bss_prior": 0.006669,
+      "ece": 0.034013,
+      "f1_macro": 0.357926,
+      "mean_abs_forward_return": 0.005209,
+      "sharpe_argmax": -9.777,
+      "trades_argmax": 1975,
+      "net_argmax": -5.7146,
+      "sharpe_confidence": -7.298,
+      "trades_confidence": 1014,
+      "net_confidence": -1.7124
+    },
+    "h3_t0.003": {
+      "rows_test": 6824,
+      "label_distribution": {
+        "1": 0.4377,
+        "2": 0.2904,
+        "0": 0.272
+      },
+      "prior_brier": 0.648638,
+      "brier": 0.615213,
+      "bss_prior": 0.05153,
+      "ece": 0.03156,
+      "f1_macro": 0.370869,
+      "mean_abs_forward_return": 0.005209,
+      "sharpe_argmax": -11.157,
+      "trades_argmax": 2206,
+      "net_argmax": -6.5247,
+      "sharpe_confidence": -17.161,
+      "trades_confidence": 1735,
+      "net_confidence": -3.7096
+    },
+    "h12_t0.001": {
+      "rows_test": 6822,
+      "label_distribution": {
+        "2": 0.4646,
+        "0": 0.4486,
+        "1": 0.0868
+      },
+      "prior_brier": 0.580448,
+      "brier": 0.57783,
+      "bss_prior": 0.004511,
+      "ece": 0.033424,
+      "f1_macro": 0.337055,
+      "mean_abs_forward_return": 0.011009,
+      "sharpe_argmax": -5.324,
+      "trades_argmax": 1708,
+      "net_argmax": -6.1843,
+      "sharpe_confidence": -2.033,
+      "trades_confidence": 1142,
+      "net_confidence": -1.2137
+    },
+    "h12_t0.003": {
+      "rows_test": 6822,
+      "label_distribution": {
+        "2": 0.3888,
+        "0": 0.3737,
+        "1": 0.2375
+      },
+      "prior_brier": 0.655905,
+      "brier": 0.651961,
+      "bss_prior": 0.006012,
+      "ece": 0.041489,
+      "f1_macro": 0.383007,
+      "mean_abs_forward_return": 0.011009,
+      "sharpe_argmax": -4.344,
+      "trades_argmax": 1691,
+      "net_argmax": -5.0457,
+      "sharpe_confidence": 0.523,
+      "trades_confidence": 382,
+      "net_confidence": 0.1972
+    },
+    "h24_t0.001": {
+      "rows_test": 6819,
+      "label_distribution": {
+        "2": 0.4851,
+        "0": 0.459,
+        "1": 0.0559
+      },
+      "prior_brier": 0.553644,
+      "brier": 0.556951,
+      "bss_prior": -0.005972,
+      "ece": 0.039005,
+      "f1_macro": 0.333974,
+      "mean_abs_forward_return": 0.015587,
+      "sharpe_argmax": -3.574,
+      "trades_argmax": 1546,
+      "net_argmax": -5.748,
+      "sharpe_confidence": -2.248,
+      "trades_confidence": 1602,
+      "net_confidence": -2.2562
+    },
+    "h24_t0.003": {
+      "rows_test": 6819,
+      "label_distribution": {
+        "2": 0.4315,
+        "0": 0.4079,
+        "1": 0.1606
+      },
+      "prior_brier": 0.624171,
+      "brier": 0.630831,
+      "bss_prior": -0.010671,
+      "ece": 0.043796,
+      "f1_macro": 0.34019,
+      "mean_abs_forward_return": 0.015587,
+      "sharpe_argmax": -2.827,
+      "trades_argmax": 1512,
+      "net_argmax": -4.5475,
+      "sharpe_confidence": -2.29,
+      "trades_confidence": 654,
+      "net_confidence": -1.6236
+    }
+  }
+}

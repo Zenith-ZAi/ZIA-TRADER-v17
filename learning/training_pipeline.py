@@ -116,6 +116,7 @@ def train_oos(
     transaction_cost_bps: float = 10.0,
     slippage_bps: float = 5.0,
     max_ece: float = 0.10,
+    min_brier_skill: float | None = None,
     registry_store: ModelRegistryStore | None = None,
     report_path: str | Path = "docs/reports/model-validation-latest.md",
 ) -> Dict[str, Any]:
@@ -140,6 +141,9 @@ def train_oos(
         raise ValueError("custos e slippage devem ser finitos e não negativos")
     if not np.isfinite([min_validation_f1, min_oos_sharpe, max_brier, max_ece]).all():
         raise ValueError("limiares de promoção devem ser finitos")
+    if min_brier_skill is not None:
+        if not np.isfinite(float(min_brier_skill)) or not -1.0 <= float(min_brier_skill) <= 1.0:
+            raise ValueError("min_brier_skill deve ser finito e estar em [-1, 1]")
     if not 0 <= float(min_validation_f1) <= 1 or not 0 <= float(max_brier) <= 2 or not 0 <= float(max_ece) <= 1:
         raise ValueError("limiares de classificação/calibração fora dos limites")
     if not np.isfinite([train_fraction, validation_fraction]).all():
@@ -267,8 +271,15 @@ def train_oos(
                 y_test, test_predictions, forward_test,
                 transaction_cost_bps=transaction_cost_bps, slippage_bps=slippage_bps,
             )
-            valid_calibration = probability_metrics(y_valid.to_numpy(dtype=int), valid_probabilities)
-            test_calibration = probability_metrics(y_test.to_numpy(dtype=int), test_probabilities)
+            train_priors = (
+                y_train.value_counts(normalize=True).reindex([0, 1, 2]).fillna(0.0).to_numpy(dtype=float)
+            )
+            valid_calibration = probability_metrics(
+                y_valid.to_numpy(dtype=int), valid_probabilities, reference_priors=train_priors
+            )
+            test_calibration = probability_metrics(
+                y_test.to_numpy(dtype=int), test_probabilities, reference_priors=train_priors
+            )
             candidate_metadata["validation_metrics"] = valid_metrics
             candidate_metadata["test_metrics"] = test_metrics
             candidate_metadata["training_class_distribution"] = {
@@ -297,6 +308,13 @@ def train_oos(
                 and wf_aggregate["model_classification"]["ece"] <= float(max_ece)
                 and bool(wf_aggregate["outperforms_all_baselines"])
                 and (previous_f1 < 0.0 or valid_metrics["f1_macro"] > previous_f1)
+                and (
+                    min_brier_skill is None
+                    or (
+                        test_calibration["brier_skill_climatology"] >= float(min_brier_skill)
+                        and valid_calibration["brier_skill_climatology"] >= float(min_brier_skill)
+                    )
+                )
             )
             candidate_metadata["decision"] = "accepted" if accepted else "rejected"
             candidate_metadata["registry_status"] = "active" if accepted else "rejected"
@@ -321,6 +339,7 @@ def train_oos(
                 "min_oos_sharpe": float(min_oos_sharpe),
                 "max_brier": float(max_brier),
                 "max_ece": float(max_ece),
+                "min_brier_skill": None if min_brier_skill is None else float(min_brier_skill),
             }
 
             if accepted:
@@ -392,6 +411,7 @@ def main() -> None:
     parser.add_argument("--min-oos-sharpe", type=float, default=0.5)
     parser.add_argument("--max-brier", type=float, default=0.2)
     parser.add_argument("--max-ece", type=float, default=0.10)
+    parser.add_argument("--min-brier-skill", type=float, default=None)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--walk-forward-folds", type=int, default=3)
     parser.add_argument("--purge-gap", type=int)
@@ -410,6 +430,7 @@ def main() -> None:
         min_oos_sharpe=args.min_oos_sharpe,
         max_brier=args.max_brier,
         max_ece=args.max_ece,
+        min_brier_skill=args.min_brier_skill,
         seed=args.seed,
         walk_forward_folds=args.walk_forward_folds,
         purge_gap=args.purge_gap,
