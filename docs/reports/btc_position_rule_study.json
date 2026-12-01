@@ -1,0 +1,100 @@
+{
+  "rows_test": 6824,
+  "forward_return_std_per_bar": 0.007911,
+  "mean_abs_forward_return": 0.005209,
+  "cost_bps_per_turnover": 15.0,
+  "cost_as_multiple_of_mean_abs_return": 0.288,
+  "rules": {
+    "argmax:none": {
+      "sharpe_annualized": -9.006,
+      "net_return_sum": -5.2579,
+      "trades": 1808,
+      "turnover_per_bar": 0.265,
+      "exposure": 1.0
+    },
+    "confidence:0.40": {
+      "sharpe_annualized": -8.996,
+      "net_return_sum": -5.2072,
+      "trades": 2019,
+      "turnover_per_bar": 0.296,
+      "exposure": 0.951
+    },
+    "confidence:0.45": {
+      "sharpe_annualized": -9.006,
+      "net_return_sum": -4.7701,
+      "trades": 2598,
+      "turnover_per_bar": 0.381,
+      "exposure": 0.643
+    },
+    "confidence:0.50": {
+      "sharpe_annualized": -6.46,
+      "net_return_sum": -2.012,
+      "trades": 1570,
+      "turnover_per_bar": 0.23,
+      "exposure": 0.183
+    },
+    "confidence:0.55": {
+      "sharpe_annualized": -4.619,
+      "net_return_sum": -0.5963,
+      "trades": 407,
+      "turnover_per_bar": 0.06,
+      "exposure": 0.037
+    },
+    "confidence:0.60": {
+      "sharpe_annualized": -3.519,
+      "net_return_sum": -0.3292,
+      "trades": 231,
+      "turnover_per_bar": 0.034,
+      "exposure": 0.021
+    },
+    "margin:0.05": {
+      "sharpe_annualized": -11.133,
+      "net_return_sum": -4.999,
+      "trades": 2896,
+      "turnover_per_bar": 0.424,
+      "exposure": 0.673
+    },
+    "margin:0.10": {
+      "sharpe_annualized": -10.877,
+      "net_return_sum": -3.6174,
+      "trades": 2425,
+      "turnover_per_bar": 0.355,
+      "exposure": 0.398
+    },
+    "margin:0.15": {
+      "sharpe_annualized": -9.037,
+      "net_return_sum": -1.9141,
+      "trades": 1497,
+      "turnover_per_bar": 0.219,
+      "exposure": 0.18
+    },
+    "margin:0.20": {
+      "sharpe_annualized": -6.319,
+      "net_return_sum": -0.8812,
+      "trades": 662,
+      "turnover_per_bar": 0.097,
+      "exposure": 0.067
+    },
+    "long_only:0.45": {
+      "sharpe_annualized": -6.71,
+      "net_return_sum": -2.9437,
+      "trades": 1972,
+      "turnover_per_bar": 0.289,
+      "exposure": 0.462
+    },
+    "long_only:0.50": {
+      "sharpe_annualized": -4.693,
+      "net_return_sum": -1.2399,
+      "trades": 1090,
+      "turnover_per_bar": 0.16,
+      "exposure": 0.131
+    },
+    "long_only:0.55": {
+      "sharpe_annualized": -2.928,
+      "net_return_sum": -0.3219,
+      "trades": 290,
+      "turnover_per_bar": 0.042,
+      "exposure": 0.026
+    }
+  }
+}

@@ -13,6 +13,7 @@ from sklearn.metrics import f1_score
 from ai.ensemble_model import EnsembleModel
 from core.dataset_integrity import sha256_frame, validate_ohlcv
 from core.feature_pipeline import FeaturePipeline
+from learning.probability_skill import brier_skill_score, climatology_brier, label_priors, uniform_brier
 
 
 ACTION_BY_CLASS = {0: "sell", 1: "hold", 2: "buy"}
@@ -64,8 +65,17 @@ def make_walk_forward_splits(
     return splits
 
 
-def probability_metrics(y_true: np.ndarray | pd.Series, probabilities: np.ndarray) -> dict[str, Any]:
-    """Brier multiclasses, ECE top-label e pontos da reliability curve."""
+def probability_metrics(
+    y_true: np.ndarray | pd.Series,
+    probabilities: np.ndarray,
+    *,
+    reference_priors: np.ndarray | list[float] | None = None,
+) -> dict[str, Any]:
+    """Brier multiclasses, ECE top-label, reliability curve e skill contra baselines.
+
+    `reference_priors` mede o skill contra a climatologia do *treino* (sem vazamento).
+    Sem ele, o baseline de climatologia usa `y_true`, o que favorece o modelo.
+    """
     truth = np.asarray(y_true, dtype=int).reshape(-1)
     probs = np.asarray(probabilities, dtype=float)
     if probs.ndim != 2 or probs.shape != (len(truth), 3) or len(truth) == 0:
@@ -80,6 +90,13 @@ def probability_metrics(y_true: np.ndarray | pd.Series, probabilities: np.ndarra
     correct = (predicted == truth).astype(float)
     one_hot = np.eye(3, dtype=float)[truth]
     brier = float(np.mean(np.sum((probs - one_hot) ** 2, axis=1)))
+    priors = (
+        np.asarray(reference_priors, dtype=float).reshape(-1)
+        if reference_priors is not None
+        else label_priors(truth)
+    )
+    baseline_uniform = uniform_brier(3)
+    baseline_climatology = climatology_brier(priors)
     bins = np.linspace(0.0, 1.0, 11)
     curve = []
     ece = 0.0
@@ -97,6 +114,14 @@ def probability_metrics(y_true: np.ndarray | pd.Series, probabilities: np.ndarra
         curve.append({"lower": lower, "upper": upper, "count": count, "mean_confidence": mean_confidence, "accuracy": accuracy})
     return {
         "brier_score": brier,
+        "baseline_brier_uniform": baseline_uniform,
+        "baseline_brier_climatology": baseline_climatology,
+        "brier_skill_uniform": brier_skill_score(brier, baseline_uniform),
+        # Climatologia degenerada (uma única classe no bloco) não tem skill definido.
+        "brier_skill_climatology": (
+            brier_skill_score(brier, baseline_climatology) if baseline_climatology > 0 else 0.0
+        ),
+        "reference_priors": [float(value) for value in priors],
         "ece": float(ece),
         "reliability_curve": curve,
         "accuracy": float(correct.mean()),

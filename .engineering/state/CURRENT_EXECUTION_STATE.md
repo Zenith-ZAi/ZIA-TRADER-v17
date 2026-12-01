@@ -1,6 +1,6 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-11-30T22:20Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-12-01T16:55Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado,
 B2 homologado na Spot Testnet, B4 fechado com Redis real
@@ -9,10 +9,10 @@ LAST COMPLETED MODULE: B1 — ingestão do arquivo público da Binance (94 ZIPs,
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
 LAST VERIFIED COMMIT: `5589339` em `master` (squash do PR #45, B6 + KMS + B1 spec);
 tag `v0.2.0-eng-contracts-security` publicada em `2bd5f41`
-CURRENT BRANCH: `feat/b1-ingestion` (a partir de `master`)
+CURRENT BRANCH: `feat/b6-calibration-study` (a partir de `master`)
 WORKING TREE STATUS: commit da unidade 12 (B1 ingestão)
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **530** · TESTS FAILED: 0 · TESTS XFAILED: **0**
+TESTS PASSED: **538** · TESTS FAILED: 0 · TESTS XFAILED: **0**
 TESTS BLOCKED: B3 homologação AWS KMS (política), B5 Docker, B8-multi
 (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
@@ -20,13 +20,25 @@ CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta tes
 integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
 REMAINING DEPENDENCIES: permissões IAM/key policy do KMS (B3) e decisão sobre o
 gap de 2023-03-24T13:00Z no dataset
-NEXT IMPLEMENTATION UNIT: **B6 sobre dados reais** — varredura de features/
-hiperparâmetros para tentar passar o gate de calibração; B3 fecha ao aplicar as políticas
+NEXT IMPLEMENTATION UNIT: **B6 etapa 2** — meta-labeling/triple-barrier e rótulo com
+custo embutido; B3 fecha ao aplicar as políticas (auditoria segue `AccessDenied`)
 EXACT NEXT ACTION: (1) B3 — aplicar key policy + IAM policy de
 `docs/ENGINEERING_B3_KMS_ACCESS_FIX.md` e rodar
 `python scripts/homologation/aws_kms_audit.py` (esperado PASSED, exit 0);
-(2) B6 real — `scripts/dataset/validate_ingested_dataset.py` com `data/raw/binance/spot/*.csv.gz`;
-(3) decidir tratamento do gap `2023-03-24T13:00Z` (padrão: manter, sem interpolar).
+(2) decidir com o usuário se `min_brier_skill=0.02` substitui o gate absoluto de Brier
+(proposta em `docs/ENGINEERING_B6_CALIBRATION_STUDY.md`, seção 7);
+(3) B6 etapa 2 — walk-forward dedicado da hipótese h12/±0,3% + filtro de confiança 0,55.
+
+## B6 — estudo de calibração em dados reais (novo)
+
+- Gate de Brier 0,2 é **matematicamente inatingível** em 3 classes: exige BSS 0,681.
+- Baselines no teste: uniforme 0,6667; climatologia 0,6232; modelo 0,6254 → skill ~0,3%.
+- Melhor experimento (features estendidas + isotônica): Brier 0,6216, BSS 0,0099, ECE 0,0213.
+- Sharpe negativo em todas as 8 regras de posição (atrito de 15 bps × turnover 0,265/barra).
+- Hipótese h12/±0,3% + confiança 0,55: Sharpe +0,52 em 1 de 12 configs — **não promovida**.
+- Implementado (aditivo): `learning/probability_skill.py`, skill em `probability_metrics`,
+  `train_oos(min_brier_skill=None)` e CLI; 8 testes novos.
+- Evidência: `docs/ENGINEERING_B6_CALIBRATION_STUDY.md`.
 
 ## B1 — dataset ingerido (atualizado)
 

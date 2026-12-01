@@ -42,6 +42,8 @@ evidence = {
     "oos_sharpe_proxy": (report.get("test_metrics") or {}).get("sharpe_proxy"),
     "brier": report.get("calibration_brier"),
     "ece": report.get("calibration_ece"),
+    "baseline_brier_climatology": (report.get("calibration") or {}).get("baseline_brier_climatology"),
+    "brier_skill_climatology": (report.get("calibration") or {}).get("brier_skill_climatology"),
     "class_distribution": report.get("training_class_distribution"),
     "artifact_persisted": (WORK / "models" / "ensemble_metadata.json").is_file(),
     "artifact_sha256": artifact_sha256(WORK / "models")
