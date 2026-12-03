@@ -103,7 +103,12 @@ Promover isso seria exatamente o erro que o MASTER PROMPT proíbe: transformar u
 
 Nenhum limiar existente foi alterado. Nenhum artefato foi promovido. Suíte: **538 passed, 2 skipped**.
 
-## 7. Proposta de gate (requer a sua aprovação)
+## 7. Gate de skill — APROVADO E ATIVADO (2026-12-03)
+
+O usuário aprovou a troca em 2026-12-03. O código passou a refletir isso:
+`train_oos(min_brier_skill=0.02)` é o **default**, `max_brier=None` (Brier segue
+registrado no metadata, mas não é mais gate) e o walk-forward também é avaliado por skill,
+com `reference_priors` das priors de treino de cada fold. Tabela original da proposta:
 
 Substituir o critério absoluto por um critério de skill, mantendo o ECE:
 
@@ -124,3 +129,30 @@ Com essa régua, o melhor candidato atual (BSS 0,0099) **ainda seria rejeitado**
 3. **Walk-forward dedicado** para a regra seletiva h12/±0,3% antes de qualquer promoção.
 4. **Custos por par e por regime** em vez dos 15 bps fixos.
 5. Reavaliar o gate de Sharpe (0,5) junto com o de Brier, pelo mesmo motivo: sem regra seletiva, o argmax horário é inviável por construção.
+
+## 9. Walk-forward da hipótese h12 (2026-12-03)
+
+Protocolo fixado **antes** de rodar, para não repetir o erro da varredura: 3 folds expanding, purga = embargo = 12 barras, amostragem não sobreposta (1 amostra a cada 12 h), horizonte 12 h, rótulo ±0,3%, filtro de confiança **0,55 fixo** (herdado do estudo anterior, não escolhido aqui), custo 15 bps por turnover. Controle: 500 estratégias com as mesmas posições permutadas no tempo (mesmo número de trades), para estimar p-valor.
+
+**Erro corrigido durante o estudo:** a primeira execução anualizou o Sharpe com `sqrt(24×365)` mesmo amostrando a cada 12 h, inflando o resultado em **3,46×** (fold 2 aparecia com 8,31). A anualização correta para amostragem de 12 h é `sqrt(730)`. Os números abaixo já são os corrigidos.
+
+| Fold | Período de teste | BSS | Brier | ECE | Sharpe seletivo | Trades | p-valor | Sharpe argmax |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 2023-12-21 → 2024-08-13 | 0,0255 | 0,6418 | 0,0309 | 0,88 | 58 | 0,076 | −2,65 |
+| 2 | 2024-08-14 → 2025-04-07 | 0,0651 | 0,6123 | 0,0331 | 2,40 | 59 | 0,000 | +0,90 |
+| 3 | 2025-04-08 → 2025-11-30 | 0,0108 | 0,6449 | 0,0321 | 0,075 | 22 | 0,160 | −1,85 |
+
+Agregado: Sharpe médio por fold **1,118**, Sharpe pooled **1,379**, BSS médio **0,0338**, 3 de 3 folds positivos. Argmax pooled: **−1,186**.
+
+### Leitura honesta
+
+1. **O sinal sobrevive, mas é frágil.** O filtro de confiança transforma um argmax sistematicamente perdedor (−1,19 pooled) em algo positivo (1,38 pooled). Isso é consistente com o achado anterior: a informação está em **não operar**, não em prever direção.
+2. **A significância estatística não se sustenta nos três folds.** Apenas o fold 2 tem p < 0,05 (p = 0,000); fold 1 fica em 0,076 e fold 3 em 0,160, com só 22 trades — amostra pequena demais para inferência.
+3. **Decaimento em 2025.** BSS cai de 0,065 (fold 2) para 0,011 (fold 3), abaixo do limiar de 0,02. O edge aparente não é estável no tempo.
+4. **O gate agregado passaria, o gate por fold não.** BSS médio 0,0338 ≥ 0,02 e Sharpe pooled 1,379 > 0,5, mas o fold 3 reprova em ambos (0,0108 e 0,075). Promover com base na média seria esconder a degradação recente.
+
+### Veredito
+
+**Não promovido.** A hipótese h12 deixa de ser "achado de varredura" e passa a ser "candidato com evidência parcial": ganho real de regra de posição, significância insuficiente, degradação no fold mais recente. O próximo passo correto não é afrouxar o gate, é **aumentar a amostra OOS** (mais folds, mais símbolos: ETHUSDT já está ingerido) e exigir consistência por fold, não média.
+
+Evidência bruta: `docs/reports/btc_walk_forward_h12.json`. Script: `scripts/research/walk_forward_h12.py`.

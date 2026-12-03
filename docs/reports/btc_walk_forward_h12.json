@@ -1,0 +1,102 @@
+{
+  "config": {
+    "horizon": 12,
+    "label_threshold": 0.003,
+    "confidence": 0.55,
+    "cost_bps": 15.0,
+    "folds": 3,
+    "purge": 12,
+    "embargo": 12
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 17053,
+      "test_rows": 473,
+      "test_start": "2023-12-21 22:00:00+00:00",
+      "test_end": "2024-08-13 22:00:00+00:00",
+      "brier": 0.641797,
+      "baseline_brier_climatology": 0.658585,
+      "bss_climatology": 0.025492,
+      "ece": 0.030925,
+      "f1_macro": 0.386933,
+      "selective": {
+        "sharpe": 0.88,
+        "net_sum": 0.0671,
+        "trades": 58,
+        "exposure": 0.07,
+        "p_value_vs_shuffled": 0.076
+      },
+      "argmax": {
+        "sharpe": -2.651,
+        "net_sum": -0.9373,
+        "trades": 202
+      }
+    },
+    {
+      "fold": 2,
+      "train_rows": 22733,
+      "test_rows": 473,
+      "test_start": "2024-08-14 14:00:00+00:00",
+      "test_end": "2025-04-07 14:00:00+00:00",
+      "brier": 0.612346,
+      "baseline_brier_climatology": 0.655018,
+      "bss_climatology": 0.065146,
+      "ece": 0.033146,
+      "f1_macro": 0.355104,
+      "selective": {
+        "sharpe": 2.399,
+        "net_sum": 0.2722,
+        "trades": 59,
+        "exposure": 0.076,
+        "p_value_vs_shuffled": 0.0
+      },
+      "argmax": {
+        "sharpe": 0.899,
+        "net_sum": 0.2879,
+        "trades": 196
+      }
+    },
+    {
+      "fold": 3,
+      "train_rows": 28413,
+      "test_rows": 473,
+      "test_start": "2025-04-08 06:00:00+00:00",
+      "test_end": "2025-11-30 06:00:00+00:00",
+      "brier": 0.644916,
+      "baseline_brier_climatology": 0.651929,
+      "bss_climatology": 0.010757,
+      "ece": 0.032074,
+      "f1_macro": 0.417397,
+      "selective": {
+        "sharpe": 0.075,
+        "net_sum": 0.0032,
+        "trades": 22,
+        "exposure": 0.042,
+        "p_value_vs_shuffled": 0.16
+      },
+      "argmax": {
+        "sharpe": -1.852,
+        "net_sum": -0.4531,
+        "trades": 220
+      }
+    }
+  ],
+  "summary": {
+    "fold_sharpes_selective": [
+      0.88,
+      2.399,
+      0.075
+    ],
+    "mean_fold_sharpe": 1.118,
+    "min_fold_sharpe": 0.075,
+    "folds_positive": 3,
+    "pooled_sharpe_selective": 1.379,
+    "pooled_sharpe_argmax": -1.186,
+    "pooled_net_selective": 0.3426,
+    "mean_bss": 0.033798,
+    "gate_min_brier_skill": 0.02,
+    "gate_min_oos_sharpe": 0.5,
+    "passes_gate": false
+  }
+}
