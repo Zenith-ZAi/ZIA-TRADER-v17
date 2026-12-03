@@ -384,3 +384,20 @@ walk-forward — registrada, **não promovida**.
 do B1 com BSS; 8 testes novos. Nenhum gate foi afrouxado.
 **B3:** auditoria reexecutada — segue `AccessDeniedException` em `us-east-2`.
 Suíte: 538 passed, 2 skipped.
+
+## Unidade 14 — B3 fechado e gate de skill ativado (2026-12-03)
+
+**B3 FECHADO:** `DescribeKey` responde em `us-east-2`; `aws_kms_audit.py` retorna `PASSED`
+(exit 0) com encrypt 187 bytes, roundtrip, contexto errado rejeitado e store durável v1/v2
+sem plaintext; `tests/test_aws_kms_integration.py` 2 passed (antes `SKIPPED`).
+**Defeito real:** `AWS_REGION=us-east-1` contra CMK em `us-east-2` produzia
+`NotFoundException`; `AwsKmsClient.region_from_key_arn` faz o ARN vencer o ambiente
+(+5 testes de regressão em `tests/test_kms_region_resolution.py`).
+**Gate:** aprovado pelo usuário; `min_brier_skill=0.02` passa a ser default e
+`max_brier=None` (Brier registrado, não gate); walk-forward também medido por skill.
+Treino real: `rejected` com BSS 0,0035.
+**Walk-forward h12:** Sharpe médio 1,118 e pooled 1,379, BSS médio 0,0338, 3/3 folds
+positivos, mas apenas o fold 2 tem p<0,05 e o fold 3 (2025) reprova em BSS (0,0108) e
+Sharpe (0,075) → **não promovido**. Erro de anualização (sqrt(8760) em amostragem de 12 h)
+detectado e corrigido: inflava o Sharpe em 3,46×.
+Suíte: 545 passed, 2 skipped.

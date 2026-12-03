@@ -19,7 +19,12 @@ from security.envelope_vault import EnvelopeVault, SqlCiphertextStore
 from security.kms_client import AwsKmsClient, KmsError
 
 KEY_ID = (os.getenv("ZIA_AWS_KMS_KEY_ID") or "").strip()
-REGION = (os.getenv("ZIA_AWS_KMS_REGION") or os.getenv("AWS_REGION") or "").strip()
+REGION = (
+    AwsKmsClient.region_from_key_arn(KEY_ID)
+    or os.getenv("ZIA_AWS_KMS_REGION")
+    or os.getenv("AWS_REGION")
+    or ""
+).strip()
 
 
 def _credentials_available() -> bool:

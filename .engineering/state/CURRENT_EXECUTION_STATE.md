@@ -1,6 +1,6 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-12-01T16:55Z** · Sessão: Sandbox Manus (`sandbox:root`)
+Atualizado: **2026-12-03T04:20Z** · Sessão: Sandbox Manus (`sandbox:root`)
 
 LAST COMPLETED PHASE: **6 (parcial, P0)** — B8 decidido, B7 fechado, B3 implementado,
 B2 homologado na Spot Testnet, B4 fechado com Redis real
@@ -9,27 +9,45 @@ LAST COMPLETED MODULE: B1 — ingestão do arquivo público da Binance (94 ZIPs,
 LAST VERIFIED CHECKPOINT: `.engineering/checkpoints/` (mais recente)
 LAST VERIFIED COMMIT: `5589339` em `master` (squash do PR #45, B6 + KMS + B1 spec);
 tag `v0.2.0-eng-contracts-security` publicada em `2bd5f41`
-CURRENT BRANCH: `feat/b6-calibration-study` (a partir de `master`)
+CURRENT BRANCH: `feat/b3-closure-bss-gate` (a partir de `master`)
 WORKING TREE STATUS: commit da unidade 12 (B1 ingestão)
 MODIFIED FILES: nenhum pendente
-TESTS PASSED: **538** · TESTS FAILED: 0 · TESTS XFAILED: **0**
-TESTS BLOCKED: B3 homologação AWS KMS (política), B5 Docker, B8-multi
+TESTS PASSED: **545** · TESTS FAILED: 0 · TESTS XFAILED: **0**
+TESTS BLOCKED: B5 Docker, B8-multi
 (ver `ENGINEERING_BLOCKERS.md`)
 CURRENT IMPLEMENTATION: encerrada; nada em andamento
-CURRENT BLOCKER: **B3 (código completo, homologação pendente)** — falta teste de
-integração contra AWS KMS real, CloudTrail e plano de rotação assinado.
+CURRENT BLOCKER: **nenhum bloqueio de engenharia** — B3 fechado (auditoria `PASSED`,
+integração real verde). Pendências de operação: migrar credencial para o cofre,
+CloudTrail e rotação.
 REMAINING DEPENDENCIES: permissões IAM/key policy do KMS (B3) e decisão sobre o
 gap de 2023-03-24T13:00Z no dataset
-NEXT IMPLEMENTATION UNIT: **B6 etapa 2** — meta-labeling/triple-barrier e rótulo com
-custo embutido; B3 fecha ao aplicar as políticas (auditoria segue `AccessDenied`)
-EXACT NEXT ACTION: (1) B3 — aplicar key policy + IAM policy de
-`docs/ENGINEERING_B3_KMS_ACCESS_FIX.md` e rodar
-`python scripts/homologation/aws_kms_audit.py` (esperado PASSED, exit 0);
-(2) decidir com o usuário se `min_brier_skill=0.02` substitui o gate absoluto de Brier
-(proposta em `docs/ENGINEERING_B6_CALIBRATION_STUDY.md`, seção 7);
-(3) B6 etapa 2 — walk-forward dedicado da hipótese h12/±0,3% + filtro de confiança 0,55.
+NEXT IMPLEMENTATION UNIT: **B6 etapa 3** — meta-labeling/triple-barrier, rótulo com custo
+embutido e walk-forward multi-símbolo (BTCUSDT + ETHUSDT) exigindo consistência por fold
+EXACT NEXT ACTION: (1) migrar credencial de exchange para o `EnvelopeVault`
+(`CREDENTIAL_VAULT_BACKEND=aws-kms`, `EXCHANGE_CREDENTIAL_SOURCE=vault`) e reexecutar a
+sonda `scripts/homologation/b2_credentials_probe.py`;
+(2) B6 etapa 3 — walk-forward multi-símbolo com exigência de consistência por fold
+(o fold 3 de 2025 reprovou: BSS 0,0108, Sharpe 0,075);
+(3) avaliar meta-labeling/triple-barrier como próxima família de modelo.
 
-## B6 — estudo de calibração em dados reais (novo)
+## B3 — FECHADO (2026-12-03)
+
+- `DescribeKey` ok em `us-east-2`; auditoria `PASSED` (exit 0): encrypt 187 bytes, roundtrip,
+  contexto errado rejeitado, store durável v1/v2 sem plaintext.
+- `tests/test_aws_kms_integration.py`: 2 passed (antes `SKIPPED`).
+- Defeito real corrigido: `AWS_REGION=us-east-1` × CMK `us-east-2` gerava `NotFoundException`;
+  `AwsKmsClient.region_from_key_arn` torna o ARN a fonte de verdade (+5 testes).
+- Evidência: `docs/ENGINEERING_B3_KMS_CLOSURE.md`.
+
+## B6 — gate de skill ATIVADO (2026-12-03)
+
+- `train_oos(min_brier_skill=0.02)` é o default; `max_brier=None` (registrado, não é gate).
+- Walk-forward também avaliado por skill, com priors de treino por fold.
+- Treino real: `rejected` com BSS 0,0035 (< 0,02) — reprova pelo motivo certo.
+- Walk-forward h12: Sharpe médio 1,118 / pooled 1,379, BSS médio 0,0338, mas fold 3
+  (2025) reprova (BSS 0,0108, Sharpe 0,075) → **não promovido**.
+
+## B6 — estudo de calibração em dados reais
 
 - Gate de Brier 0,2 é **matematicamente inatingível** em 3 classes: exige BSS 0,681.
 - Baselines no teste: uniforme 0,6667; climatologia 0,6232; modelo 0,6254 → skill ~0,3%.

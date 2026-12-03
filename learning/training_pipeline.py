@@ -107,7 +107,7 @@ def train_oos(
     validation_fraction: float = 0.20,
     min_validation_f1: float = 0.35,
     min_oos_sharpe: float = 0.5,
-    max_brier: float = 0.2,
+    max_brier: float | None = None,
     *,
     seed: int = 42,
     walk_forward_folds: int = 3,
@@ -116,7 +116,7 @@ def train_oos(
     transaction_cost_bps: float = 10.0,
     slippage_bps: float = 5.0,
     max_ece: float = 0.10,
-    min_brier_skill: float | None = None,
+    min_brier_skill: float | None = 0.02,
     registry_store: ModelRegistryStore | None = None,
     report_path: str | Path = "docs/reports/model-validation-latest.md",
 ) -> Dict[str, Any]:
@@ -139,13 +139,17 @@ def train_oos(
         raise ValueError("purge_gap e embargo devem ser >= horizon para impedir sobreposição de labels")
     if not np.isfinite([transaction_cost_bps, slippage_bps]).all() or transaction_cost_bps < 0 or slippage_bps < 0:
         raise ValueError("custos e slippage devem ser finitos e não negativos")
-    if not np.isfinite([min_validation_f1, min_oos_sharpe, max_brier, max_ece]).all():
+    if max_brier is not None and not np.isfinite(float(max_brier)):
+        raise ValueError("max_brier deve ser finito quando definido")
+    if not np.isfinite([min_validation_f1, min_oos_sharpe, max_ece]).all():
         raise ValueError("limiares de promoção devem ser finitos")
     if min_brier_skill is not None:
         if not np.isfinite(float(min_brier_skill)) or not -1.0 <= float(min_brier_skill) <= 1.0:
             raise ValueError("min_brier_skill deve ser finito e estar em [-1, 1]")
-    if not 0 <= float(min_validation_f1) <= 1 or not 0 <= float(max_brier) <= 2 or not 0 <= float(max_ece) <= 1:
+    if not 0 <= float(min_validation_f1) <= 1 or not 0 <= float(max_ece) <= 1:
         raise ValueError("limiares de classificação/calibração fora dos limites")
+    if max_brier is not None and not 0 <= float(max_brier) <= 2:
+        raise ValueError("max_brier fora dos limites")
     if not np.isfinite([train_fraction, validation_fraction]).all():
         raise ValueError("frações de treino/validação devem ser finitas")
     if not 0.4 <= float(train_fraction) <= 0.8 or not 0.1 <= float(validation_fraction) <= 0.4:
@@ -300,11 +304,14 @@ def train_oos(
             accepted = (
                 valid_metrics["f1_macro"] >= float(min_validation_f1)
                 and test_metrics["sharpe_proxy"] > float(min_oos_sharpe)
-                and valid_calibration["brier_score"] < float(max_brier)
+                and (max_brier is None or valid_calibration["brier_score"] < float(max_brier))
                 and valid_calibration["ece"] <= float(max_ece)
-                and test_calibration["brier_score"] < float(max_brier)
+                and (max_brier is None or test_calibration["brier_score"] < float(max_brier))
                 and test_calibration["ece"] <= float(max_ece)
-                and wf_aggregate["model_classification"]["brier_score"] < float(max_brier)
+                and (
+                    max_brier is None
+                    or wf_aggregate["model_classification"]["brier_score"] < float(max_brier)
+                )
                 and wf_aggregate["model_classification"]["ece"] <= float(max_ece)
                 and bool(wf_aggregate["outperforms_all_baselines"])
                 and (previous_f1 < 0.0 or valid_metrics["f1_macro"] > previous_f1)
@@ -313,6 +320,8 @@ def train_oos(
                     or (
                         test_calibration["brier_skill_climatology"] >= float(min_brier_skill)
                         and valid_calibration["brier_skill_climatology"] >= float(min_brier_skill)
+                        and wf_aggregate["model_classification"]["brier_skill_climatology"]
+                        >= float(min_brier_skill)
                     )
                 )
             )
@@ -337,7 +346,7 @@ def train_oos(
                 "slippage_bps": float(slippage_bps),
                 "min_validation_f1": float(min_validation_f1),
                 "min_oos_sharpe": float(min_oos_sharpe),
-                "max_brier": float(max_brier),
+                "max_brier": None if max_brier is None else float(max_brier),
                 "max_ece": float(max_ece),
                 "min_brier_skill": None if min_brier_skill is None else float(min_brier_skill),
             }
@@ -409,9 +418,9 @@ def main() -> None:
     parser.add_argument("--sell-threshold", type=float, default=-0.001)
     parser.add_argument("--min-validation-f1", type=float, default=0.35)
     parser.add_argument("--min-oos-sharpe", type=float, default=0.5)
-    parser.add_argument("--max-brier", type=float, default=0.2)
+    parser.add_argument("--max-brier", type=float, default=None)
     parser.add_argument("--max-ece", type=float, default=0.10)
-    parser.add_argument("--min-brier-skill", type=float, default=None)
+    parser.add_argument("--min-brier-skill", type=float, default=0.02)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--walk-forward-folds", type=int, default=3)
     parser.add_argument("--purge-gap", type=int)

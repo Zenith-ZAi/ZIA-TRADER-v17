@@ -252,6 +252,7 @@ def evaluate_walk_forward(
     factory = model_factory or (lambda directory, model_seed: EnsembleModel(directory, random_state=model_seed))
     all_records: list[dict[str, Any]] = []
     fold_reports = []
+    prior_weight: list[tuple[np.ndarray, int]] = []
 
     for split in splits:
         train_start, train_end = split["train_start"], split["train_end"]
@@ -277,7 +278,13 @@ def evaluate_walk_forward(
                 },
             )
             probabilities = np.asarray(model.predict_proba(X_test), dtype=float)
-        probability_report = probability_metrics(y_test, probabilities)
+        train_priors_fold = (
+            y_train.value_counts(normalize=True).reindex([0, 1, 2]).fillna(0.0).to_numpy(dtype=float)
+        )
+        prior_weight.append((train_priors_fold, len(y_train)))
+        probability_report = probability_metrics(
+            y_test, probabilities, reference_priors=train_priors_fold
+        )
         prediction = probabilities.argmax(axis=1)
         model_position = np.where(prediction == 2, 1.0, np.where(prediction == 0, -1.0, 0.0))
         buy_hold_position = np.ones(len(X_test), dtype=float)
@@ -324,6 +331,10 @@ def evaluate_walk_forward(
             },
         })
 
+    total_train_rows = sum(weight for _, weight in prior_weight) or 1
+    aggregate_priors = sum(
+        (priors * weight for priors, weight in prior_weight), start=np.zeros(3, dtype=float)
+    ) / total_train_rows
     truths_all = np.asarray([row["truth"] for row in all_records], dtype=int)
     probabilities_all = np.asarray([row["probabilities"] for row in all_records], dtype=float)
     aggregate_strategies = {}
@@ -345,7 +356,9 @@ def evaluate_walk_forward(
         "folds": fold_reports,
         "aggregate": {
             "scored_rows": int(len(all_records)),
-            "model_classification": probability_metrics(truths_all, probabilities_all),
+            "model_classification": probability_metrics(
+                truths_all, probabilities_all, reference_priors=aggregate_priors
+            ),
             "strategies": aggregate_strategies,
             "baseline_net_returns": baseline_returns,
             "outperforms_all_baselines": bool(all(model_return > value for value in baseline_returns.values())),

@@ -103,10 +103,23 @@ class AwsKmsClient:
 
     provider = "aws-kms"
 
+    @staticmethod
+    def region_from_key_arn(key_id: str) -> str | None:
+        """Extrai a região de um ARN de CMK: `arn:aws:kms:<região>:<conta>:key/<id>`.
+
+        O ARN é a fonte de verdade: usar uma região diferente do ARN sempre falha
+        com `NotFoundException`, mesmo com credencial e política corretas.
+        """
+        parts = str(key_id or "").strip().split(":")
+        if len(parts) >= 6 and parts[0] == "arn" and parts[2] == "kms" and parts[3]:
+            return parts[3]
+        return None
+
     def __init__(self, key_id: str, *, region_name: str | None = None, client: Any | None = None) -> None:
         if not str(key_id or "").strip():
             raise VaultUnavailable("CREDENTIAL_VAULT_KMS_KEY_ID é obrigatório para AWS KMS")
         self.key_id = str(key_id)
+        self.region_name = self.region_from_key_arn(self.key_id) or (str(region_name).strip() if region_name else None)
         if client is not None:
             self._client = client
             return
@@ -118,7 +131,7 @@ class AwsKmsClient:
                 "requirements.lock antes de habilitar o cofre)"
             ) from None
         try:
-            self._client = boto3.client("kms", region_name=region_name)
+            self._client = boto3.client("kms", region_name=self.region_name)
         except Exception as exc:  # noqa: BLE001 - credencial/região ausente é fail-closed
             raise VaultUnavailable(
                 "AWS KMS indisponível: cliente não pôde ser criado "

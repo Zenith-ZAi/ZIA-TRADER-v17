@@ -76,3 +76,25 @@ def test_probability_metrics_usa_priors_de_referencia_sem_vazamento():
 def test_train_oos_rejeita_min_brier_skill_fora_do_intervalo():
     with pytest.raises(ValueError):
         train_oos("inexistente.csv", min_brier_skill=1.5)
+
+
+def test_gate_padrao_e_baseado_em_skill_e_nao_em_brier_absoluto():
+    import inspect
+
+    parameters = inspect.signature(train_oos).parameters
+    assert parameters["min_brier_skill"].default == 0.02
+    assert parameters["max_brier"].default is None
+
+
+def test_treino_rejeita_candidato_sem_skill_suficiente(tmp_path):
+    from learning.synthetic_dataset import write_synthetic_csv
+
+    dataset = write_synthetic_csv(tmp_path / "sintetico.csv", rows=400, seed=5)
+    report = train_oos(
+        dataset,
+        model_dir=tmp_path / "models",
+        min_brier_skill=0.99,
+        report_path=tmp_path / "report.md",
+    )
+    assert report["decision"] == "rejected"
+    assert report["training_config"]["min_brier_skill"] == pytest.approx(0.99)
