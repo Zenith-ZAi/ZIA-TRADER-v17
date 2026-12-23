@@ -1,0 +1,173 @@
+{
+  "schema_version": "b14_engineering_evidence_v1",
+  "timestamp_utc": "2026-12-18T03:45:07.644716+00:00",
+  "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "working_tree": "uncommitted_B14",
+  "dataset_id": "controlled_financial_fixture",
+  "model_id": null,
+  "model_version": null,
+  "execution_mode": "gate_evaluation_only_no_broker",
+  "scenario": "controlled_gate_evaluator",
+  "expected": "all twelve Gates enforce fail-closed isolation; valid baseline only with explicit context",
+  "actual": {
+    "cases": [
+      {
+        "gate_id": "G1",
+        "expected": "G1_blocks",
+        "failed_gates": [
+          "G1"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "runtime ou conexão não comprovados"
+      },
+      {
+        "gate_id": "G2",
+        "expected": "G2_blocks",
+        "failed_gates": [
+          "G2"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "cotação fora da janela de validade (219728708.3s > 60s)"
+      },
+      {
+        "gate_id": "G3",
+        "expected": "G3_blocks",
+        "failed_gates": [
+          "G3"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "símbolo, ação ou quantidade inválidos"
+      },
+      {
+        "gate_id": "G4",
+        "expected": "G4_blocks",
+        "failed_gates": [
+          "G4"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "versões dos três modelos ausentes ou incompletas"
+      },
+      {
+        "gate_id": "G5",
+        "expected": "G5_blocks",
+        "failed_gates": [
+          "G5"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "confiança do voto abaixo do threshold"
+      },
+      {
+        "gate_id": "G6",
+        "expected": "G6_blocks",
+        "failed_gates": [
+          "G6"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "Decision Snapshot não confirma a ação"
+      },
+      {
+        "gate_id": "G7",
+        "expected": "G7_blocks",
+        "failed_gates": [
+          "G7"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "B14 controlled risk limit violation"
+      },
+      {
+        "gate_id": "G8",
+        "expected": "G8_blocks",
+        "failed_gates": [
+          "G7",
+          "G8"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "drawdown máximo atingido; saldo verificável insuficiente/indisponível"
+      },
+      {
+        "gate_id": "G9",
+        "expected": "G9_blocks",
+        "failed_gates": [
+          "G9"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "OrderManager está em modo manual"
+      },
+      {
+        "gate_id": "G10",
+        "expected": "G10_blocks",
+        "failed_gates": [
+          "G10"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "venda spot exige posição persistida; short não é permitido"
+      },
+      {
+        "gate_id": "G11",
+        "expected": "G11_blocks",
+        "failed_gates": [
+          "G11"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "EXECUTION_EMERGENCY_DISABLE ativo"
+      },
+      {
+        "gate_id": "G12",
+        "expected": "G12_blocks",
+        "failed_gates": [
+          "G12"
+        ],
+        "allowed": false,
+        "effective_action": "hold",
+        "status": "PASSED",
+        "reason": "controlled_divergence"
+      }
+    ],
+    "contract_ids": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G10",
+      "G11",
+      "G12"
+    ],
+    "baseline_allowed": true
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "Engineering sandbox evidence, not production qualification",
+    "Real market replay and model inference are separate from virtual financial execution",
+    "Controlled risk/persistence test doubles exercise integration contracts, not a production risk model",
+    "Virtual fills are not exchange fills; no real order is submitted",
+    "Each failing case isolates one controlled fault; this matrix is not a production safety certification"
+  ]
+}

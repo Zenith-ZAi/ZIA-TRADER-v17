@@ -1,0 +1,276 @@
+{
+  "status": "PARTIALLY_COMPLETED",
+  "run_id": "20261211T032444677917Z",
+  "symbols": {
+    "BTCUSDT": {
+      "status": "PARTIALLY_COMPLETED",
+      "symbol": "BTCUSDT",
+      "dataset": {
+        "provider": "binance",
+        "dataset": "spot_monthly_klines",
+        "base_url": "https://data.binance.vision/data/spot/monthly/klines",
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "path": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+        "manifest_path": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+        "manifest_sha256": "18461be8f1502d51e8c502ff26a04151769ebfa083e5f77ebfc0307b4b81730d",
+        "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+        "file_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+        "rows": 34319,
+        "expected_rows": 34320,
+        "gaps": 1,
+        "coverage": 0.9999708624708624,
+        "first_timestamp": "2022-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-11-30T23:00:00+00:00",
+        "min_coverage": 0.995,
+        "real_market_certified": true,
+        "certification": "binance_public_archive_b1"
+      },
+      "rows": 34319,
+      "candidate_dir": "/tmp/b7_candidates/BTCUSDT-20261211T032444677917Z",
+      "neural": {
+        "status": "REJECTED",
+        "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+        "samples": 34254,
+        "sequence_length": 30,
+        "splits": {
+          "train": 20549,
+          "validation": 6848,
+          "test": 6851
+        },
+        "promoted": [],
+        "rejected": [
+          "transformer",
+          "lstm"
+        ],
+        "all_promoted": false,
+        "models": {
+          "transformer": {
+            "decision": "rejected",
+            "model_version": "transformer-ea0a3382086f-s42-20261211T032619380140Z",
+            "artifact_sha256": "7ba1cd705bd2cac18fdf964302f54a85d6b3846966ce1f7679a78cacfbf784a0",
+            "validation": {
+              "rows": 6848,
+              "mse": 8.473543971585792e-05,
+              "baseline_mse_zero": 8.408404823369712e-05,
+              "mse_better_than_zero": false,
+              "directional_accuracy": 0.4856892523364486,
+              "active_signals": 4641,
+              "coverage": 0.6777161214953271,
+              "net_return_sum": -7.908717703413968,
+              "net_return_mean": -0.0011548945244471331,
+              "sharpe_proxy": -18.614760461517108,
+              "cost_assumption_bps": 15.0
+            },
+            "test": {
+              "rows": 6851,
+              "mse": 6.302067781972e-05,
+              "baseline_mse_zero": 6.257978100845875e-05,
+              "mse_better_than_zero": false,
+              "directional_accuracy": 0.4844548241132681,
+              "active_signals": 4516,
+              "coverage": 0.6591738432345643,
+              "net_return_sum": -6.514479567547485,
+              "net_return_mean": -0.000950880100357245,
+              "sharpe_proxy": -16.806603348852068,
+              "cost_assumption_bps": 15.0
+            },
+            "train": {
+              "rows": 20549,
+              "mse": 0.00010124566697479284,
+              "baseline_mse_zero": 0.0001009293919492398,
+              "mse_better_than_zero": false,
+              "directional_accuracy": 0.4954499002384544,
+              "active_signals": 13968,
+              "coverage": 0.6797411066231933,
+              "net_return_sum": -19.033546624607702,
+              "net_return_mean": -0.0009262517214758724,
+              "sharpe_proxy": -13.749551894292482,
+              "cost_assumption_bps": 15.0
+            },
+            "overfitting": {
+              "directional_gap": 0.010995076125186298,
+              "mse_ratio": 0.8369290484002098,
+              "max_directional_gap": 0.2,
+              "max_mse_ratio": 3.0,
+              "overfit": false
+            },
+            "scaler_version": "scaler-2e5867623177d7cb",
+            "gate": {
+              "min_directional_accuracy": 0.52,
+              "requires_positive_net_return": true,
+              "requires_mse_better_than_zero": true,
+              "requires_no_overfitting": true
+            }
+          },
+          "lstm": {
+            "decision": "rejected",
+            "model_version": "lstm-ea0a3382086f-s42-20261211T032656046944Z",
+            "artifact_sha256": "acd4119a8d47e8b13a62fcad5202d35d967832e6b8cc7e794b7217b06428be47",
+            "validation": {
+              "rows": 6848,
+              "mse": 8.407599768574572e-05,
+              "baseline_mse_zero": 8.408404823369712e-05,
+              "mse_better_than_zero": true,
+              "directional_accuracy": 0.4985397196261682,
+              "active_signals": 2588,
+              "coverage": 0.37792056074766356,
+              "net_return_sum": -3.5269823819250785,
+              "net_return_mean": -0.000515038315117564,
+              "sharpe_proxy": -12.698975474570968,
+              "cost_assumption_bps": 15.0
+            },
+            "test": {
+              "rows": 6851,
+              "mse": 6.284129625646886e-05,
+              "baseline_mse_zero": 6.257978100845875e-05,
+              "mse_better_than_zero": false,
+              "directional_accuracy": 0.49073128010509415,
+              "active_signals": 2572,
+              "coverage": 0.3754196467668953,
+              "net_return_sum": -4.103055336140342,
+              "net_return_mean": -0.0005988987499839938,
+              "sharpe_proxy": -17.030083125255416,
+              "cost_assumption_bps": 15.0
+            },
+            "train": {
+              "rows": 20549,
+              "mse": 0.00010040871524243222,
+              "baseline_mse_zero": 0.0001009293919492398,
+              "mse_better_than_zero": true,
+              "directional_accuracy": 0.5018249063214755,
+              "active_signals": 7619,
+              "coverage": 0.37077230035524844,
+              "net_return_sum": -5.629450282265402,
+              "net_return_mean": -0.00027395251750768416,
+              "sharpe_proxy": -6.076862271431881,
+              "cost_assumption_bps": 15.0
+            },
+            "overfitting": {
+              "directional_gap": 0.011093626216381325,
+              "mse_ratio": 0.8373376502502605,
+              "max_directional_gap": 0.2,
+              "max_mse_ratio": 3.0,
+              "overfit": false
+            },
+            "scaler_version": "scaler-2e5867623177d7cb",
+            "gate": {
+              "min_directional_accuracy": 0.52,
+              "requires_positive_net_return": true,
+              "requires_mse_better_than_zero": true,
+              "requires_no_overfitting": true
+            }
+          }
+        },
+        "artifact_dir": "/tmp/b7_candidates/BTCUSDT-20261211T032444677917Z",
+        "provenance": {
+          "provider": "binance",
+          "dataset": "spot_monthly_klines",
+          "base_url": "https://data.binance.vision/data/spot/monthly/klines",
+          "symbol": "BTCUSDT",
+          "timeframe": "1h",
+          "path": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+          "manifest_path": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+          "manifest_sha256": "18461be8f1502d51e8c502ff26a04151769ebfa083e5f77ebfc0307b4b81730d",
+          "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+          "file_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+          "rows": 34319,
+          "expected_rows": 34320,
+          "gaps": 1,
+          "coverage": 0.9999708624708624,
+          "first_timestamp": "2022-01-01T00:00:00+00:00",
+          "last_timestamp": "2025-11-30T23:00:00+00:00",
+          "min_coverage": 0.995,
+          "real_market_certified": true,
+          "certification": "binance_public_archive_b1"
+        },
+        "promotion_scope": "real_market_validation"
+      },
+      "ensemble": {
+        "status": "REJECTED",
+        "model_name": "ensemble",
+        "model_version": "ensemble-ea0a3382086f-s42-20261211T032656597338Z",
+        "artifact_sha256": "80a1e1cc11b281503a3c557999c90fc039dbc35dbe615eac0c5d2a8a577bc6d7",
+        "train": {
+          "rows": 20566,
+          "accuracy": 0.9931926480599047,
+          "buy": 8744,
+          "sell": 8408,
+          "hold": 3414,
+          "net_return_sum": 99.96199240237355,
+          "mean_net_return": 0.004860546163686354,
+          "profit_factor": 169.12105278052647,
+          "directional_accuracy": 0.9002448694029851,
+          "cost_assumption_bps": 15.0
+        },
+        "validation": {
+          "rows": 6854,
+          "accuracy": 0.4486431281003793,
+          "buy": 3477,
+          "sell": 3173,
+          "hold": 204,
+          "net_return_sum": -9.106195603908876,
+          "mean_net_return": -0.001328595798644423,
+          "profit_factor": 0.6433824219466168,
+          "directional_accuracy": 0.41593984962406017,
+          "cost_assumption_bps": 15.0
+        },
+        "test": {
+          "rows": 6857,
+          "accuracy": 0.436634096543678,
+          "buy": 3508,
+          "sell": 2991,
+          "hold": 358,
+          "net_return_sum": -9.443866320228906,
+          "mean_net_return": -0.001377259197933339,
+          "profit_factor": 0.5793645434378967,
+          "directional_accuracy": 0.40021541775657793,
+          "cost_assumption_bps": 15.0
+        },
+        "overfitting": {
+          "validation_test_gap": 0.0120090315567013,
+          "train_validation_gap": 0.5445495199595254,
+          "max_directional_gap": 0.2,
+          "out_of_sample_overfit": false,
+          "memorization_warning": true,
+          "overfit": false,
+          "criterion": "validation-vs-test accuracy gap; train gap is diagnostic"
+        },
+        "gate": {
+          "min_directional_accuracy": 0.52,
+          "requires_positive_net_return": true,
+          "requires_no_overfitting": true
+        },
+        "artifact_dir": "/tmp/b7_candidates/BTCUSDT-20261211T032444677917Z",
+        "provenance": {
+          "provider": "binance",
+          "dataset": "spot_monthly_klines",
+          "base_url": "https://data.binance.vision/data/spot/monthly/klines",
+          "symbol": "BTCUSDT",
+          "timeframe": "1h",
+          "path": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+          "manifest_path": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+          "manifest_sha256": "18461be8f1502d51e8c502ff26a04151769ebfa083e5f77ebfc0307b4b81730d",
+          "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+          "file_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+          "rows": 34319,
+          "expected_rows": 34320,
+          "gaps": 1,
+          "coverage": 0.9999708624708624,
+          "first_timestamp": "2022-01-01T00:00:00+00:00",
+          "last_timestamp": "2025-11-30T23:00:00+00:00",
+          "min_coverage": 0.995,
+          "real_market_certified": true,
+          "certification": "binance_public_archive_b1"
+        },
+        "promotion_scope": "real_market_validation"
+      },
+      "all_passed": false,
+      "note": "ao menos um modelo não passou; nada deve ser promovido",
+      "dataset_path": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz"
+    }
+  },
+  "all_symbols_passed": false,
+  "promotion": null,
+  "note": "um ou mais modelos falharam; nenhum artefato deve ser promovido"
+}

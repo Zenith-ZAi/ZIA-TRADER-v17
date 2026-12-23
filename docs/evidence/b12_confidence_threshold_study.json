@@ -1,0 +1,1944 @@
+{
+  "schema_version": "b12_confidence_threshold_study_v1",
+  "status": "COMPLETED_RESEARCH_ONLY",
+  "generated_at": "2026-12-14T20:10:18.221082+00:00",
+  "thresholds": [
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8
+  ],
+  "cost_bps": 15.0,
+  "selection_rule": "threshold escolhido pelo maior Sharpe na validação; teste apenas diagnostico",
+  "symbols": {
+    "BTCUSDT": {
+      "symbol": "BTCUSDT",
+      "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+      "calibration_method": "isotonic",
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "variants": {
+        "raw": {
+          "validation": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6854,
+                "signal_count": 6623,
+                "coverage": 0.966297052815874,
+                "accuracy": 0.44893492850889993,
+                "f1_macro": 0.36963751671232453,
+                "net_return_sum": -6.227609565808125,
+                "mean_net_return": -0.0009086095077047163,
+                "sharpe_proxy": -9.195174055928646,
+                "directional_win_rate": 0.4491922089687453,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6854,
+                "signal_count": 6181,
+                "coverage": 0.9018091625328275,
+                "accuracy": 0.44222351911292673,
+                "f1_macro": 0.39515567551319714,
+                "net_return_sum": -6.000745644889802,
+                "mean_net_return": -0.0008755100153034435,
+                "sharpe_proxy": -8.96876639530204,
+                "directional_win_rate": 0.45381006309658634,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6854,
+                "signal_count": 4590,
+                "coverage": 0.6696819375547126,
+                "accuracy": 0.3806536329150861,
+                "f1_macro": 0.36700253497595603,
+                "net_return_sum": -5.361424097647449,
+                "mean_net_return": -0.0007822328709727822,
+                "sharpe_proxy": -8.832318827704626,
+                "directional_win_rate": 0.46862745098039216,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6854,
+                "signal_count": 2211,
+                "coverage": 0.32258535161949226,
+                "accuracy": 0.2763349868689816,
+                "f1_macro": 0.27477061864060354,
+                "net_return_sum": -3.011379542558655,
+                "mean_net_return": -0.0004393608903645543,
+                "sharpe_proxy": -6.949399565976776,
+                "directional_win_rate": 0.49389416553595655,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6854,
+                "signal_count": 815,
+                "coverage": 0.11890866647213306,
+                "accuracy": 0.19769477677268749,
+                "f1_macro": 0.1707512017386851,
+                "net_return_sum": -1.4709548380626707,
+                "mean_net_return": -0.0002146126113309995,
+                "sharpe_proxy": -5.1872003060739935,
+                "directional_win_rate": 0.49325153374233127,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6854,
+                "signal_count": 223,
+                "coverage": 0.03253574555004377,
+                "accuracy": 0.16297052815873941,
+                "f1_macro": 0.11261370273506362,
+                "net_return_sum": -0.3494673162676048,
+                "mean_net_return": -5.0987352825737497e-05,
+                "sharpe_proxy": -2.1505196399995112,
+                "directional_win_rate": 0.5201793721973094,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6854,
+                "signal_count": 30,
+                "coverage": 0.004377006127808579,
+                "accuracy": 0.15217391304347827,
+                "f1_macro": 0.09171943529635813,
+                "net_return_sum": 0.03027550416396991,
+                "mean_net_return": 4.417202241606348e-06,
+                "sharpe_proxy": 0.2751781448811038,
+                "directional_win_rate": 0.7333333333333333,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6854,
+                "signal_count": 4,
+                "coverage": 0.0005836008170411438,
+                "accuracy": 0.14911000875401226,
+                "f1_macro": 0.08684512903543538,
+                "net_return_sum": 0.05461765888699366,
+                "mean_net_return": 7.968727587830998e-06,
+                "sharpe_proxy": 0.6720552158994002,
+                "directional_win_rate": 0.5,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6854,
+                "signal_count": 3,
+                "coverage": 0.0004377006127808579,
+                "accuracy": 0.14896410854975198,
+                "f1_macro": 0.08661369300912579,
+                "net_return_sum": 0.05454882412028028,
+                "mean_net_return": 7.958684581307307e-06,
+                "sharpe_proxy": 0.6713955890113136,
+                "directional_win_rate": 0.3333333333333333,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6854,
+                "signal_count": 2,
+                "coverage": 0.0002918004085205719,
+                "accuracy": 0.14896410854975198,
+                "f1_macro": 0.08660271827734822,
+                "net_return_sum": 0.06807789650007223,
+                "mean_net_return": 9.932579004971146e-06,
+                "sharpe_proxy": 0.8453210045355468,
+                "directional_win_rate": 0.5,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.610416622239923,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6151462548435078,
+              "brier_skill_uniform": 0.08437506664011563,
+              "brier_skill_climatology": 0.00768863106349893,
+              "reference_priors": [
+                0.41056317478844473,
+                0.14881820834549167,
+                0.44061861686606363
+              ],
+              "ece": 0.030296855462007884,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 562,
+                  "mean_confidence": 0.3776194708468226,
+                  "accuracy": 0.3540925266903915
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4056,
+                  "mean_confidence": 0.45625609236855713,
+                  "accuracy": 0.4317061143984221
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 2009,
+                  "mean_confidence": 0.5362545905073464,
+                  "accuracy": 0.49875559980089595
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 223,
+                  "mean_confidence": 0.6252270929187937,
+                  "accuracy": 0.5426008968609866
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 2,
+                  "mean_confidence": 0.7312502366304398,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 2,
+                  "mean_confidence": 0.8170897752046585,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4486431281003793,
+              "balanced_accuracy": 0.3694864898613394,
+              "f1_macro": 0.36637080632964586,
+              "rows": 6854
+            }
+          },
+          "test": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6857,
+                "signal_count": 6450,
+                "coverage": 0.9406445967624325,
+                "accuracy": 0.4348840600845851,
+                "f1_macro": 0.36447376556749195,
+                "net_return_sum": -6.449412462456136,
+                "mean_net_return": -0.0009405589124188619,
+                "sharpe_proxy": -11.09460464916672,
+                "directional_win_rate": 0.44868217054263565,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6857,
+                "signal_count": 5748,
+                "coverage": 0.838267463905498,
+                "accuracy": 0.4165086772641097,
+                "f1_macro": 0.3835164987169624,
+                "net_return_sum": -6.362337559706271,
+                "mean_net_return": -0.0009278602245451758,
+                "sharpe_proxy": -11.19835027286774,
+                "directional_win_rate": 0.4505915100904663,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6857,
+                "signal_count": 3986,
+                "coverage": 0.5813037771620242,
+                "accuracy": 0.34825725535948665,
+                "f1_macro": 0.34375065469335714,
+                "net_return_sum": -5.462218923460521,
+                "mean_net_return": -0.0007965901886335892,
+                "sharpe_proxy": -10.841309304948918,
+                "directional_win_rate": 0.4548419468138485,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6857,
+                "signal_count": 1932,
+                "coverage": 0.2817558699139565,
+                "accuracy": 0.25681785037188276,
+                "f1_macro": 0.2504813342918326,
+                "net_return_sum": -3.535701124306019,
+                "mean_net_return": -0.0005156338229992736,
+                "sharpe_proxy": -9.455264738250548,
+                "directional_win_rate": 0.4772256728778468,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6857,
+                "signal_count": 705,
+                "coverage": 0.10281464197170774,
+                "accuracy": 0.19717077439113315,
+                "f1_macro": 0.1609314294555472,
+                "net_return_sum": -1.9104113545811314,
+                "mean_net_return": -0.00027860746019850246,
+                "sharpe_proxy": -8.137284663473103,
+                "directional_win_rate": 0.45673758865248226,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6857,
+                "signal_count": 170,
+                "coverage": 0.024792183170482717,
+                "accuracy": 0.17296193670701474,
+                "f1_macro": 0.11375865402263274,
+                "net_return_sum": -0.2602716618875236,
+                "mean_net_return": -3.795707479765548e-05,
+                "sharpe_proxy": -2.096187683910547,
+                "directional_win_rate": 0.5058823529411764,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6857,
+                "signal_count": 29,
+                "coverage": 0.0042292547761411696,
+                "accuracy": 0.163774245296777,
+                "f1_macro": 0.0960100700373694,
+                "net_return_sum": -0.011128387647703021,
+                "mean_net_return": -1.6229236761999447e-06,
+                "sharpe_proxy": -0.17536415759669877,
+                "directional_win_rate": 0.41379310344827586,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6857,
+                "signal_count": 7,
+                "coverage": 0.0010208546011375237,
+                "accuracy": 0.16304506343882164,
+                "f1_macro": 0.09414872721821362,
+                "net_return_sum": 0.058265452350479204,
+                "mean_net_return": 8.497222159906548e-06,
+                "sharpe_proxy": 1.4583752127893237,
+                "directional_win_rate": 0.5714285714285714,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6857,
+                "signal_count": 3,
+                "coverage": 0.00043750911477322444,
+                "accuracy": 0.16289922706723056,
+                "f1_macro": 0.09372178913183088,
+                "net_return_sum": 0.02939139515330758,
+                "mean_net_return": 4.286334425157879e-06,
+                "sharpe_proxy": 1.2595538131903583,
+                "directional_win_rate": 0.6666666666666666,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6857,
+                "signal_count": 1,
+                "coverage": 0.00014583637159107482,
+                "accuracy": 0.16289922706723056,
+                "f1_macro": 0.0935544077428956,
+                "net_return_sum": 0.02246052631578943,
+                "mean_net_return": 3.275561661920582e-06,
+                "sharpe_proxy": 1.057438791889757,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.6253724378253777,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.622889368383887,
+              "brier_skill_uniform": 0.06194134326193357,
+              "brier_skill_climatology": -0.003986373130646204,
+              "reference_priors": [
+                0.4105293860288756,
+                0.1627533906956395,
+                0.4267172232754849
+              ],
+              "ece": 0.034750857824171436,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 910,
+                  "mean_confidence": 0.377662540946033,
+                  "accuracy": 0.38571428571428573
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 3966,
+                  "mean_confidence": 0.45192921607469105,
+                  "accuracy": 0.4331820474029249
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 1799,
+                  "mean_confidence": 0.5372233002214978,
+                  "accuracy": 0.46192329071706506
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 172,
+                  "mean_confidence": 0.6245287603382454,
+                  "accuracy": 0.5174418604651163
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 9,
+                  "mean_confidence": 0.7277218329906464,
+                  "accuracy": 0.4444444444444444
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 1,
+                  "mean_confidence": 0.8248869645595551,
+                  "accuracy": 1.0
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.436634096543678,
+              "balanced_accuracy": 0.36688775192697004,
+              "f1_macro": 0.3624864695892685,
+              "rows": 6857
+            }
+          },
+          "selected_threshold_by_validation_sharpe": 0.8,
+          "selected_validation": {
+            "threshold": 0.8,
+            "rows": 6854,
+            "signal_count": 2,
+            "coverage": 0.0002918004085205719,
+            "accuracy": 0.14896410854975198,
+            "f1_macro": 0.08660271827734822,
+            "net_return_sum": 0.06807789650007223,
+            "mean_net_return": 9.932579004971146e-06,
+            "sharpe_proxy": 0.8453210045355468,
+            "directional_win_rate": 0.5,
+            "cost_assumption_bps": 15.0
+          },
+          "selected_test": {
+            "threshold": 0.8,
+            "rows": 6857,
+            "signal_count": 1,
+            "coverage": 0.00014583637159107482,
+            "accuracy": 0.16289922706723056,
+            "f1_macro": 0.0935544077428956,
+            "net_return_sum": 0.02246052631578943,
+            "mean_net_return": 3.275561661920582e-06,
+            "sharpe_proxy": 1.057438791889757,
+            "directional_win_rate": 1.0,
+            "cost_assumption_bps": 15.0
+          }
+        },
+        "calibrated": {
+          "validation": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6854,
+                "signal_count": 6674,
+                "coverage": 0.9737379632331485,
+                "accuracy": 0.4575430405602568,
+                "f1_macro": 0.34422874879753124,
+                "net_return_sum": -3.21483167434984,
+                "mean_net_return": -0.00046904459795007883,
+                "sharpe_proxy": -4.7485760139342785,
+                "directional_win_rate": 0.470782139646389,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6854,
+                "signal_count": 6365,
+                "coverage": 0.9286548001167202,
+                "accuracy": 0.45477093667931134,
+                "f1_macro": 0.3693065182307575,
+                "net_return_sum": -3.034069407051153,
+                "mean_net_return": -0.0004426713462286479,
+                "sharpe_proxy": -4.509957378143158,
+                "directional_win_rate": 0.4757266300078555,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6854,
+                "signal_count": 3493,
+                "coverage": 0.5096294134811789,
+                "accuracy": 0.3422818791946309,
+                "f1_macro": 0.3271873089507317,
+                "net_return_sum": -2.6104072514860053,
+                "mean_net_return": -0.00038085895119433985,
+                "sharpe_proxy": -4.820359126948286,
+                "directional_win_rate": 0.4947036931004867,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6854,
+                "signal_count": 1070,
+                "coverage": 0.156113218558506,
+                "accuracy": 0.21578640210096295,
+                "f1_macro": 0.19206176809413641,
+                "net_return_sum": -1.4654893485584148,
+                "mean_net_return": -0.00021381519529594615,
+                "sharpe_proxy": -4.638839351231059,
+                "directional_win_rate": 0.5112149532710281,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6854,
+                "signal_count": 206,
+                "coverage": 0.03005544207761891,
+                "accuracy": 0.16457543040560257,
+                "f1_macro": 0.11346255102921438,
+                "net_return_sum": -0.21299402813924062,
+                "mean_net_return": -3.1075872211736304e-05,
+                "sharpe_proxy": -1.3972060577558452,
+                "directional_win_rate": 0.5825242718446602,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6854,
+                "signal_count": 107,
+                "coverage": 0.015611321855850598,
+                "accuracy": 0.156113218558506,
+                "f1_macro": 0.09987836080078993,
+                "net_return_sum": -0.18020481086614087,
+                "mean_net_return": -2.6291918714056155e-05,
+                "sharpe_proxy": -1.4111003120849772,
+                "directional_win_rate": 0.5700934579439252,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6854,
+                "signal_count": 29,
+                "coverage": 0.004231105923548293,
+                "accuracy": 0.15202801283921796,
+                "f1_macro": 0.09162505499432073,
+                "net_return_sum": 0.07653929657365749,
+                "mean_net_return": 1.1167099004035234e-05,
+                "sharpe_proxy": 0.7285369183678302,
+                "directional_win_rate": 0.7931034482758621,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6854,
+                "signal_count": 16,
+                "coverage": 0.0023344032681645753,
+                "accuracy": 0.1505690107966151,
+                "f1_macro": 0.08917106036629757,
+                "net_return_sum": 0.029333693888430802,
+                "mean_net_return": 4.279791930030756e-06,
+                "sharpe_proxy": 0.2931965927571496,
+                "directional_win_rate": 0.75,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6854,
+                "signal_count": 2,
+                "coverage": 0.0002918004085205719,
+                "accuracy": 0.14896410854975198,
+                "f1_macro": 0.08660271827734822,
+                "net_return_sum": 0.06807789650007223,
+                "mean_net_return": 9.932579004971146e-06,
+                "sharpe_proxy": 0.8453210045355468,
+                "directional_win_rate": 0.5,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6854,
+                "signal_count": 0,
+                "coverage": 0.0,
+                "accuracy": 0.14881820834549167,
+                "f1_macro": 0.08636017272034545,
+                "net_return_sum": 0.0,
+                "mean_net_return": 0.0,
+                "sharpe_proxy": 0.0,
+                "directional_win_rate": null,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.6029787008328901,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6151462548435078,
+              "brier_skill_uniform": 0.09553194875066495,
+              "brier_skill_climatology": 0.01977993674644607,
+              "reference_priors": [
+                0.41056317478844473,
+                0.14881820834549167,
+                0.44061861686606363
+              ],
+              "ece": 0.005205023560272654,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 380,
+                  "mean_confidence": 0.37703430552964473,
+                  "accuracy": 0.3447368421052632
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5385,
+                  "mean_confidence": 0.45308423743073833,
+                  "accuracy": 0.4501392757660167
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 982,
+                  "mean_confidence": 0.5239140037125471,
+                  "accuracy": 0.5224032586558045
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 91,
+                  "mean_confidence": 0.6223179683478441,
+                  "accuracy": 0.5604395604395604
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 16,
+                  "mean_confidence": 0.7231818718160825,
+                  "accuracy": 0.75
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.45681353953895537,
+              "balanced_accuracy": 0.36574131678963967,
+              "f1_macro": 0.3379491015577731,
+              "rows": 6854
+            }
+          },
+          "test": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6857,
+                "signal_count": 6534,
+                "coverage": 0.9528948519760828,
+                "accuracy": 0.43925915123231735,
+                "f1_macro": 0.3396427654751411,
+                "net_return_sum": -5.1403366967797295,
+                "mean_net_return": -0.0007496480526148067,
+                "sharpe_proxy": -8.838608182682734,
+                "directional_win_rate": 0.4663299663299663,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6857,
+                "signal_count": 6049,
+                "coverage": 0.8821642117544115,
+                "accuracy": 0.42700889601866704,
+                "f1_macro": 0.35416921619661346,
+                "net_return_sum": -5.122935037012178,
+                "mean_net_return": -0.0007471102576946446,
+                "sharpe_proxy": -8.942741187626279,
+                "directional_win_rate": 0.4704909902463217,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6857,
+                "signal_count": 3064,
+                "coverage": 0.44684264255505324,
+                "accuracy": 0.3123815079480822,
+                "f1_macro": 0.3024450697438814,
+                "net_return_sum": -4.597775322797515,
+                "mean_net_return": -0.0006705228704677724,
+                "sharpe_proxy": -10.111308411947666,
+                "directional_win_rate": 0.46964751958224543,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6857,
+                "signal_count": 997,
+                "coverage": 0.1453988624763016,
+                "accuracy": 0.21350444800933352,
+                "f1_macro": 0.1839175497892036,
+                "net_return_sum": -1.926289238874749,
+                "mean_net_return": -0.00028092303323242656,
+                "sharpe_proxy": -7.213662402523682,
+                "directional_win_rate": 0.48044132397191575,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6857,
+                "signal_count": 189,
+                "coverage": 0.02756307423071314,
+                "accuracy": 0.17150357299110397,
+                "f1_macro": 0.11255130039750949,
+                "net_return_sum": -0.4567803454108733,
+                "mean_net_return": -6.661518818883963e-05,
+                "sharpe_proxy": -4.026886802888019,
+                "directional_win_rate": 0.4656084656084656,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6857,
+                "signal_count": 69,
+                "coverage": 0.010062709639784163,
+                "accuracy": 0.16596179087064314,
+                "f1_macro": 0.10058864112617945,
+                "net_return_sum": -0.1352870566990863,
+                "mean_net_return": -1.9729773472230756e-05,
+                "sharpe_proxy": -1.8613180920873895,
+                "directional_win_rate": 0.4492753623188406,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6857,
+                "signal_count": 24,
+                "coverage": 0.0035000729181857955,
+                "accuracy": 0.16348257255359486,
+                "f1_macro": 0.0954504892276793,
+                "net_return_sum": -0.035420821835842664,
+                "mean_net_return": -5.165644135313207e-06,
+                "sharpe_proxy": -0.8795290668318609,
+                "directional_win_rate": 0.4166666666666667,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6857,
+                "signal_count": 9,
+                "coverage": 0.0013125273443196734,
+                "accuracy": 0.16348257255359486,
+                "f1_macro": 0.09455611010478443,
+                "net_return_sum": 0.03458541024459262,
+                "mean_net_return": 5.043810740060175e-06,
+                "sharpe_proxy": 1.057390260565764,
+                "directional_win_rate": 0.5555555555555556,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6857,
+                "signal_count": 2,
+                "coverage": 0.00029167274318214965,
+                "accuracy": 0.16304506343882164,
+                "f1_macro": 0.09379372493046857,
+                "net_return_sum": 0.03164804060981763,
+                "mean_net_return": 4.61543541050279e-06,
+                "sharpe_proxy": 1.359041275637161,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6857,
+                "signal_count": 0,
+                "coverage": 0.0,
+                "accuracy": 0.1627533906956395,
+                "f1_macro": 0.09331493791546469,
+                "net_return_sum": 0.0,
+                "mean_net_return": 0.0,
+                "sharpe_proxy": 0.0,
+                "directional_win_rate": null,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.6205195531074145,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.622889368383887,
+              "brier_skill_uniform": 0.06922067033887835,
+              "brier_skill_climatology": 0.003804552456274979,
+              "reference_priors": [
+                0.4105293860288756,
+                0.1627533906956395,
+                0.4267172232754849
+              ],
+              "ece": 0.01579571950438967,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 615,
+                  "mean_confidence": 0.37720370819085525,
+                  "accuracy": 0.37398373983739835
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5210,
+                  "mean_confidence": 0.44971286198286897,
+                  "accuracy": 0.44049904030710174
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 956,
+                  "mean_confidence": 0.527800349268912,
+                  "accuracy": 0.4811715481171548
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 67,
+                  "mean_confidence": 0.6292099399177601,
+                  "accuracy": 0.44776119402985076
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 9,
+                  "mean_confidence": 0.7325285886563262,
+                  "accuracy": 0.5555555555555556
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.44042584220504594,
+              "balanced_accuracy": 0.36434254671610944,
+              "f1_macro": 0.33775316066684197,
+              "rows": 6857
+            }
+          },
+          "selected_threshold_by_validation_sharpe": 0.75,
+          "selected_validation": {
+            "threshold": 0.75,
+            "rows": 6854,
+            "signal_count": 2,
+            "coverage": 0.0002918004085205719,
+            "accuracy": 0.14896410854975198,
+            "f1_macro": 0.08660271827734822,
+            "net_return_sum": 0.06807789650007223,
+            "mean_net_return": 9.932579004971146e-06,
+            "sharpe_proxy": 0.8453210045355468,
+            "directional_win_rate": 0.5,
+            "cost_assumption_bps": 15.0
+          },
+          "selected_test": {
+            "threshold": 0.75,
+            "rows": 6857,
+            "signal_count": 2,
+            "coverage": 0.00029167274318214965,
+            "accuracy": 0.16304506343882164,
+            "f1_macro": 0.09379372493046857,
+            "net_return_sum": 0.03164804060981763,
+            "mean_net_return": 4.61543541050279e-06,
+            "sharpe_proxy": 1.359041275637161,
+            "directional_win_rate": 1.0,
+            "cost_assumption_bps": 15.0
+          }
+        }
+      }
+    },
+    "ETHUSDT": {
+      "symbol": "ETHUSDT",
+      "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+      "calibration_method": "isotonic",
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "variants": {
+        "raw": {
+          "validation": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6854,
+                "signal_count": 6841,
+                "coverage": 0.9981032973446163,
+                "accuracy": 0.4585643419900788,
+                "f1_macro": 0.3248946308651582,
+                "net_return_sum": -7.833640326422944,
+                "mean_net_return": -0.0011429297237267207,
+                "sharpe_proxy": -8.685097808865509,
+                "directional_win_rate": 0.4544657213857623,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6854,
+                "signal_count": 6664,
+                "coverage": 0.9722789611905457,
+                "accuracy": 0.45579223810913333,
+                "f1_macro": 0.35055808659253396,
+                "net_return_sum": -7.766927797849085,
+                "mean_net_return": -0.0011331963521810746,
+                "sharpe_proxy": -8.634662390608963,
+                "directional_win_rate": 0.45738295318127253,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6854,
+                "signal_count": 5278,
+                "coverage": 0.7700612780857893,
+                "accuracy": 0.40107966151152613,
+                "f1_macro": 0.36238288825196247,
+                "net_return_sum": -6.791531390695743,
+                "mean_net_return": -0.000990885817142653,
+                "sharpe_proxy": -7.965809767691019,
+                "directional_win_rate": 0.46551724137931033,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6854,
+                "signal_count": 2397,
+                "coverage": 0.34972278961190545,
+                "accuracy": 0.251531952144733,
+                "f1_macro": 0.24993493754872498,
+                "net_return_sum": -4.212097513123982,
+                "mean_net_return": -0.0006145458875290316,
+                "sharpe_proxy": -6.523515197647544,
+                "directional_win_rate": 0.48226950354609927,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6854,
+                "signal_count": 817,
+                "coverage": 0.11920046688065364,
+                "accuracy": 0.1661803326524657,
+                "f1_macro": 0.14784771796515228,
+                "net_return_sum": -1.7727947227910628,
+                "mean_net_return": -0.0002586511121667731,
+                "sharpe_proxy": -4.038054347919715,
+                "directional_win_rate": 0.5006119951040392,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6854,
+                "signal_count": 230,
+                "coverage": 0.03355704697986577,
+                "accuracy": 0.13043478260869565,
+                "f1_macro": 0.09431530726750798,
+                "net_return_sum": -0.5579191655233143,
+                "mean_net_return": -8.140052021057985e-05,
+                "sharpe_proxy": -2.1519190335798313,
+                "directional_win_rate": 0.5043478260869565,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6854,
+                "signal_count": 68,
+                "coverage": 0.009921213889699446,
+                "accuracy": 0.12007586810621534,
+                "f1_macro": 0.07697531586775856,
+                "net_return_sum": -0.17041502353968735,
+                "mean_net_return": -2.4863586743461826e-05,
+                "sharpe_proxy": -0.8835151018683518,
+                "directional_win_rate": 0.5,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6854,
+                "signal_count": 17,
+                "coverage": 0.0024803034724248615,
+                "accuracy": 0.11599066238692735,
+                "f1_macro": 0.07013148294017937,
+                "net_return_sum": -0.28734733673138046,
+                "mean_net_return": -4.192403512275758e-05,
+                "sharpe_proxy": -2.638043305284584,
+                "directional_win_rate": 0.29411764705882354,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6854,
+                "signal_count": 6,
+                "coverage": 0.0008754012255617158,
+                "accuracy": 0.11569886197840677,
+                "f1_macro": 0.06946546856639085,
+                "net_return_sum": -0.03538815440638542,
+                "mean_net_return": -5.163138956286172e-06,
+                "sharpe_proxy": -1.0249461222669034,
+                "directional_win_rate": 0.3333333333333333,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6854,
+                "signal_count": 0,
+                "coverage": 0.0,
+                "accuracy": 0.1154070615698862,
+                "f1_macro": 0.06897754523653804,
+                "net_return_sum": 0.0,
+                "mean_net_return": 0.0,
+                "sharpe_proxy": 0.0,
+                "directional_win_rate": null,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.5982272247156022,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5953690074588339,
+              "brier_skill_uniform": 0.10265916292659683,
+              "brier_skill_climatology": -0.004800749150460026,
+              "reference_priors": [
+                0.4368252115552962,
+                0.1154070615698862,
+                0.44776772687481764
+              ],
+              "ece": 0.029064903064044734,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 189,
+                  "mean_confidence": 0.38224700498202485,
+                  "accuracy": 0.32275132275132273
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4268,
+                  "mean_confidence": 0.4603483973087389,
+                  "accuracy": 0.4484536082474227
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 2167,
+                  "mean_confidence": 0.5341517032988895,
+                  "accuracy": 0.4836179049377019
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 213,
+                  "mean_confidence": 0.6295233549758303,
+                  "accuracy": 0.5352112676056338
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 17,
+                  "mean_confidence": 0.7414109580657061,
+                  "accuracy": 0.29411764705882354
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4584184417858185,
+              "balanced_accuracy": 0.34499497528781903,
+              "f1_macro": 0.3232214241642326,
+              "rows": 6854
+            }
+          },
+          "test": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6857,
+                "signal_count": 6855,
+                "coverage": 0.9997083272568178,
+                "accuracy": 0.47980166253463613,
+                "f1_macro": 0.33429765515371607,
+                "net_return_sum": -7.481468483228635,
+                "mean_net_return": -0.0010910702177670461,
+                "sharpe_proxy": -7.602199877110933,
+                "directional_win_rate": 0.47162654996353026,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6857,
+                "signal_count": 6762,
+                "coverage": 0.9861455446988479,
+                "accuracy": 0.4777599533323611,
+                "f1_macro": 0.3495419508662682,
+                "net_return_sum": -7.372718582095854,
+                "mean_net_return": -0.0010752105267749531,
+                "sharpe_proxy": -7.5056744574613194,
+                "directional_win_rate": 0.47397219757468206,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6857,
+                "signal_count": 5698,
+                "coverage": 0.8309756453259443,
+                "accuracy": 0.42525885955957415,
+                "f1_macro": 0.36053633104184385,
+                "net_return_sum": -7.07540933580675,
+                "mean_net_return": -0.001031852025055673,
+                "sharpe_proxy": -7.539711833952629,
+                "directional_win_rate": 0.48104598104598106,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6857,
+                "signal_count": 2840,
+                "coverage": 0.4141752953186525,
+                "accuracy": 0.2620679597491614,
+                "f1_macro": 0.25941471271754746,
+                "net_return_sum": -4.980274412603602,
+                "mean_net_return": -0.0007263051498619807,
+                "sharpe_proxy": -6.841907537015509,
+                "directional_win_rate": 0.4880281690140845,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6857,
+                "signal_count": 1013,
+                "coverage": 0.14773224442175878,
+                "accuracy": 0.15444071751494823,
+                "f1_macro": 0.14882738821022948,
+                "net_return_sum": -1.7139400915469265,
+                "mean_net_return": -0.00024995480407567837,
+                "sharpe_proxy": -3.5509778480474563,
+                "directional_win_rate": 0.506416584402764,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6857,
+                "signal_count": 296,
+                "coverage": 0.04316756599095815,
+                "accuracy": 0.10835642409216859,
+                "f1_macro": 0.08535137367980032,
+                "net_return_sum": -0.6635607974315695,
+                "mean_net_return": -9.677129902750028e-05,
+                "sharpe_proxy": -2.506044125683856,
+                "directional_win_rate": 0.5101351351351351,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6857,
+                "signal_count": 77,
+                "coverage": 0.011229400612512761,
+                "accuracy": 0.09260609596033251,
+                "f1_macro": 0.06139567498305409,
+                "net_return_sum": -0.2660667822410294,
+                "mean_net_return": -3.880221412294435e-05,
+                "sharpe_proxy": -2.1900453470375076,
+                "directional_win_rate": 0.44155844155844154,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6857,
+                "signal_count": 17,
+                "coverage": 0.002479218317048272,
+                "accuracy": 0.08954353215691993,
+                "f1_macro": 0.05606659328712036,
+                "net_return_sum": -0.006779395057281073,
+                "mean_net_return": -9.886823767363384e-07,
+                "sharpe_proxy": -0.1068881679131301,
+                "directional_win_rate": 0.5294117647058824,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6857,
+                "signal_count": 6,
+                "coverage": 0.0008750182295464489,
+                "accuracy": 0.08881435029896456,
+                "f1_macro": 0.054947769303057836,
+                "net_return_sum": 0.029807375187023262,
+                "mean_net_return": 4.346999443929308e-06,
+                "sharpe_proxy": 0.715979175106466,
+                "directional_win_rate": 0.6666666666666666,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6857,
+                "signal_count": 1,
+                "coverage": 0.00014583637159107482,
+                "accuracy": 0.08837684118419134,
+                "f1_macro": 0.05427682011915449,
+                "net_return_sum": 0.003467604871218891,
+                "mean_net_return": 5.057029125300993e-07,
+                "sharpe_proxy": 0.7552700748012187,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.5795924056543903,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5763572507464039,
+              "brier_skill_uniform": 0.1306113915184146,
+              "brier_skill_climatology": -0.0056131069814715495,
+              "reference_priors": [
+                0.4459676243255068,
+                0.08823100481260027,
+                0.46580137086189294
+              ],
+              "ece": 0.02876861457202668,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 94,
+                  "mean_confidence": 0.38559846564176237,
+                  "accuracy": 0.3404255319148936
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 3923,
+                  "mean_confidence": 0.4633642200531171,
+                  "accuracy": 0.4738720367066021
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 2544,
+                  "mean_confidence": 0.5353863889217939,
+                  "accuracy": 0.4889937106918239
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 279,
+                  "mean_confidence": 0.6301624485433742,
+                  "accuracy": 0.5232974910394266
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 16,
+                  "mean_confidence": 0.735653480142355,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 1,
+                  "mean_confidence": 0.8107826244831084,
+                  "accuracy": 1.0
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.47980166253463613,
+              "balanced_accuracy": 0.35044978936353915,
+              "f1_macro": 0.33429765515371607,
+              "rows": 6857
+            }
+          },
+          "selected_threshold_by_validation_sharpe": 0.8,
+          "selected_validation": {
+            "threshold": 0.8,
+            "rows": 6854,
+            "signal_count": 0,
+            "coverage": 0.0,
+            "accuracy": 0.1154070615698862,
+            "f1_macro": 0.06897754523653804,
+            "net_return_sum": 0.0,
+            "mean_net_return": 0.0,
+            "sharpe_proxy": 0.0,
+            "directional_win_rate": null,
+            "cost_assumption_bps": 15.0
+          },
+          "selected_test": {
+            "threshold": 0.8,
+            "rows": 6857,
+            "signal_count": 1,
+            "coverage": 0.00014583637159107482,
+            "accuracy": 0.08837684118419134,
+            "f1_macro": 0.05427682011915449,
+            "net_return_sum": 0.003467604871218891,
+            "mean_net_return": 5.057029125300993e-07,
+            "sharpe_proxy": 0.7552700748012187,
+            "directional_win_rate": 1.0,
+            "cost_assumption_bps": 15.0
+          }
+        },
+        "calibrated": {
+          "validation": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6854,
+                "signal_count": 6854,
+                "coverage": 1.0,
+                "accuracy": 0.46410854975196963,
+                "f1_macro": 0.3264844320167814,
+                "net_return_sum": -7.417759739365752,
+                "mean_net_return": -0.0010822526611271887,
+                "sharpe_proxy": -8.226175401214434,
+                "directional_win_rate": 0.45900204260285965,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6854,
+                "signal_count": 6761,
+                "coverage": 0.9864312810037934,
+                "accuracy": 0.4614823460752845,
+                "f1_macro": 0.34168738233489515,
+                "net_return_sum": -7.499860138991233,
+                "mean_net_return": -0.0010942311262023975,
+                "sharpe_proxy": -8.326302406742004,
+                "directional_win_rate": 0.45910368288714687,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6854,
+                "signal_count": 5238,
+                "coverage": 0.7642252699153779,
+                "accuracy": 0.4064779690691567,
+                "f1_macro": 0.3689569814035875,
+                "net_return_sum": -6.25590274867783,
+                "mean_net_return": -0.0009127374888645797,
+                "sharpe_proxy": -7.327743048482487,
+                "directional_win_rate": 0.47193585337915234,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6854,
+                "signal_count": 830,
+                "coverage": 0.12109716953603734,
+                "accuracy": 0.17084913918879485,
+                "f1_macro": 0.15341079815499056,
+                "net_return_sum": -1.681372213155209,
+                "mean_net_return": -0.00024531254933691404,
+                "sharpe_proxy": -3.541195382312572,
+                "directional_win_rate": 0.516867469879518,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6854,
+                "signal_count": 77,
+                "coverage": 0.011234315728042019,
+                "accuracy": 0.12095126933177706,
+                "f1_macro": 0.07820182763239976,
+                "net_return_sum": -0.43708262468704245,
+                "mean_net_return": -6.377044422046141e-05,
+                "sharpe_proxy": -1.7860906004568657,
+                "directional_win_rate": 0.5064935064935064,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6854,
+                "signal_count": 9,
+                "coverage": 0.0013131018383425736,
+                "accuracy": 0.11613656259118763,
+                "f1_macro": 0.07014808228338865,
+                "net_return_sum": -0.04557717791515047,
+                "mean_net_return": -6.649719567427849e-06,
+                "sharpe_proxy": -0.9969747254990758,
+                "directional_win_rate": 0.5555555555555556,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6854,
+                "signal_count": 2,
+                "coverage": 0.0002918004085205719,
+                "accuracy": 0.11569886197840677,
+                "f1_macro": 0.0694353435748332,
+                "net_return_sum": 0.009209577954448218,
+                "mean_net_return": 1.3436793047050216e-06,
+                "sharpe_proxy": 1.0019367689893495,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6854,
+                "signal_count": 2,
+                "coverage": 0.0002918004085205719,
+                "accuracy": 0.11569886197840677,
+                "f1_macro": 0.0694353435748332,
+                "net_return_sum": 0.009209577954448218,
+                "mean_net_return": 1.3436793047050216e-06,
+                "sharpe_proxy": 1.0019367689893495,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6854,
+                "signal_count": 2,
+                "coverage": 0.0002918004085205719,
+                "accuracy": 0.11569886197840677,
+                "f1_macro": 0.0694353435748332,
+                "net_return_sum": 0.009209577954448218,
+                "mean_net_return": 1.3436793047050216e-06,
+                "sharpe_proxy": 1.0019367689893495,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6854,
+                "signal_count": 1,
+                "coverage": 0.00014590020426028595,
+                "accuracy": 0.11555296177414648,
+                "f1_macro": 0.06920372425258418,
+                "net_return_sum": 0.008408969533185377,
+                "mean_net_return": 1.226870372510268e-06,
+                "sharpe_proxy": 0.9485605827706585,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.5914186461097325,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5953690074588339,
+              "brier_skill_uniform": 0.11287203083540132,
+              "brier_skill_climatology": 0.006635147781646311,
+              "reference_priors": [
+                0.4368252115552962,
+                0.1154070615698862,
+                0.44776772687481764
+              ],
+              "ece": 0.005394088311493818,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 93,
+                  "mean_confidence": 0.38542120382568645,
+                  "accuracy": 0.44086021505376344
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5931,
+                  "mean_confidence": 0.45943931630581486,
+                  "accuracy": 0.4554038104872703
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 821,
+                  "mean_confidence": 0.5209166209073974,
+                  "accuracy": 0.5286236297198539
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 7,
+                  "mean_confidence": 0.6179069617900763,
+                  "accuracy": 0.42857142857142855
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 1,
+                  "mean_confidence": 0.7721347365776031,
+                  "accuracy": 1.0
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 1,
+                  "mean_confidence": 0.9999999980000001,
+                  "accuracy": 1.0
+                }
+              ],
+              "accuracy": 0.46410854975196963,
+              "balanced_accuracy": 0.3491737466461107,
+              "f1_macro": 0.3264844320167814,
+              "rows": 6854
+            }
+          },
+          "test": {
+            "curve": [
+              {
+                "threshold": 0.35,
+                "rows": 6857,
+                "signal_count": 6857,
+                "coverage": 1.0,
+                "accuracy": 0.4821350444800933,
+                "f1_macro": 0.3336672698603671,
+                "net_return_sum": -6.8058050729041115,
+                "mean_net_return": -0.000992533917588466,
+                "sharpe_proxy": -6.914980848156582,
+                "directional_win_rate": 0.4741140440425842,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.4,
+                "rows": 6857,
+                "signal_count": 6825,
+                "coverage": 0.9953332361090856,
+                "accuracy": 0.48184337173691116,
+                "f1_macro": 0.33987237016278327,
+                "net_return_sum": -6.793880342620911,
+                "mean_net_return": -0.000990794858191762,
+                "sharpe_proxy": -6.908038443505823,
+                "directional_win_rate": 0.47545787545787543,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.45,
+                "rows": 6857,
+                "signal_count": 5688,
+                "coverage": 0.8295172816100336,
+                "accuracy": 0.42525885955957415,
+                "f1_macro": 0.35925097871856426,
+                "net_return_sum": -6.390330494913393,
+                "mean_net_return": -0.0009319426126459666,
+                "sharpe_proxy": -6.8102274057187335,
+                "directional_win_rate": 0.4818917018284107,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.5,
+                "rows": 6857,
+                "signal_count": 1052,
+                "coverage": 0.1534198629138107,
+                "accuracy": 0.16012833600700013,
+                "f1_macro": 0.15527337221665524,
+                "net_return_sum": -1.681983884107305,
+                "mean_net_return": -0.00024529442673287225,
+                "sharpe_proxy": -3.250851385594536,
+                "directional_win_rate": 0.5190114068441065,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.55,
+                "rows": 6857,
+                "signal_count": 97,
+                "coverage": 0.014146128044334258,
+                "accuracy": 0.095522823392154,
+                "f1_macro": 0.06533677648354341,
+                "net_return_sum": -0.16820261785873541,
+                "mean_net_return": -2.4530059480638094e-05,
+                "sharpe_proxy": -1.0735508453647,
+                "directional_win_rate": 0.5360824742268041,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.6,
+                "rows": 6857,
+                "signal_count": 5,
+                "coverage": 0.000729181857955374,
+                "accuracy": 0.08881435029896456,
+                "f1_macro": 0.05493133304354975,
+                "net_return_sum": 0.023547861938176495,
+                "mean_net_return": 3.4341347437912344e-06,
+                "sharpe_proxy": 0.75638103115797,
+                "directional_win_rate": 0.8,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.65,
+                "rows": 6857,
+                "signal_count": 2,
+                "coverage": 0.00029167274318214965,
+                "accuracy": 0.08852267755578241,
+                "f1_macro": 0.05448331862549366,
+                "net_return_sum": 0.03231628403166242,
+                "mean_net_return": 4.7128896064842386e-06,
+                "sharpe_proxy": 1.1206422783014716,
+                "directional_win_rate": 1.0,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.7,
+                "rows": 6857,
+                "signal_count": 0,
+                "coverage": 0.0,
+                "accuracy": 0.08823100481260027,
+                "f1_macro": 0.05405163941749308,
+                "net_return_sum": 0.0,
+                "mean_net_return": 0.0,
+                "sharpe_proxy": 0.0,
+                "directional_win_rate": null,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.75,
+                "rows": 6857,
+                "signal_count": 0,
+                "coverage": 0.0,
+                "accuracy": 0.08823100481260027,
+                "f1_macro": 0.05405163941749308,
+                "net_return_sum": 0.0,
+                "mean_net_return": 0.0,
+                "sharpe_proxy": 0.0,
+                "directional_win_rate": null,
+                "cost_assumption_bps": 15.0
+              },
+              {
+                "threshold": 0.8,
+                "rows": 6857,
+                "signal_count": 0,
+                "coverage": 0.0,
+                "accuracy": 0.08823100481260027,
+                "f1_macro": 0.05405163941749308,
+                "net_return_sum": 0.0,
+                "mean_net_return": 0.0,
+                "sharpe_proxy": 0.0,
+                "directional_win_rate": null,
+                "cost_assumption_bps": 15.0
+              }
+            ],
+            "probability": {
+              "brier_score": 0.5749292138416447,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5763572507464039,
+              "brier_skill_uniform": 0.13760617923753293,
+              "brier_skill_climatology": 0.0024776940047336327,
+              "reference_priors": [
+                0.4459676243255068,
+                0.08823100481260027,
+                0.46580137086189294
+              ],
+              "ece": 0.012000790036674045,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 32,
+                  "mean_confidence": 0.386960621814563,
+                  "accuracy": 0.25
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5773,
+                  "mean_confidence": 0.46264066378540986,
+                  "accuracy": 0.4753161267971592
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 1047,
+                  "mean_confidence": 0.5215452271285499,
+                  "accuracy": 0.5253104106972302
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 5,
+                  "mean_confidence": 0.6421835559658355,
+                  "accuracy": 0.8
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4821350444800933,
+              "balanced_accuracy": 0.35134808985509264,
+              "f1_macro": 0.3336672698603671,
+              "rows": 6857
+            }
+          },
+          "selected_threshold_by_validation_sharpe": 0.65,
+          "selected_validation": {
+            "threshold": 0.65,
+            "rows": 6854,
+            "signal_count": 2,
+            "coverage": 0.0002918004085205719,
+            "accuracy": 0.11569886197840677,
+            "f1_macro": 0.0694353435748332,
+            "net_return_sum": 0.009209577954448218,
+            "mean_net_return": 1.3436793047050216e-06,
+            "sharpe_proxy": 1.0019367689893495,
+            "directional_win_rate": 1.0,
+            "cost_assumption_bps": 15.0
+          },
+          "selected_test": {
+            "threshold": 0.65,
+            "rows": 6857,
+            "signal_count": 2,
+            "coverage": 0.00029167274318214965,
+            "accuracy": 0.08852267755578241,
+            "f1_macro": 0.05448331862549366,
+            "net_return_sum": 0.03231628403166242,
+            "mean_net_return": 4.7128896064842386e-06,
+            "sharpe_proxy": 1.1206422783014716,
+            "directional_win_rate": 1.0,
+            "cost_assumption_bps": 15.0
+          }
+        }
+      }
+    }
+  },
+  "safety": {
+    "production_eligible": false,
+    "mainnet_used": false,
+    "orders_submitted": 0,
+    "models_promoted": 0
+  },
+  "note": "Calibração pode reduzir confiança e cobertura; Sharpe negativo em teste não é promovido. O grid é diagnóstico, não otimização de produção."
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "b17_2_backtest_trace_audit_v1",
+  "category": "synthetic_structural_audit_not_performance",
+  "evaluated_decisions": 145,
+  "executed_trades": 6,
+  "decision_distribution": {
+    "BUY": 23,
+    "HOLD": 61,
+    "SELL": 61
+  },
+  "retry_same_snapshot_ids": true,
+  "future_candles_used": false,
+  "orders_sent": 0,
+  "execution_authorized": false,
+  "production_eligible": false,
+  "note": "P&L/win-rate não são reportados como evidência de performance nesta unidade; B17.3/5 separarão datasets."
+}

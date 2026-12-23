@@ -1,0 +1,65 @@
+{
+  "schema_version": "b14_engineering_evidence_v1",
+  "timestamp_utc": "2026-12-18T03:45:07.644716+00:00",
+  "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "working_tree": "uncommitted_B14",
+  "dataset_id": "controlled_financial_fixture",
+  "model_id": null,
+  "model_version": null,
+  "execution_mode": "simulated_virtual_execution_only",
+  "scenario": "manager_to_virtual_broker_to_B13_ledger",
+  "expected": "explicit virtual fills, fees, persisted ledger cash, no new exposure after close",
+  "actual": {
+    "initial_cash": 10000.0,
+    "final_cash": 10000.4795,
+    "realized_pnl": 0.4795,
+    "fee_total": 0.0205,
+    "events": [
+      {
+        "step": "virtual_entry_filled",
+        "status": "success",
+        "simulated": true,
+        "client_order_id": "zia_9051ca01_ef9c56d0fcdc49f398",
+        "filled_quantity": 0.1,
+        "broker_balances": {
+          "USDT": 9989.99,
+          "BTC": 0.1
+        },
+        "ledger_quantity": 0.1,
+        "ledger_cash": 9989.99,
+        "ledger_cash_synced": true,
+        "reconciler_status": "ok"
+      },
+      {
+        "step": "scenario_mark_110_not_execution",
+        "unrealized_pnl": 1.0,
+        "broker_mark": 100.0
+      },
+      {
+        "step": "virtual_position_closed",
+        "status": "success",
+        "simulated": true,
+        "client_order_id": "zia_6282a562_90f8e97ff1984d9e94",
+        "filled_quantity": 0.1,
+        "filled_price": 105.0,
+        "broker_balances": {
+          "USDT": 10000.4795,
+          "BTC": 0.0
+        },
+        "ledger_cash": 10000.4795,
+        "realized_pnl": 0.4795,
+        "open_positions": 0,
+        "open_orders": [],
+        "reconciler_status": "ok"
+      }
+    ]
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "Engineering sandbox evidence, not production qualification",
+    "Real market replay and model inference are separate from virtual financial execution",
+    "Controlled risk/persistence test doubles exercise integration contracts, not a production risk model",
+    "Virtual fills are not exchange fills; no real order is submitted"
+  ]
+}

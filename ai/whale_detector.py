@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Dict
 
 import pandas as pd
+
+
+logger = logging.getLogger(__name__)
 
 
 class WhaleDetector:
@@ -76,8 +80,8 @@ class WhaleDetector:
                     f"Concentração de livro detectada para {current_order_flow.get('symbol')}. Sentimento: {sentiment}",
                     "WhaleDetector",
                 )
-            except Exception:
-                pass
+            except Exception:  # log de sistema nunca bloqueia a análise
+                logger.debug("Falha ao registrar log do WhaleDetector", exc_info=True)
 
         return {
             "detected": detected,

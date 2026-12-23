@@ -1,0 +1,95 @@
+{
+  "schema_version": "b17_2_controlled_scenario_evidence_v1",
+  "production_eligible": false,
+  "execution_authorized": false,
+  "orders_sent": 0,
+  "scenarios": {
+    "bullish": {
+      "decision": "BLOCKED",
+      "signal_action": "hold",
+      "candidate_action": "buy",
+      "confidence": 0.6641874870480442
+    },
+    "bearish": {
+      "decision": "SELL",
+      "signal_action": "sell",
+      "candidate_action": "sell",
+      "confidence": 0.7527428423757473
+    },
+    "sideways": {
+      "decision": "HOLD",
+      "signal_action": "hold",
+      "candidate_action": "hold",
+      "confidence": 0.5250491896539881
+    },
+    "high_volatility": {
+      "decision": "BLOCKED",
+      "signal_action": "hold",
+      "candidate_action": "sell",
+      "confidence": 0.6175077116264225
+    },
+    "low_volatility": {
+      "decision": "HOLD",
+      "signal_action": "hold",
+      "candidate_action": "hold",
+      "confidence": 0.5266209817728852
+    },
+    "sudden": {
+      "decision": "BUY",
+      "signal_action": "buy",
+      "candidate_action": "buy",
+      "confidence": 0.7068849138950478
+    },
+    "volume_expansion": {
+      "decision": "BLOCKED",
+      "signal_action": "hold",
+      "candidate_action": "buy",
+      "confidence": 0.5760875181236453
+    },
+    "false_breakout": {
+      "decision": "HOLD",
+      "signal_action": "hold",
+      "candidate_action": "hold",
+      "confidence": 0.5203267198864073
+    },
+    "reversal": {
+      "decision": "SELL",
+      "signal_action": "sell",
+      "candidate_action": "sell",
+      "confidence": 0.8801432433856421
+    },
+    "conflicting": {
+      "decision": "BLOCKED",
+      "signal_action": "hold",
+      "candidate_action": "buy",
+      "confidence": 0.6343025014778059
+    },
+    "news_negative": {
+      "decision": "SELL",
+      "signal_action": "sell",
+      "candidate_action": "sell",
+      "confidence": 0.7727428423757473
+    },
+    "news_positive": {
+      "decision": "HOLD",
+      "signal_action": "hold",
+      "candidate_action": "hold",
+      "confidence": 0.5737273219386311
+    }
+  },
+  "classes": [
+    "BLOCKED",
+    "BUY",
+    "HOLD",
+    "SELL"
+  ],
+  "feed_blocked": {
+    "missing": "BLOCKED",
+    "stale": "BLOCKED",
+    "connectivity": "BLOCKED"
+  },
+  "limitations": [
+    "Classificação/evidência controlada; não homologação live nem performance financeira.",
+    "BUY/SELL são candidatos sem autorização de execução."
+  ]
+}

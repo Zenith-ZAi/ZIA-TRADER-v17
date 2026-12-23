@@ -115,23 +115,26 @@ def test_filled_exit_clears_position_state_and_database(tmp_path):
 
 
 @pytest.mark.parametrize(
-    ("response", "expected_status"),
+    ("response", "expected_status", "expected_quantity"),
     [
         (
             {"status": "success", "order_id": "order-zero", "filled_price": 0.0, "filled_quantity": 0.0},
             "pending",
+            0.0,
         ),
         (
             {"status": "partially_filled", "order_id": "order-partial", "filled_price": 101.25, "filled_quantity": 0.04},
             "partially_filled",
+            0.04,
         ),
         (
             {"status": "filled", "order_id": "order-short-filled", "filled_price": 101.25, "filled_quantity": 0.04},
             "partially_filled",
+            0.04,
         ),
     ],
 )
-def test_nonterminal_or_partial_fill_does_not_create_full_local_position(tmp_path, response, expected_status):
+def test_partial_fill_persists_only_executed_quantity(tmp_path, response, expected_status, expected_quantity):
     db = DatabaseManager(f"sqlite:///{tmp_path / 'execution-incomplete.db'}")
     db.create_tables()
     redis_cache = FakeRedis()
@@ -151,9 +154,23 @@ def test_nonterminal_or_partial_fill_does_not_create_full_local_position(tmp_pat
 
     assert result["status"] == expected_status
     assert result["filled_quantity"] == response["filled_quantity"]
-    assert db.get_open_positions("test-account") == []
-    assert db.get_open_runtime_positions("test-account") == []
-    assert not any(key.startswith("position_") for key in redis_cache.states)
+    positions = db.get_open_positions("test-account")
+    runtime_positions = db.get_open_runtime_positions("test-account")
+    ledger = db.get_open_position_ledger("test-account")
+    if expected_quantity == 0.0:
+        assert positions == []
+        assert runtime_positions == []
+        assert ledger == []
+        assert not any(key.startswith("position_") for key in redis_cache.states)
+    else:
+        assert len(positions) == 1
+        assert positions[0].quantity == pytest.approx(expected_quantity)
+        assert len(runtime_positions) == 1
+        assert runtime_positions[0].quantity == pytest.approx(expected_quantity)
+        assert len(ledger) == 1
+        assert ledger[0].quantity == pytest.approx(expected_quantity)
+        assert ledger[0].status == "open"
+        assert redis_cache.states["position_BTC/USDT"]["quantity"] == pytest.approx(expected_quantity)
     intent = db.get_order_intent(result["client_order_id"])
     assert intent["status"] == expected_status
 

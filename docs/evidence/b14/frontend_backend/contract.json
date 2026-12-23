@@ -1,0 +1,39 @@
+{
+  "schema_version": "b14_engineering_evidence_v1",
+  "timestamp_utc": "2026-12-18T03:45:07.644716+00:00",
+  "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "working_tree": "uncommitted_B14",
+  "dataset_id": "controlled_financial_fixture",
+  "model_id": null,
+  "model_version": null,
+  "execution_mode": "frontend_backend_contract_only",
+  "scenario": "controlled_backend_contract_and_source_static_checks",
+  "expected": "HTTP and WebSocket share backend authority; browser source uses memory auth and bounded reconnect",
+  "actual": {
+    "http_status": 200,
+    "unauth_status": 401,
+    "authoritative": true,
+    "production_eligible": false,
+    "gate_count": 12,
+    "same_snapshot_http_websocket": true,
+    "broker_remote_balances_verified": false,
+    "ledger_real_fills": false,
+    "frontend_checks": {
+      "websocket_first_message_auth": true,
+      "no_persistent_browser_token": true,
+      "reconnect_bounded_backoff_jitter": true,
+      "http_polling_fallback": true,
+      "all_twelve_gates_displayed": true
+    }
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "Engineering sandbox evidence, not production qualification",
+    "Real market replay and model inference are separate from virtual financial execution",
+    "Controlled risk/persistence test doubles exercise integration contracts, not a production risk model",
+    "Virtual fills are not exchange fills; no real order is submitted",
+    "No browser-rendered end-to-end interaction was performed",
+    "Static source checks do not replace browser E2E or real VPS WS qualification"
+  ]
+}

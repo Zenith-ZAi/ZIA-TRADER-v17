@@ -23,7 +23,12 @@ pytestmark = pytest.mark.skipif(
     reason="TEST_DATABASE_URL não configurada; concorrência do registry exige PostgreSQL",
 )
 
-_METRICS = {"walk_forward": {"aggregate": {"model_classification": {"f1_macro": 0.6}}}}
+_METRICS = {
+    "validation": {"directional_accuracy": 0.55, "net_return_sum": 0.02},
+    "test": {"directional_accuracy": 0.54, "net_return_sum": 0.01},
+    "overfitting": {"overfit": False},
+    "walk_forward": {"aggregate": {"model_classification": {"f1_macro": 0.6}}},
+}
 
 
 def _hash(char: str) -> str:
@@ -148,7 +153,7 @@ def test_concurrent_identical_registration_is_idempotent():
         finally:
             session.close()
         assert len(rows) == 1, "registro concorrente não pode duplicar a versão"
-        assert metrics == 1, "métricas da versão não podem ser duplicadas"
+        assert metrics == 5, "métricas da versão não podem ser duplicadas"
     finally:
         _cleanup(manager, versions)
 
@@ -262,7 +267,7 @@ def _register_with_lost_race(monkeypatch, *, artifact_hash: str, winner_hash: st
             session.close()
 
         assert len(rows) == 1, "corrida não pode duplicar a versão"
-        assert metrics == 1, "corrida não pode duplicar métricas"
+        assert metrics == 5, "corrida não pode duplicar métricas"
 
         if outcome["state"] == "ok":
             assert outcome["result"].version == version

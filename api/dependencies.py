@@ -65,6 +65,64 @@ def auth_users(settings: Any) -> dict[str, dict[str, Any]]:
     return {}
 
 
+def database_auth_enabled(settings: Any) -> bool:
+    return str(getattr(settings, "AUTH_MODE", "")).strip().lower() == "database"
+
+
+def get_auth_service(request: Request) -> Any:
+    service = getattr(request.app.state, "auth_service", None)
+    if service is None:
+        raise HTTPException(status_code=503, detail="database_auth_not_configured")
+    return service
+
+
+def get_credential_service(request: Request) -> Any:
+    service = getattr(request.app.state, "credential_service", None)
+    if service is None:
+        raise HTTPException(status_code=503, detail="credential_service_not_configured")
+    return service
+
+
+def get_live_gate(request: Request) -> Any:
+    gate = getattr(request.app.state, "live_gate", None)
+    if gate is None:
+        raise HTTPException(status_code=503, detail="live_gate_not_configured")
+    return gate
+
+
+def get_live_arm_store(request: Request) -> Any:
+    store = getattr(request.app.state, "live_arm_store", None)
+    if store is None:
+        raise HTTPException(status_code=503, detail="live_arm_store_not_configured")
+    return store
+
+
+def get_connection_manager(request: Request) -> Any:
+    manager = getattr(request.app.state, "connection_manager", None)
+    if manager is None:
+        raise HTTPException(status_code=503, detail="connection_manager_not_configured")
+    return manager
+
+
+async def get_current_principal(
+    request: Request,
+    token: str = Depends(oauth2_scheme),
+) -> Any:
+    """Return the database-backed `AuthenticatedUser` (AUTH_MODE=database)."""
+    settings = request.app.state.settings
+    if not database_auth_enabled(settings):
+        raise HTTPException(status_code=503, detail="database_auth_not_enabled")
+    service = get_auth_service(request)
+    try:
+        return service.validate_access_token(token)
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from None
+
+
 async def get_current_user(
     request: Request,
     token: str = Depends(oauth2_scheme),
@@ -75,6 +133,16 @@ async def get_current_user(
         headers={"WWW-Authenticate": "Bearer"},
     )
     settings = request.app.state.settings
+    if database_auth_enabled(settings):
+        principal = await get_current_principal(request, token)
+        return {
+            "user_id": principal.user_id,
+            "username": principal.username,
+            "roles": list(principal.roles),
+            "session_id": principal.session_id,
+            "mfa_verified": bool(principal.mfa_verified),
+            "auth_mode": "database",
+        }
     users = auth_users(settings)
     if not users:
         raise credentials_exception
@@ -126,10 +194,11 @@ def _bearer_token(websocket: WebSocket) -> str | None:
     return value.strip()
 
 
-def authenticate_websocket(websocket: WebSocket) -> dict[str, Any]:
+async def authenticate_websocket(websocket: WebSocket, *, token: str | None = None) -> dict[str, Any]:
     """Autentica o handshake sem expor credenciais em query string.
 
-    A credencial deve vir no header `Authorization: Bearer <jwt>`. Token em
+    Navegadores usam primeira mensagem JSON efêmera antes do accept; APIs usam
+    header Authorization. Token em
     `?token=` vaza em logs de proxy, histórico e telemetria, portanto é
     recusado por padrão; `WS_ALLOW_QUERY_TOKEN=true` é uma exceção explícita de
     compatibilidade, nunca o caminho preferido.
@@ -143,9 +212,20 @@ def authenticate_websocket(websocket: WebSocket) -> dict[str, Any]:
             status_code=401,
             detail="Token em query string não é aceito; use o header Authorization: Bearer",
         )
-    token = _bearer_token(websocket) or (query_token if allow_query_token else None)
+    token = token or _bearer_token(websocket) or (query_token if allow_query_token else None)
     if not token:
         raise HTTPException(status_code=401, detail="Token obrigatório")
+    if database_auth_enabled(settings):
+        service = getattr(websocket.app.state, "auth_service", None)
+        if service is None:
+            raise HTTPException(status_code=503, detail="database_auth_not_configured")
+        try:
+            principal = service.validate_access_token(token)
+        except Exception:
+            raise unauthorized from None
+        if not is_trader(principal.roles):
+            raise HTTPException(status_code=403, detail="Permissão insuficiente")
+        return {"user_id": principal.user_id, "username": principal.username, "roles": list(principal.roles), "session_id": principal.session_id, "auth_mode": "database"}
     payload = verify_token(
         token,
         unauthorized,

@@ -1,0 +1,128 @@
+{
+  "schema_version": "b17_final_status_v1",
+  "generated_at": "2026-12-22T15:59:47.389647+00:00",
+  "sandbox_b17_engineering": "VALIDATED_SCOPE",
+  "production": "BLOCKED",
+  "commit_or_deploy": "NOT_PERFORMED",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "evaluations": 6,
+  "failed": 0,
+  "all_runs": [
+    {
+      "symbol": "BTCUSDT",
+      "split": "train",
+      "status": "PASSED",
+      "seconds": 8.719105526004569,
+      "trades": 1322,
+      "pnl": -2231.110774879284,
+      "fees": 3485.1062205191292,
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "weights_updated": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "split": "validation",
+      "status": "PASSED",
+      "seconds": 2.8209721759994864,
+      "trades": 426,
+      "pnl": -1265.5181140451205,
+      "fees": 1213.987149213359,
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "weights_updated": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "split": "test",
+      "status": "PASSED",
+      "seconds": 2.785867952006811,
+      "trades": 382,
+      "pnl": -830.2736660475421,
+      "fees": 1110.6101380533096,
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "weights_updated": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "split": "train",
+      "status": "PASSED",
+      "seconds": 9.048854284003028,
+      "trades": 1548,
+      "pnl": -1276.7905311672585,
+      "fees": 4575.793335691414,
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "weights_updated": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "split": "validation",
+      "status": "PASSED",
+      "seconds": 3.1820699959935155,
+      "trades": 492,
+      "pnl": -1240.4159198763937,
+      "fees": 1430.658579593691,
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "weights_updated": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "split": "test",
+      "status": "PASSED",
+      "seconds": 3.2251034150031046,
+      "trades": 551,
+      "pnl": -510.427658799219,
+      "fees": 1662.81838960317,
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "weights_updated": false
+    }
+  ],
+  "weights_updated": false,
+  "orders_sent_real": 0,
+  "orders_sent_testnet": 0,
+  "real_market_backtest_pnl": -7354.536664814817,
+  "smoke_subset": false,
+  "elapsed_seconds": 37.83951463700214,
+  "blockers": [
+    "Real model approval/training and VPS qualification",
+    "Testnet operational soak/latency validation",
+    "Continuous live-market shadow evidence",
+    "Backup/restore/operational approvals and explicit production authorization"
+  ],
+  "limitations": [
+    "Only Sandbox engineering logic was tested. No production approval or profitability claim."
+  ],
+  "full_suite": {
+    "tests": 906,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "time_seconds": 170.932,
+    "source": "docs/evidence/b17_final/regression/full_suite.xml"
+  },
+  "focused_suite": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 29.535,
+    "source": "docs/evidence/b17_final/regression/focused_suite.xml"
+  },
+  "postgresql_isolated": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 5.083,
+    "source": "docs/evidence/b17_final/regression/postgresql_isolated.xml"
+  },
+  "discovery_selected_tests": 906,
+  "discovery_collected_tests": 907,
+  "excluded_opt_in_tests": 5,
+  "excluded_opt_in_file": "tests/test_b4_real_integrations.py",
+  "postgresql_deselected_from_full_suite": 1,
+  "external_skips": "two KMS and one Testnet user-data-stream; no external approval inferred",
+  "commit_push_deploy": false,
+  "b17_sandbox_engineering": "VALIDATED_SCOPE"
+}

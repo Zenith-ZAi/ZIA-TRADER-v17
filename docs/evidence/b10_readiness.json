@@ -1,0 +1,164 @@
+{
+  "phase": "B10",
+  "date_utc": "2026-12-12",
+  "environment": "Manus Sandbox sandbox:root:SA6pCdyQFvRt3QNtDCcgH9",
+  "repository": {
+    "branch": "master",
+    "head": "649a763",
+    "commit": false,
+    "push": false,
+    "deploy": false
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "postgresql": "16",
+    "redis": "7",
+    "database_default": "sqlite:///./data/zia_trader.db",
+    "database_test": "postgresql+psycopg2://127.0.0.1:5432/zia_test",
+    "alembic_head": "b5a1c3e5f7d9",
+    "alembic_current_postgresql": "b5a1c3e5f7d9 (head)",
+    "pip_check": "No broken requirements found."
+  },
+  "flags": {
+    "ENVIRONMENT": "development",
+    "AUTH_MODE": "demo",
+    "DEMO_AUTH_ENABLED": false,
+    "BINANCE_MODE": "simulated",
+    "LIVE_TRADING_ENABLED": false,
+    "LIVE_MODE": false,
+    "LIVE_KILL_SWITCH": true,
+    "SHADOW_MODE_ENABLED": true,
+    "AUTONOMOUS_TRADING_ENABLED": false,
+    "NEURAL_MODELS_ENABLED": false,
+    "MANUAL_TRADING_ENABLED": false,
+    "AUTO_START_ENGINES": false,
+    "ORDER_MANAGER_MODE": "manual",
+    "TENANT_MODE": "single"
+  },
+  "tests": {
+    "full_suite": {
+      "passed": 761,
+      "failed": 0,
+      "skipped": 8,
+      "duration_seconds": 126.76
+    },
+    "b10_acceptance_matrix": {
+      "passed": 216,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 24.32
+    },
+    "security_and_startup": {
+      "passed": 46,
+      "failed": 0
+    },
+    "b8_dedicated": {
+      "passed": 19
+    },
+    "b9_dedicated": {
+      "passed": 16
+    },
+    "ledger_and_position": {
+      "passed": 21
+    },
+    "restart_and_recovery": {
+      "passed": 21
+    }
+  },
+  "acceptance_groups": [
+    {
+      "criterion": "startup",
+      "tests": "tests/test_startup_validation.py",
+      "collected": 11
+    },
+    {
+      "criterion": "auth",
+      "tests": "tests/test_b4_identity.py + test_b4_sessions.py + test_websocket_auth.py",
+      "collected": 24
+    },
+    {
+      "criterion": "market_data",
+      "tests": "B1 archive + market collector + candle upsert + B5 scenarios",
+      "collected": 33
+    },
+    {
+      "criterion": "decision_gates",
+      "tests": "test_final_safety_gates.py + test_b8_trading_gates.py",
+      "collected": 32
+    },
+    {
+      "criterion": "models",
+      "tests": "test_b9_ai_pipeline.py + test_model_voting.py + test_model_registry.py",
+      "collected": 31
+    },
+    {
+      "criterion": "risk",
+      "tests": "tests/test_risk_*.py",
+      "collected": 11
+    },
+    {
+      "criterion": "position_ledger",
+      "tests": "B5 ledger + equity ledger + migrations + portfolio + cycle guards",
+      "collected": 21
+    },
+    {
+      "criterion": "restart_recovery",
+      "tests": "test_execution_persistence.py + test_phase5_broker_resilience.py",
+      "collected": 21
+    },
+    {
+      "criterion": "audit_kill_switch",
+      "tests": "test_p1_observability.py + test_control_plane_safety.py",
+      "collected": 24
+    },
+    {
+      "criterion": "frontend_api",
+      "tests": "test_b7_frontend_api.py + test_api.py",
+      "collected": 8
+    }
+  ],
+  "skipped": [
+    "2 AWS KMS integration tests: require real KMS key/credentials",
+    "5 B4 real integration tests: require AWS KMS or Binance Testnet keys",
+    "1 B4 user-data-stream test: requires Binance Testnet keys"
+  ],
+  "security": {
+    "secret_scan": {
+      "matches": 13,
+      "real_secret_matches": 0,
+      "classification": "fixtures and test passwords only"
+    },
+    "production_startup_validation": "rejects placeholder SECRET_KEY, demo auth, weak password, live flags, missing persistence",
+    "routes": "65 HTTP/WS routes verified in test_application_factory.py; /ui static route path-traversal guarded",
+    "csrf_mfa_rate_limit": "covered by B4 suites"
+  },
+  "vps_preflight": {
+    "status": "passed",
+    "strict": true,
+    "scope": "local PostgreSQL/Redis sandbox, not a provisioned VPS",
+    "checks": [
+      "startup_security_configuration",
+      "trading_disabled",
+      "alembic_head",
+      "database_reachable",
+      "database_schema",
+      "database_persistent",
+      "redis_reachable",
+      "redis_persistent",
+      "alert_rules_file",
+      "filesystem:data",
+      "filesystem:models",
+      "filesystem:logs"
+    ],
+    "all_passed": true
+  },
+  "limitations": [
+    "0/6 real neural models qualified; runtime models synthetic and production_eligible=false",
+    "G2 accepts a manual order with positive price and no timestamp when no data_quality context is supplied",
+    "single-tenant contract; multi-tenant refused by configuration",
+    "AWS KMS and Binance Testnet integrations skipped without credentials",
+    "VPS preflight ran locally; no VPS latency, throughput or soak measurement",
+    "backup/restore script not executed against a provisioned VPS in B10",
+    "no browser E2E, no Mainnet, no real order, no deploy"
+  ]
+}

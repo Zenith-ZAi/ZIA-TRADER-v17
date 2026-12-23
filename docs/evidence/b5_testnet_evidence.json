@@ -1,0 +1,2326 @@
+{
+  "phase": "B5.5",
+  "environment": "binance_spot_testnet",
+  "mainnet_used": false,
+  "elapsed_seconds": 18.439,
+  "steps": {
+    "connectivity": {
+      "status": "PASSED",
+      "base_url": "https://testnet.binance.vision/api",
+      "tls": "httpx verified",
+      "server_time_offset_ms": -210,
+      "redis_persistent": true
+    },
+    "filters": {
+      "status": "PASSED",
+      "LOT_SIZE": {
+        "filterType": "LOT_SIZE",
+        "minQty": "0.00001000",
+        "maxQty": "9000.00000000",
+        "stepSize": "0.00001000"
+      },
+      "PRICE_FILTER": {
+        "filterType": "PRICE_FILTER",
+        "minPrice": "0.01000000",
+        "maxPrice": "1000000.00000000",
+        "tickSize": "0.01000000"
+      },
+      "MIN_NOTIONAL": {
+        "filterType": "NOTIONAL",
+        "minNotional": "5.00000000",
+        "applyMinToMarket": true,
+        "maxNotional": "9000000.00000000",
+        "applyMaxToMarket": false,
+        "avgPriceMins": 5
+      }
+    },
+    "balances": {
+      "status": "PASSED",
+      "USDT": 8459.0648096,
+      "BTC": 1.03276
+    },
+    "quote": {
+      "status": "PASSED",
+      "last": 47117.97,
+      "source": "exchange_tick"
+    },
+    "market_buy": {
+      "status": "PASSED",
+      "order_id": "2386971",
+      "client_order_id": "b5-buy-84573e39f3a64ca683",
+      "filled_quantity": 0.01636,
+      "filled_price": 47117.97,
+      "commission": 0,
+      "reason": null
+    },
+    "order_ack": {
+      "status": "PASSED",
+      "exchange_status": "FILLED",
+      "order_id": "2386971"
+    },
+    "position_ledger": {
+      "status": "PASSED",
+      "positions": [
+        {
+          "symbol": "BTC/USDT",
+          "quantity": 0.01636,
+          "average_entry_price": 47117.97,
+          "fees_paid": 0.0,
+          "status": "open"
+        }
+      ]
+    },
+    "market_sell": {
+      "status": "PASSED",
+      "order_id": "2387014",
+      "quantity": 0.01636,
+      "filled_price": 47119.600000000006,
+      "commission": 0,
+      "reason": null
+    },
+    "realized_pnl": {
+      "status": "PASSED",
+      "remaining_positions": 0,
+      "fills": 2,
+      "realized_pnl": 0.026666800000076183,
+      "fees": 0.0
+    },
+    "limit_order": {
+      "status": "PASSED",
+      "order_id": "2387020",
+      "exchange_status": "open",
+      "price": 23558.99
+    },
+    "cancel": {
+      "status": "PASSED",
+      "order_id": "2387020",
+      "exchange_status": "CANCELED"
+    },
+    "reconciliation": {
+      "status": "PASSED",
+      "detail": {
+        "status": "ok",
+        "id": 6,
+        "account_id": "b5-testnet-evidence",
+        "open_orders_count": 0,
+        "positions_count": 550,
+        "remote_orders": [],
+        "remote_positions": [
+          {
+            "symbol": "\u8fd9\u662f\u6d4b\u8bd5\u5e01",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "456",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "BNB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "BTC",
+            "quantity": 1.03276
+          },
+          {
+            "symbol": "USDT",
+            "quantity": 8459.0914764
+          },
+          {
+            "symbol": "ETH",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "LTC",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "TRX",
+            "quantity": 1721.0
+          },
+          {
+            "symbol": "XRP",
+            "quantity": 526.0
+          },
+          {
+            "symbol": "LINK",
+            "quantity": 55.0
+          },
+          {
+            "symbol": "ZEC",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "NEO",
+            "quantity": 322.0
+          },
+          {
+            "symbol": "ADA",
+            "quantity": 3366.0
+          },
+          {
+            "symbol": "XLM",
+            "quantity": 4041.0
+          },
+          {
+            "symbol": "QTUM",
+            "quantity": 734.0
+          },
+          {
+            "symbol": "TUSD",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "IOTA",
+            "quantity": 16123.0
+          },
+          {
+            "symbol": "ONT",
+            "quantity": 14479.0
+          },
+          {
+            "symbol": "ETC",
+            "quantity": 87.0
+          },
+          {
+            "symbol": "VET",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "USDC",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "ONG",
+            "quantity": 9444.0
+          },
+          {
+            "symbol": "HOT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ZIL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ZRX",
+            "quantity": 6385.0
+          },
+          {
+            "symbol": "FET",
+            "quantity": 4163.0
+          },
+          {
+            "symbol": "BAT",
+            "quantity": 6851.0
+          },
+          {
+            "symbol": "IOST",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "CELR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "DASH",
+            "quantity": 13.0
+          },
+          {
+            "symbol": "THETA",
+            "quantity": 3725.0
+          },
+          {
+            "symbol": "ENJ",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ATOM",
+            "quantity": 419.0
+          },
+          {
+            "symbol": "TFUEL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ONE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ALGO",
+            "quantity": 6150.0
+          },
+          {
+            "symbol": "DOGE",
+            "quantity": 8401.0
+          },
+          {
+            "symbol": "DUSK",
+            "quantity": 8318.0
+          },
+          {
+            "symbol": "ANKR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "WIN",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "MTL",
+            "quantity": 2441.0
+          },
+          {
+            "symbol": "CVC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "CHZ",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BAND",
+            "quantity": 3276.0
+          },
+          {
+            "symbol": "XTZ",
+            "quantity": 2205.0
+          },
+          {
+            "symbol": "RVN",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "HBAR",
+            "quantity": 9788.0
+          },
+          {
+            "symbol": "STX",
+            "quantity": 1874.0
+          },
+          {
+            "symbol": "KAVA",
+            "quantity": 18297.0
+          },
+          {
+            "symbol": "ARPA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "IOTX",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "RLC",
+            "quantity": 1647.0
+          },
+          {
+            "symbol": "BCH",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "FTT",
+            "quantity": 2731.0
+          },
+          {
+            "symbol": "TRY",
+            "quantity": 18466.0
+          },
+          {
+            "symbol": "EUR",
+            "quantity": 459.0
+          },
+          {
+            "symbol": "OGN",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "LSK",
+            "quantity": 3762.0
+          },
+          {
+            "symbol": "BNT",
+            "quantity": 2302.0
+          },
+          {
+            "symbol": "MBL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "COTI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ZAR",
+            "quantity": 18466.0
+          },
+          {
+            "symbol": "SOL",
+            "quantity": 6.0
+          },
+          {
+            "symbol": "CTSI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "HIVE",
+            "quantity": 14466.0
+          },
+          {
+            "symbol": "CHR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "KNC",
+            "quantity": 5366.0
+          },
+          {
+            "symbol": "COMP",
+            "quantity": 27.0
+          },
+          {
+            "symbol": "SC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ZEN",
+            "quantity": 131.0
+          },
+          {
+            "symbol": "SNX",
+            "quantity": 3491.0
+          },
+          {
+            "symbol": "VTHO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "DGB",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "DCR",
+            "quantity": 48.0
+          },
+          {
+            "symbol": "MANA",
+            "quantity": 8869.0
+          },
+          {
+            "symbol": "YFI",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "JST",
+            "quantity": 3069.0
+          },
+          {
+            "symbol": "CRV",
+            "quantity": 2878.0
+          },
+          {
+            "symbol": "SAND",
+            "quantity": 14591.0
+          },
+          {
+            "symbol": "NMR",
+            "quantity": 69.0
+          },
+          {
+            "symbol": "DOT",
+            "quantity": 749.0
+          },
+          {
+            "symbol": "LUNA",
+            "quantity": 15959.0
+          },
+          {
+            "symbol": "RSR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PAXG",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "TRB",
+            "quantity": 38.0
+          },
+          {
+            "symbol": "WBTC",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "SUSHI",
+            "quantity": 3328.0
+          },
+          {
+            "symbol": "KSM",
+            "quantity": 200.0
+          },
+          {
+            "symbol": "EGLD",
+            "quantity": 221.0
+          },
+          {
+            "symbol": "DIA",
+            "quantity": 4219.0
+          },
+          {
+            "symbol": "RUNE",
+            "quantity": 863.0
+          },
+          {
+            "symbol": "UMA",
+            "quantity": 2183.0
+          },
+          {
+            "symbol": "BEL",
+            "quantity": 6082.0
+          },
+          {
+            "symbol": "UNI",
+            "quantity": 103.0
+          },
+          {
+            "symbol": "SUN",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "AVAX",
+            "quantity": 76.0
+          },
+          {
+            "symbol": "CAKE",
+            "quantity": 318.0
+          },
+          {
+            "symbol": "XVS",
+            "quantity": 211.0
+          },
+          {
+            "symbol": "BRL",
+            "quantity": 97.0
+          },
+          {
+            "symbol": "AAVE",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "NEAR",
+            "quantity": 160.0
+          },
+          {
+            "symbol": "FIL",
+            "quantity": 957.0
+          },
+          {
+            "symbol": "INJ",
+            "quantity": 83.0
+          },
+          {
+            "symbol": "AUDIO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "CTK",
+            "quantity": 7278.0
+          },
+          {
+            "symbol": "AXS",
+            "quantity": 771.0
+          },
+          {
+            "symbol": "STRAX",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ROSE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "AVA",
+            "quantity": 2114.0
+          },
+          {
+            "symbol": "SKL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GRT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "JUV",
+            "quantity": 2294.0
+          },
+          {
+            "symbol": "PSG",
+            "quantity": 1672.0
+          },
+          {
+            "symbol": "1INCH",
+            "quantity": 9041.0
+          },
+          {
+            "symbol": "OG",
+            "quantity": 300.0
+          },
+          {
+            "symbol": "ATM",
+            "quantity": 644.0
+          },
+          {
+            "symbol": "ASR",
+            "quantity": 758.0
+          },
+          {
+            "symbol": "CELO",
+            "quantity": 8555.0
+          },
+          {
+            "symbol": "RIF",
+            "quantity": 15014.0
+          },
+          {
+            "symbol": "CKB",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "TWT",
+            "quantity": 1662.0
+          },
+          {
+            "symbol": "SFP",
+            "quantity": 2973.0
+          },
+          {
+            "symbol": "DODO",
+            "quantity": 12492.0
+          },
+          {
+            "symbol": "ACM",
+            "quantity": 2535.0
+          },
+          {
+            "symbol": "ALICE",
+            "quantity": 4926.0
+          },
+          {
+            "symbol": "SUPER",
+            "quantity": 4323.0
+          },
+          {
+            "symbol": "CFX",
+            "quantity": 14983.0
+          },
+          {
+            "symbol": "TKO",
+            "quantity": 13165.0
+          },
+          {
+            "symbol": "PUNDIX",
+            "quantity": 6622.0
+          },
+          {
+            "symbol": "TLM",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BAR",
+            "quantity": 2674.0
+          },
+          {
+            "symbol": "SLP",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SHIB",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ICP",
+            "quantity": 253.0
+          },
+          {
+            "symbol": "AR",
+            "quantity": 220.0
+          },
+          {
+            "symbol": "MASK",
+            "quantity": 1865.0
+          },
+          {
+            "symbol": "LPT",
+            "quantity": 475.0
+          },
+          {
+            "symbol": "XVG",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GTC",
+            "quantity": 4025.0
+          },
+          {
+            "symbol": "PHA",
+            "quantity": 17301.0
+          },
+          {
+            "symbol": "DEXE",
+            "quantity": 433.0
+          },
+          {
+            "symbol": "C98",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "QNT",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "FLOW",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "MINA",
+            "quantity": 12013.0
+          },
+          {
+            "symbol": "RAY",
+            "quantity": 368.0
+          },
+          {
+            "symbol": "REQ",
+            "quantity": 12106.0
+          },
+          {
+            "symbol": "WAXP",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GNO",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "XEC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "DYDX",
+            "quantity": 6914.0
+          },
+          {
+            "symbol": "GALA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ILV",
+            "quantity": 224.0
+          },
+          {
+            "symbol": "YGG",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "FIDA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "AGLD",
+            "quantity": 3742.0
+          },
+          {
+            "symbol": "RAD",
+            "quantity": 2607.0
+          },
+          {
+            "symbol": "RARE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "LAZIO",
+            "quantity": 1724.0
+          },
+          {
+            "symbol": "ADX",
+            "quantity": 12490.0
+          },
+          {
+            "symbol": "AUCTION",
+            "quantity": 195.0
+          },
+          {
+            "symbol": "MOVR",
+            "quantity": 606.0
+          },
+          {
+            "symbol": "CITY",
+            "quantity": 2400.0
+          },
+          {
+            "symbol": "ENS",
+            "quantity": 146.0
+          },
+          {
+            "symbol": "QI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PORTO",
+            "quantity": 1582.0
+          },
+          {
+            "symbol": "POWR",
+            "quantity": 12755.0
+          },
+          {
+            "symbol": "JASMY",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "AMP",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SANTOS",
+            "quantity": 1557.0
+          },
+          {
+            "symbol": "BICO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "FLUX",
+            "quantity": 10148.0
+          },
+          {
+            "symbol": "CVX",
+            "quantity": 444.0
+          },
+          {
+            "symbol": "PEOPLE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SPELL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "JOE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ACH",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "IMX",
+            "quantity": 5382.0
+          },
+          {
+            "symbol": "GLMR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "API3",
+            "quantity": 2820.0
+          },
+          {
+            "symbol": "BTTC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "XNO",
+            "quantity": 1738.0
+          },
+          {
+            "symbol": "WOO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ALPINE",
+            "quantity": 2035.0
+          },
+          {
+            "symbol": "T",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ASTR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GMT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "APE",
+            "quantity": 7002.0
+          },
+          {
+            "symbol": "STEEM",
+            "quantity": 11343.0
+          },
+          {
+            "symbol": "NEXO",
+            "quantity": 810.0
+          },
+          {
+            "symbol": "LDO",
+            "quantity": 2091.0
+          },
+          {
+            "symbol": "OP",
+            "quantity": 6839.0
+          },
+          {
+            "symbol": "LUNC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GMX",
+            "quantity": 59.0
+          },
+          {
+            "symbol": "POLYX",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "APT",
+            "quantity": 1305.0
+          },
+          {
+            "symbol": "OSMO",
+            "quantity": 17938.0
+          },
+          {
+            "symbol": "MAGIC",
+            "quantity": 7214.0
+          },
+          {
+            "symbol": "RPL",
+            "quantity": 394.0
+          },
+          {
+            "symbol": "GNS",
+            "quantity": 1718.0
+          },
+          {
+            "symbol": "SYN",
+            "quantity": 4821.0
+          },
+          {
+            "symbol": "SSV",
+            "quantity": 218.0
+          },
+          {
+            "symbol": "LQTY",
+            "quantity": 3556.0
+          },
+          {
+            "symbol": "USTC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GAS",
+            "quantity": 506.0
+          },
+          {
+            "symbol": "GLM",
+            "quantity": 5381.0
+          },
+          {
+            "symbol": "PROM",
+            "quantity": 115.0
+          },
+          {
+            "symbol": "QKC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ID",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ARB",
+            "quantity": 4300.0
+          },
+          {
+            "symbol": "ARS",
+            "quantity": 18466.0
+          },
+          {
+            "symbol": "EDU",
+            "quantity": 11706.0
+          },
+          {
+            "symbol": "SUI",
+            "quantity": 744.0
+          },
+          {
+            "symbol": "PEPE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "FLOKI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "WBETH",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "MAV",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PENDLE",
+            "quantity": 417.0
+          },
+          {
+            "symbol": "ARKM",
+            "quantity": 7112.0
+          },
+          {
+            "symbol": "WLD",
+            "quantity": 2052.0
+          },
+          {
+            "symbol": "FDUSD",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "SEI",
+            "quantity": 13614.0
+          },
+          {
+            "symbol": "CYBER",
+            "quantity": 2579.0
+          },
+          {
+            "symbol": "ARK",
+            "quantity": 4078.0
+          },
+          {
+            "symbol": "IQ",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "TIA",
+            "quantity": 1510.0
+          },
+          {
+            "symbol": "MEME",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ORDI",
+            "quantity": 190.0
+          },
+          {
+            "symbol": "BEAMX",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BLUR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "JTO",
+            "quantity": 2162.0
+          },
+          {
+            "symbol": "1000SATS",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BONK",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ACE",
+            "quantity": 5751.0
+          },
+          {
+            "symbol": "AI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "XAI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "MANTA",
+            "quantity": 15173.0
+          },
+          {
+            "symbol": "ALT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "JUP",
+            "quantity": 2065.0
+          },
+          {
+            "symbol": "PYTH",
+            "quantity": 10010.0
+          },
+          {
+            "symbol": "RONIN",
+            "quantity": 14164.0
+          },
+          {
+            "symbol": "DYM",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PIXEL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "STRK",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PORTAL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "AXL",
+            "quantity": 15723.0
+          },
+          {
+            "symbol": "WIF",
+            "quantity": 3625.0
+          },
+          {
+            "symbol": "METIS",
+            "quantity": 236.0
+          },
+          {
+            "symbol": "JPY",
+            "quantity": 18466.0
+          },
+          {
+            "symbol": "AEVO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BOME",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ETHFI",
+            "quantity": 1080.0
+          },
+          {
+            "symbol": "ENA",
+            "quantity": 4715.0
+          },
+          {
+            "symbol": "W",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "TNSR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SAGA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "MXN",
+            "quantity": 18466.0
+          },
+          {
+            "symbol": "TAO",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "REZ",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BB",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "NOT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "COP",
+            "quantity": 18466.0
+          },
+          {
+            "symbol": "IO",
+            "quantity": 5240.0
+          },
+          {
+            "symbol": "ZK",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "LISTA",
+            "quantity": 5509.0
+          },
+          {
+            "symbol": "ZRO",
+            "quantity": 457.0
+          },
+          {
+            "symbol": "G",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BANANA",
+            "quantity": 187.0
+          },
+          {
+            "symbol": "RENDER",
+            "quantity": 388.0
+          },
+          {
+            "symbol": "DOGS",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "EURI",
+            "quantity": 460.0
+          },
+          {
+            "symbol": "POL",
+            "quantity": 6649.0
+          },
+          {
+            "symbol": "NEIRO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "TURBO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "1MBABYDOGE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "CATI",
+            "quantity": 13670.0
+          },
+          {
+            "symbol": "HMSTR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "EIGEN",
+            "quantity": 4718.0
+          },
+          {
+            "symbol": "BNSOL",
+            "quantity": 6.0
+          },
+          {
+            "symbol": "SCR",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "LUMIA",
+            "quantity": 8116.0
+          },
+          {
+            "symbol": "KAIA",
+            "quantity": 17794.0
+          },
+          {
+            "symbol": "COW",
+            "quantity": 5002.0
+          },
+          {
+            "symbol": "CETUS",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PNUT",
+            "quantity": 17857.0
+          },
+          {
+            "symbol": "ACT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "USUAL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "THE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ORCA",
+            "quantity": 396.0
+          },
+          {
+            "symbol": "MOVE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ME",
+            "quantity": 14880.0
+          },
+          {
+            "symbol": "VANA",
+            "quantity": 636.0
+          },
+          {
+            "symbol": "1000CAT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PENGU",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BIO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "AIXBT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "CGPT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "COOKIE",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "S",
+            "quantity": 18077.0
+          },
+          {
+            "symbol": "SOLV",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "TRUMP",
+            "quantity": 608.0
+          },
+          {
+            "symbol": "ANIME",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BERA",
+            "quantity": 5979.0
+          },
+          {
+            "symbol": "1000CHEEMS",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "TST",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "LAYER",
+            "quantity": 11990.0
+          },
+          {
+            "symbol": "HEI",
+            "quantity": 6127.0
+          },
+          {
+            "symbol": "KAITO",
+            "quantity": 3172.0
+          },
+          {
+            "symbol": "SHELL",
+            "quantity": 16871.0
+          },
+          {
+            "symbol": "RED",
+            "quantity": 4897.0
+          },
+          {
+            "symbol": "GPS",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BMT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "FORM",
+            "quantity": 2961.0
+          },
+          {
+            "symbol": "XUSD",
+            "quantity": 499.0
+          },
+          {
+            "symbol": "NIL",
+            "quantity": 11521.0
+          },
+          {
+            "symbol": "PARTI",
+            "quantity": 11205.0
+          },
+          {
+            "symbol": "MUBARAK",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "TUT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BROCCOLI714",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BANANAS31",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GUN",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BABY",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ONDO",
+            "quantity": 1777.0
+          },
+          {
+            "symbol": "BIGTIME",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "VIRTUAL",
+            "quantity": 1399.0
+          },
+          {
+            "symbol": "KERNEL",
+            "quantity": 11933.0
+          },
+          {
+            "symbol": "WCT",
+            "quantity": 17561.0
+          },
+          {
+            "symbol": "HYPER",
+            "quantity": 12787.0
+          },
+          {
+            "symbol": "INIT",
+            "quantity": 5095.0
+          },
+          {
+            "symbol": "SIGN",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "STO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SYRUP",
+            "quantity": 6561.0
+          },
+          {
+            "symbol": "KMNO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SXT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "NXPC",
+            "quantity": 3819.0
+          },
+          {
+            "symbol": "AWE",
+            "quantity": 9988.0
+          },
+          {
+            "symbol": "HAEDAL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "USD1",
+            "quantity": 500.0
+          },
+          {
+            "symbol": "HUMA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "A",
+            "quantity": 7840.0
+          },
+          {
+            "symbol": "SOPH",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "RESOLV",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "HOME",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SPK",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "NEWT",
+            "quantity": 14277.0
+          },
+          {
+            "symbol": "SAHARA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "LA",
+            "quantity": 12722.0
+          },
+          {
+            "symbol": "ERA",
+            "quantity": 8375.0
+          },
+          {
+            "symbol": "C",
+            "quantity": 8490.0
+          },
+          {
+            "symbol": "TREE",
+            "quantity": 17921.0
+          },
+          {
+            "symbol": "TOWNS",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "PROVE",
+            "quantity": 3746.0
+          },
+          {
+            "symbol": "BFUSD",
+            "quantity": 500.0
+          },
+          {
+            "symbol": "PLUME",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "DOLO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "MITO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "WLFI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SOMI",
+            "quantity": 4460.0
+          },
+          {
+            "symbol": "OPEN",
+            "quantity": 6478.0
+          },
+          {
+            "symbol": "USDE",
+            "quantity": 499.0
+          },
+          {
+            "symbol": "LINEA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "HOLO",
+            "quantity": 12135.0
+          },
+          {
+            "symbol": "PUMP",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "AVNT",
+            "quantity": 8210.0
+          },
+          {
+            "symbol": "ZKC",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "SKY",
+            "quantity": 9624.0
+          },
+          {
+            "symbol": "BARD",
+            "quantity": 6186.0
+          },
+          {
+            "symbol": "0G",
+            "quantity": 4827.0
+          },
+          {
+            "symbol": "HEMI",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "XPL",
+            "quantity": 10635.0
+          },
+          {
+            "symbol": "MIRA",
+            "quantity": 15939.0
+          },
+          {
+            "symbol": "FF",
+            "quantity": 5624.0
+          },
+          {
+            "symbol": "EDEN",
+            "quantity": 11753.0
+          },
+          {
+            "symbol": "NOM",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "2Z",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "MORPHO",
+            "quantity": 318.0
+          },
+          {
+            "symbol": "ASTER",
+            "quantity": 1039.0
+          },
+          {
+            "symbol": "WAL",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "EUL",
+            "quantity": 405.0
+          },
+          {
+            "symbol": "ENSO",
+            "quantity": 1332.0
+          },
+          {
+            "symbol": "YB",
+            "quantity": 7480.0
+          },
+          {
+            "symbol": "ZBT",
+            "quantity": 9491.0
+          },
+          {
+            "symbol": "TURTLE",
+            "quantity": 17793.0
+          },
+          {
+            "symbol": "GIGGLE",
+            "quantity": 23.0
+          },
+          {
+            "symbol": "F",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "KITE",
+            "quantity": 4493.0
+          },
+          {
+            "symbol": "MMT",
+            "quantity": 4194.0
+          },
+          {
+            "symbol": "SAPIEN",
+            "quantity": 13898.0
+          },
+          {
+            "symbol": "ALLO",
+            "quantity": 4394.0
+          },
+          {
+            "symbol": "BANK",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "MET",
+            "quantity": 2895.0
+          },
+          {
+            "symbol": "USD",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "IDR",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "AT",
+            "quantity": 9751.0
+          },
+          {
+            "symbol": "KGST",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "BREV",
+            "quantity": 9009.0
+          },
+          {
+            "symbol": "\u5e01\u5b89\u4eba\u751f",
+            "quantity": 1066.0
+          },
+          {
+            "symbol": "ZKP",
+            "quantity": 18197.0
+          },
+          {
+            "symbol": "U",
+            "quantity": 500.0
+          },
+          {
+            "symbol": "FRAX",
+            "quantity": 2603.0
+          },
+          {
+            "symbol": "FOGO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "RLUSD",
+            "quantity": 499.0
+          },
+          {
+            "symbol": "SENT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ZAMA",
+            "quantity": 9210.0
+          },
+          {
+            "symbol": "ESP",
+            "quantity": 6290.0
+          },
+          {
+            "symbol": "MANTRA",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "ROBO",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "OPN",
+            "quantity": 15673.0
+          },
+          {
+            "symbol": "NIGHT",
+            "quantity": 9812.0
+          },
+          {
+            "symbol": "CFG",
+            "quantity": 9715.0
+          },
+          {
+            "symbol": "KAT",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "XAUT",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "USDS",
+            "quantity": 499.0
+          },
+          {
+            "symbol": "CHIP",
+            "quantity": 16790.0
+          },
+          {
+            "symbol": "MEGA",
+            "quantity": 12895.0
+          },
+          {
+            "symbol": "KZT",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "AIGENSYN",
+            "quantity": 18446.0
+          },
+          {
+            "symbol": "GENIUS",
+            "quantity": 1988.0
+          },
+          {
+            "symbol": "OPG",
+            "quantity": 3183.0
+          },
+          {
+            "symbol": "AED",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "MUB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "CRCLB",
+            "quantity": 10.0
+          },
+          {
+            "symbol": "NVDAB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "SNDKB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "TSLAB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "SPCXB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "RE",
+            "quantity": 2359.0
+          },
+          {
+            "symbol": "AMDB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "EWYB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "INTCB",
+            "quantity": 8.0
+          },
+          {
+            "symbol": "MSTRB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "LITEB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "METAB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "MSFTB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "PLTRB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "QQQB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "GRAM",
+            "quantity": 509.0
+          },
+          {
+            "symbol": "CBRSB",
+            "quantity": 4.0
+          },
+          {
+            "symbol": "COINB",
+            "quantity": 4.0
+          },
+          {
+            "symbol": "DRAMB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "GLWB",
+            "quantity": 4.0
+          },
+          {
+            "symbol": "GOOGLB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "NBISB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "QCOMB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "SOXLB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "SPYB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "WDCB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "SKHYB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "AAOIB",
+            "quantity": 12.0
+          },
+          {
+            "symbol": "ARMB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "AVGOB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "BABAB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "HOODB",
+            "quantity": 6.0
+          },
+          {
+            "symbol": "IBMB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "MRVLB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "NOKB",
+            "quantity": 62.0
+          },
+          {
+            "symbol": "TSMB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "RKLBB",
+            "quantity": 8.0
+          },
+          {
+            "symbol": "AERO",
+            "quantity": 1274.0
+          },
+          {
+            "symbol": "AXTIB",
+            "quantity": 13.0
+          },
+          {
+            "symbol": "CRWVB",
+            "quantity": 10.0
+          },
+          {
+            "symbol": "INTWB",
+            "quantity": 85.0
+          },
+          {
+            "symbol": "KORUB",
+            "quantity": 64.0
+          },
+          {
+            "symbol": "MUUB",
+            "quantity": 38.0
+          },
+          {
+            "symbol": "MVLLB",
+            "quantity": 63.0
+          },
+          {
+            "symbol": "ORCLB",
+            "quantity": 4.0
+          },
+          {
+            "symbol": "QNTB",
+            "quantity": 13.0
+          },
+          {
+            "symbol": "SNXXB",
+            "quantity": 238.0
+          },
+          {
+            "symbol": "TQQQB",
+            "quantity": 9.0
+          },
+          {
+            "symbol": "AAPLB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "AMATB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "AMZNB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "BEB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "DELLB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "FLNCB",
+            "quantity": 87.0
+          },
+          {
+            "symbol": "GSB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "PYPLB",
+            "quantity": 8.0
+          },
+          {
+            "symbol": "SMHB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "SOXSB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "ASMLB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "ASTSB",
+            "quantity": 17.0
+          },
+          {
+            "symbol": "BMNRB",
+            "quantity": 35.0
+          },
+          {
+            "symbol": "COHRB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "CRDOB",
+            "quantity": 4.0
+          },
+          {
+            "symbol": "IRENB",
+            "quantity": 32.0
+          },
+          {
+            "symbol": "NFLXB",
+            "quantity": 8.0
+          },
+          {
+            "symbol": "SMCIB",
+            "quantity": 20.0
+          },
+          {
+            "symbol": "USARB",
+            "quantity": 69.0
+          },
+          {
+            "symbol": "ALABB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "GMEB",
+            "quantity": 19.0
+          },
+          {
+            "symbol": "DJTB",
+            "quantity": 107.0
+          },
+          {
+            "symbol": "CRWDB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "MRNAB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "SQQQB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "STXB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "MARSCOIN",
+            "quantity": 14027.0
+          },
+          {
+            "symbol": "THB",
+            "quantity": 10000.0
+          },
+          {
+            "symbol": "CRMB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "HIMSB",
+            "quantity": 32.0
+          },
+          {
+            "symbol": "\u725b\u6765",
+            "quantity": 10793.0
+          },
+          {
+            "symbol": "BNCB",
+            "quantity": 164.0
+          },
+          {
+            "symbol": "GPROB",
+            "quantity": 961.0
+          },
+          {
+            "symbol": "RDDTB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "AGPUB",
+            "quantity": 69.0
+          },
+          {
+            "symbol": "AMCB",
+            "quantity": 165.0
+          },
+          {
+            "symbol": "CYPHB",
+            "quantity": 280.0
+          },
+          {
+            "symbol": "HYPE",
+            "quantity": 7.0
+          },
+          {
+            "symbol": "ADBEB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "FWDIB",
+            "quantity": 134.0
+          },
+          {
+            "symbol": "HPEB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "PDDB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "SHAZB",
+            "quantity": 20.0
+          },
+          {
+            "symbol": "WENB",
+            "quantity": 54.0
+          },
+          {
+            "symbol": "ZMB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "USDEB",
+            "quantity": 113.0
+          },
+          {
+            "symbol": "SECZB",
+            "quantity": 72.0
+          },
+          {
+            "symbol": "LLYB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "JPMB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "RWUSD",
+            "quantity": 499.0
+          },
+          {
+            "symbol": "BBB",
+            "quantity": 50.0
+          },
+          {
+            "symbol": "MDBB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "PENGB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "UVXYB",
+            "quantity": 26.0
+          },
+          {
+            "symbol": "BOTB",
+            "quantity": 23.0
+          },
+          {
+            "symbol": "KSTRB",
+            "quantity": 25.0
+          },
+          {
+            "symbol": "TMFB",
+            "quantity": 17.0
+          },
+          {
+            "symbol": "VSTB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "BRKBB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "APPB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "BSPB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "GEVB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "SKDDB",
+            "quantity": 66.0
+          },
+          {
+            "symbol": "SKUUB",
+            "quantity": 41.0
+          },
+          {
+            "symbol": "EWJB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "EWTB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "EWZB",
+            "quantity": 15.0
+          },
+          {
+            "symbol": "EWZSB",
+            "quantity": 41.0
+          },
+          {
+            "symbol": "IWMB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "MELIB",
+            "quantity": 1.0
+          },
+          {
+            "symbol": "NUB",
+            "quantity": 38.0
+          },
+          {
+            "symbol": "ANTB",
+            "quantity": 4.0
+          },
+          {
+            "symbol": "ARTYB",
+            "quantity": 8.0
+          },
+          {
+            "symbol": "FRHCB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "IBITB",
+            "quantity": 14.0
+          },
+          {
+            "symbol": "IGVB",
+            "quantity": 5.0
+          },
+          {
+            "symbol": "SOXXB",
+            "quantity": 3.0
+          },
+          {
+            "symbol": "TTWOB",
+            "quantity": 2.0
+          },
+          {
+            "symbol": "TENCENTB",
+            "quantity": 11.0
+          },
+          {
+            "symbol": "MINIMAXB",
+            "quantity": 34.0
+          },
+          {
+            "symbol": "ZHIPUB",
+            "quantity": 11.0
+          }
+        ],
+        "untracked_remote_client_order_ids": [],
+        "local_intents_without_remote_order": [],
+        "recovered_order_intents": [
+          {
+            "client_order_id": "zia_9051ca01_2cb5cf774fce4ca68e",
+            "status": "canceled",
+            "exchange_order_id": "2387020"
+          }
+        ],
+        "order_intents_recovery_pending": [],
+        "unresolved_order_intents": [],
+        "local_positions": []
+      }
+    }
+  },
+  "result": "PASSED"
+}

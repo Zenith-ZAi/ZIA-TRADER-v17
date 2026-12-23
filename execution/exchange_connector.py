@@ -32,16 +32,46 @@ class SimulatedExchangeAdapter:
         self.is_connected = False
 
     async def get_historical_data(self, symbol: str, timeframe: str, limit: int = 100) -> pd.DataFrame:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+        rng = random.Random(int(getattr(self.settings, "SIMULATED_DATA_SEED", 42)))
+        cadence = {
+            "1m": pd.Timedelta(minutes=1),
+            "5m": pd.Timedelta(minutes=5),
+            "15m": pd.Timedelta(minutes=15),
+            "30m": pd.Timedelta(minutes=30),
+            "1h": pd.Timedelta(hours=1),
+            "4h": pd.Timedelta(hours=4),
+            "1d": pd.Timedelta(days=1),
+        }.get(str(timeframe).lower(), pd.Timedelta(minutes=1))
+        now = pd.Timestamp(now).floor(cadence).to_pydatetime()
+        timestamps: list[datetime] = []
+        opens: list[float] = []
+        highs: list[float] = []
+        lows: list[float] = []
+        closes: list[float] = []
+        volumes: list[float] = []
+        price = 30000.0
+        for index in range(limit):
+            open_price = price
+            close_price = open_price * (1.0 + rng.uniform(-0.004, 0.004))
+            high_price = max(open_price, close_price) * (1.0 + rng.uniform(0.0001, 0.002))
+            low_price = min(open_price, close_price) * (1.0 - rng.uniform(0.0001, 0.002))
+            timestamps.append(now - cadence * (limit - index - 1))
+            opens.append(open_price)
+            highs.append(high_price)
+            lows.append(low_price)
+            closes.append(close_price)
+            volumes.append(rng.uniform(100, 10000))
+            price = close_price
         data = {
-            "timestamp": [now - pd.Timedelta(minutes=i) for i in range(limit)],
-            "open": [random.uniform(1000, 50000) for _ in range(limit)],
-            "high": [random.uniform(1000, 50000) for _ in range(limit)],
-            "low": [random.uniform(1000, 50000) for _ in range(limit)],
-            "close": [random.uniform(1000, 50000) for _ in range(limit)],
-            "volume": [random.uniform(100, 10000) for _ in range(limit)],
+            "timestamp": timestamps,
+            "open": opens,
+            "high": highs,
+            "low": lows,
+            "close": closes,
+            "volume": volumes,
         }
-        return pd.DataFrame(data).set_index("timestamp").sort_index()
+        return pd.DataFrame(data).set_index("timestamp")
 
     async def get_market_data(self, symbol: str) -> Dict[str, Any]:
         price = random.uniform(1000, 50000)
@@ -168,6 +198,14 @@ class ExchangeConnector:
             logger.info("ExchangeConnector inicializado em modo de simulação.")
         else:
             raise ValueError("BINANCE_MODE deve ser simulated, testnet ou demo.")
+
+    @classmethod
+    def from_adapter(cls, settings: Settings, adapter: Any) -> "ExchangeConnector":
+        """Wrap a pre-built adapter (B4: per-user credential/environment)."""
+        connector = cls.__new__(cls)
+        connector.settings = settings
+        connector._adapter = adapter
+        return connector
 
     @property
     def is_connected(self) -> bool:

@@ -1,0 +1,63 @@
+{
+  "schema": "b17_1_integration_audit_evidence_v1",
+  "phase": "B17.1",
+  "observed_at": "2026-12-22T14:34:03Z",
+  "environment": "local_sandbox",
+  "head": "649a763",
+  "branch": "master",
+  "audit_completed": true,
+  "b17_completed": false,
+  "b17_2_started": false,
+  "collected": 873,
+  "full_regression": {
+    "passed": 864,
+    "failed": 0,
+    "skipped": 3,
+    "deselected": 1,
+    "duration_seconds": 150.96,
+    "postgresql_configured": true,
+    "redis_configured": true,
+    "deselected_isolated": 1,
+    "log": "regression/full_suite_final.log"
+  },
+  "explicit_exclusions": {
+    "external_opt_in_count": 5,
+    "external_module_ignored": "tests/test_b4_real_integrations.py",
+    "isolated_test": "tests/test_b16_frontend_history.py::test_real_postgresql_pagination_provenance_and_isolation",
+    "baseline_aggregate_difference_note": "B16 published 858 passed/8 skipped/2 deselected and did not retain nominal inventory; current result is independently verified, not inferred from that aggregate."
+  },
+  "focused_regression": {
+    "passed": 120,
+    "failed": 0,
+    "duration_seconds": 18.77,
+    "log": "regression/focused_suite.log"
+  },
+  "postgresql_isolated": {
+    "passed": 1,
+    "failed": 0,
+    "duration_seconds": 5.02,
+    "log": "regression/postgresql_isolated.log"
+  },
+  "browser_acceptance_rerun": false,
+  "browser_acceptance_reason": "Nenhum arquivo frontend alterado nesta auditoria; evidência aprovada B16 preservada.",
+  "production_code_changed": false,
+  "decision_engine_changed": false,
+  "models_promoted": 0,
+  "orders_sent": 0,
+  "execution_authorized": false,
+  "production_ready": false,
+  "live_enabled": false,
+  "mainnet_used": false,
+  "credentials_generated": false,
+  "commit_pushed": false,
+  "deployed": false,
+  "blockers": [
+    "0 modelos reais production_eligible",
+    "VPS/soak/latência/throughput/backup não validados",
+    "Testnet externa HTTP451 instável; KMS/Testnet sem credenciais nesta execução",
+    "Padrões gráficos geométricos nomeados ausentes",
+    "Multiplicador de regime somente metadado",
+    "15 cenários/contrato unificado BUY/SELL/HOLD/BLOCKED pertencem à B17.2"
+  ],
+  "next_unit": "B17.2 — decisão inteligente e rastreável, não iniciada"
+}

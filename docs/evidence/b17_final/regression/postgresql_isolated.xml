@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="5.083" timestamp="2026-12-22T15:59:54.971897+00:00" hostname="a11b40c32e0f"><testcase classname="tests.test_b16_frontend_history" name="test_real_postgresql_pagination_provenance_and_isolation" time="0.616" /></testsuite></testsuites>

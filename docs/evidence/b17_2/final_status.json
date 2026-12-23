@@ -1,0 +1,103 @@
+{
+  "phase": "B17.2",
+  "status": "implementation_and_evidence_completed",
+  "b17_global_status": "superseded_by_final_b17_closure",
+  "timestamp_utc": "2026-12-22T15:16:00Z",
+  "production_eligible": false,
+  "production_trading": "BLOCKED",
+  "live": false,
+  "mainnet_used": false,
+  "execution_authorized": false,
+  "orders_sent": 0,
+  "focused_b17_2": {
+    "passed": 9,
+    "failed": 0,
+    "log": "focused_regression.log"
+  },
+  "focused_consolidated": {
+    "passed": 54,
+    "failed": 0,
+    "log": "focused_suite.log"
+  },
+  "application_route_contract": {
+    "passed": 9,
+    "failed": 0,
+    "new_routes": [
+      "GET /decisions",
+      "GET /decisions/{snapshot_id}"
+    ]
+  },
+  "full_local_regression": {
+    "passed": 873,
+    "failed": 0,
+    "skipped": 3,
+    "deselected": 1,
+    "discovered": 882,
+    "selected": 876,
+    "ignored_opt_in": 5,
+    "duration_seconds": 164.45,
+    "log": "full_suite_final.log",
+    "postgresql_local": true,
+    "redis_local": true,
+    "skips": [
+      "KMS opt-in sem credencial configurada (2)",
+      "Binance Testnet user-data-stream opt-in sem credencial (1)"
+    ],
+    "exclusions": [
+      "tests/test_b4_real_integrations.py (5 opt-in externos)",
+      "tests/test_b16_frontend_history.py::test_real_postgresql_pagination_provenance_and_isolation (executado separadamente)"
+    ]
+  },
+  "postgresql_isolated": {
+    "passed": 1,
+    "failed": 0,
+    "log": "postgresql_isolated.log"
+  },
+  "controlled_scenarios": {
+    "count": 15,
+    "classes": [
+      "BLOCKED",
+      "BUY",
+      "HOLD",
+      "SELL"
+    ],
+    "synthetic_only": true,
+    "execution_authorized": false,
+    "evidence": "decision_trace_matrix.json"
+  },
+  "backtest_structural_audit": {
+    "evaluated_decisions": 145,
+    "executed_virtual_trades": 6,
+    "category": "synthetic_structural_audit_not_performance",
+    "retry_same_snapshot_ids": true,
+    "performance_metrics_reported": false,
+    "evidence": "backtest_trace_audit.json"
+  },
+  "browser_e2e": {
+    "reexecuted": false,
+    "reason": "nenhuma alteração de frontend; evidência aprovada B16 preservada"
+  },
+  "refined_schema": "ohlcv_refined_v3",
+  "canonical_model_schema": "ohlcv_features_v2",
+  "canonical_inputs": 10,
+  "refined_inputs": 17,
+  "model_weights_changed": false,
+  "production_models_promoted": 0,
+  "new_production_eligible_models": 0,
+  "database_schema_changed": false,
+  "remaining_blockers": [
+    "Nenhum modelo real production_eligible",
+    "VPS sem soak/validação operacional contínua",
+    "B17.3 replay histórico e separação treino/validação/teste pendentes",
+    "B17.4 pipeline integrado e lifecycle/falhas pendentes",
+    "B17.5 métricas por categoria pendentes"
+  ],
+  "next_unit": "B17.3",
+  "next_unit_started": false,
+  "last_verified_commit": "649a763",
+  "commit_created_in_this_unit": false,
+  "report": "../ENGINEERING_B17_2_INTELLIGENT_DECISION_REPORT.md",
+  "b17_global_evidence": "docs/evidence/b17_final/final_status.json",
+  "b17_superseded_at_utc": "2026-12-22T16:03:14Z",
+  "scope_note": "Metrics below are the historical B17.2 unit evidence. Final B17 closure tests and evidence are in docs/evidence/b17_final/; production remains BLOCKED."
+}

@@ -378,6 +378,7 @@ class BinanceSpotAdapter:
             "symbol": symbol,
             "action": action.lower(),
             "order_type": order_type.lower(),
+            "quantity": float(normalized["quantity"]),
             "filled_price": quote_qty / executed_qty if executed_qty else float(price or 0.0),
             "filled_quantity": executed_qty,
             "commission": sum(float(fill.get("commission", 0.0)) for fill in payload.get("fills", [])),
@@ -438,18 +439,24 @@ class BinanceSpotAdapter:
 
     async def get_open_orders(self) -> list[Dict[str, Any]]:
         payload = await self._request("GET", "/v3/openOrders", signed=True)
-        return [
-            {
-                "order_id": str(item.get("orderId")),
+        orders = []
+        for item in payload:
+            order_id = str(item.get("orderId") or "")
+            symbol = item.get("symbol")
+            # Sem este mapa, cancel_order/get_order_status falham após um
+            # restart ou ao limpar ordens órfãs descobertas por openOrders.
+            if order_id and symbol:
+                self._order_symbols[order_id] = symbol
+            orders.append({
+                "order_id": order_id,
                 "client_order_id": item.get("clientOrderId"),
-                "symbol": item.get("symbol"),
+                "symbol": symbol,
                 "status": str(item.get("status", "UNKNOWN")).lower(),
                 "side": str(item.get("side", "")).lower(),
                 "orig_qty": float(item.get("origQty", 0.0)),
                 "executed_qty": float(item.get("executedQty", 0.0)),
-            }
-            for item in payload
-        ]
+            })
+        return orders
 
     async def get_positions(self) -> list[Dict[str, Any]]:
         balances = await self.get_account_balance()

@@ -113,6 +113,13 @@ class EnsembleModel:
                 current_hash = artifact_sha256(self.model_dir)
                 if not self.registry_store.verify_active_artifact("ensemble", model_version, current_hash):
                     raise ValueError("versão/hash do artefato não correspondem a um modelo ativo no registry")
+            if metadata.get("production_eligible") is True:
+                provenance = metadata.get("dataset_provenance") or {}
+                if (
+                    provenance.get("real_market_certified") is not True
+                    or len(str(metadata.get("dataset_manifest_sha256") or "")) != 64
+                ):
+                    raise ValueError("Ensemble de produção sem proveniência real certificada")
             self.rf_model = joblib.load(rf_path)
             self.xgb_model = joblib.load(xgb_path)
             if set(getattr(self.rf_model, "classes_", [])) != {0, 1, 2}:

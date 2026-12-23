@@ -1,0 +1,98 @@
+{
+  "status": "PASSED",
+  "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+  "samples": 1435,
+  "sequence_length": 30,
+  "splits": {
+    "train": 861,
+    "validation": 287,
+    "test": 287
+  },
+  "promoted": [
+    "transformer",
+    "lstm"
+  ],
+  "rejected": [],
+  "models": {
+    "transformer": {
+      "decision": "promoted",
+      "model_version": "transformer-25609ee80003-s42-20261210T011211902908Z",
+      "artifact_sha256": "dc1d99d736e45b0d3a48043985c5402883d525bb9762378da8175bc17ba0d8c5",
+      "validation": {
+        "rows": 287,
+        "mse": 0.00012577356337950798,
+        "baseline_mse_zero": 0.0001322088039422538,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.6515679442508711,
+        "active_signals": 263,
+        "coverage": 0.9163763066202091,
+        "net_return_sum": 0.641490102069154,
+        "net_return_mean": 0.0022351571500667388,
+        "sharpe_proxy": 20.601957630621712,
+        "cost_assumption_bps": 15.0
+      },
+      "test": {
+        "rows": 287,
+        "mse": 0.00011089349582076981,
+        "baseline_mse_zero": 0.00011721286559482688,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.6167247386759582,
+        "active_signals": 277,
+        "coverage": 0.9651567944250871,
+        "net_return_sum": 0.39413722761710507,
+        "net_return_mean": 0.0013733004446589026,
+        "sharpe_proxy": 12.939900964333969,
+        "cost_assumption_bps": 15.0
+      },
+      "gate": {
+        "min_directional_accuracy": 0.52,
+        "requires_positive_net_return": true,
+        "requires_mse_better_than_zero": true
+      }
+    },
+    "lstm": {
+      "decision": "promoted",
+      "model_version": "lstm-25609ee80003-s42-20261210T011217260366Z",
+      "artifact_sha256": "04ddeedb737b7d4eef3427bbe4585f5a1f3e9c644ffc9712bff8c48b1773c332",
+      "validation": {
+        "rows": 287,
+        "mse": 0.00012000928829425717,
+        "baseline_mse_zero": 0.0001322088039422538,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.6585365853658537,
+        "active_signals": 265,
+        "coverage": 0.9233449477351916,
+        "net_return_sum": 0.6170030883953291,
+        "net_return_mean": 0.0021498365449314602,
+        "sharpe_proxy": 19.869048813520482,
+        "cost_assumption_bps": 15.0
+      },
+      "test": {
+        "rows": 287,
+        "mse": 0.0001027921692728179,
+        "baseline_mse_zero": 0.00011721286559482688,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.6445993031358885,
+        "active_signals": 279,
+        "coverage": 0.9721254355400697,
+        "net_return_sum": 0.5100483417714907,
+        "net_return_mean": 0.0017771719225487482,
+        "sharpe_proxy": 17.02331623589559,
+        "cost_assumption_bps": 15.0
+      },
+      "gate": {
+        "min_directional_accuracy": 0.52,
+        "requires_positive_net_return": true,
+        "requires_mse_better_than_zero": true
+      }
+    }
+  },
+  "artifact_dir": "/tmp/zia-b6-neural-models",
+  "source": "synthetic://zia-b6",
+  "dataset_fingerprint": "bc0e0c319e8a0851e62f136cc865159981ac7a5731ea5c2859539e2bb7c6d520",
+  "active_versions": {
+    "transformer": "transformer-25609ee80003-s42-20261210T011211902908Z",
+    "lstm": "lstm-25609ee80003-s42-20261210T011217260366Z"
+  },
+  "note": "sintético: prova de engenharia, não evidência de performance de mercado"
+}

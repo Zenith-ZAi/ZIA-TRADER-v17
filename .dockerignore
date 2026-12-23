@@ -44,3 +44,8 @@ tests/
 .ruff_cache
 htmlcov/
 .coverage
+
+deploy/secrets/metrics_token
+**/secrets/*.pem
+
+deploy/tls

@@ -8,5 +8,9 @@ rule_files:
 scrape_configs:
   - job_name: zia-trader-api
     metrics_path: /metrics
+    # B18: token montado somente no container do Prometheus (arquivo chmod 600).
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/metrics_token
     static_configs:
       - targets: ["api:8000"]

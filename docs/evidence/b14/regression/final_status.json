@@ -1,0 +1,74 @@
+{
+  "timestamp_utc": "2026-12-18T03:47:53.459871+00:00",
+  "head": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "branch": "master",
+  "code_version": "working_tree",
+  "execution_mode": "local_engineering_tests_only",
+  "production_eligible": false,
+  "focused_b14": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "full_local": {
+    "passed": 813,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 4,
+    "log": "full_local_suite_final.log"
+  },
+  "external_included_run": {
+    "passed": 812,
+    "failed": 5,
+    "skipped": 0,
+    "test_contract_resolved": 1,
+    "external_testnet_blocked": 4,
+    "log": "full_suite_final.log"
+  },
+  "external_blockers": [
+    "Binance Testnet HTTP451 restricted_location",
+    "UserData InvalidStatus"
+  ],
+  "real_market_replay": "PASSED/ PARTIAL as source-specific evidence",
+  "virtual_execution": "PASSED",
+  "gate_matrix": "12/12",
+  "production": "BLOCKED",
+  "models_real_promoted": 0,
+  "dataset_id": null,
+  "model_id": null,
+  "scenario": "final_engineering_regression_and_evidence_review",
+  "expected": "local_contracts_pass_external_restrictions_explicit",
+  "actual": {
+    "focused_b14": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_local": {
+      "passed": 813,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 4,
+      "log": "full_local_suite_final.log"
+    },
+    "external_included_run": {
+      "passed": 812,
+      "failed": 5,
+      "skipped": 0,
+      "test_contract_resolved": 1,
+      "external_testnet_blocked": 4,
+      "log": "full_suite_final.log"
+    },
+    "external_blockers": [
+      "Binance Testnet HTTP451 restricted_location",
+      "UserData InvalidStatus"
+    ]
+  },
+  "result": "PASSED_LOCAL_EXTERNAL_BLOCKED",
+  "errors": [],
+  "limitations": [
+    "Four Binance Testnet opt-in tests blocked by HTTP451 and InvalidStatus; excluded from local run and retained failing evidence",
+    "Browser E2E, soak, TLS and remote balance verification not performed",
+    "No real model promoted; production remains BLOCKED"
+  ]
+}

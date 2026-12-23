@@ -25,6 +25,7 @@ from database import (
     ExecutionHistory,
     KillSwitchEvent,
     MarketCandle,
+    MarketCandleDataset,
     MarketPattern,
     MarketType,
     MonthlyPNL,
@@ -34,6 +35,8 @@ from database import (
     OrderIntent,
     OrderStatus,
     Position,
+    PositionFillV1,
+    PositionLedgerV1,
     ProtectionOrder,
     ReconciliationSnapshot,
     RuntimePositionState,
@@ -60,6 +63,10 @@ class EquityLedgerValidationError(ValueError):
 
 class EquityLedgerIdempotencyConflict(EquityLedgerError):
     """Uma chave de origem foi reutilizada com conteúdo financeiro diferente."""
+
+
+class DecisionSnapshotConflictError(ValueError):
+    """O mesmo snapshot_id não pode representar decisões/contexto diferentes."""
 
 
 _EQUITY_LEDGER_EVENT_TYPES = {
@@ -247,6 +254,142 @@ class DatabaseManager:
         db.close()
         return position
 
+    # B5 position ledger operations
+    def get_open_position_ledger(self, account_id: str, symbol: Optional[str] = None) -> List[PositionLedgerV1]:
+        db = self.SessionLocal()
+        query = db.query(PositionLedgerV1).filter(
+            PositionLedgerV1.account_id == account_id,
+            PositionLedgerV1.status == "open",
+        )
+        if symbol is not None:
+            query = query.filter(PositionLedgerV1.symbol == symbol)
+        rows = query.order_by(PositionLedgerV1.opened_at.asc()).all()
+        db.expunge_all()
+        db.close()
+        return rows
+
+    def get_position_ledger(self, position_id: int) -> Optional[PositionLedgerV1]:
+        db = self.SessionLocal()
+        row = db.query(PositionLedgerV1).filter(PositionLedgerV1.id == int(position_id)).first()
+        db.expunge_all() if row is not None else None
+        db.close()
+        return row
+
+    def create_position_ledger(
+        self,
+        account_id: str,
+        symbol: str,
+        action: str,
+        quantity: float,
+        average_entry_price: float,
+        fees_paid: float = 0.0,
+        stop_loss: Optional[float] = None,
+        take_profit: Optional[float] = None,
+        breakeven_trigger: Optional[float] = None,
+        order_id: Optional[str] = None,
+    ) -> PositionLedgerV1:
+        db = self.SessionLocal()
+        row = PositionLedgerV1(
+            account_id=account_id,
+            symbol=symbol,
+            action=action,
+            quantity=float(quantity),
+            average_entry_price=float(average_entry_price),
+            fees_paid=float(fees_paid),
+            stop_loss=stop_loss,
+            take_profit=take_profit,
+            breakeven_trigger=breakeven_trigger,
+            status="open",
+            last_order_id=order_id,
+        )
+        db.add(row)
+        db.commit()
+        db.refresh(row)
+        db.expunge(row)
+        db.close()
+        return row
+
+    def update_position_ledger(self, position_id: int, **fields) -> Optional[PositionLedgerV1]:
+        allowed = {
+            "quantity", "average_entry_price", "fees_paid", "realized_pnl",
+            "stop_loss", "take_profit", "breakeven_trigger", "status",
+            "last_order_id", "closed_at", "updated_at",
+        }
+        db = self.SessionLocal()
+        row = db.query(PositionLedgerV1).filter(PositionLedgerV1.id == int(position_id)).first()
+        if row is None:
+            db.close()
+            return None
+        for key, value in fields.items():
+            if key in allowed:
+                setattr(row, key, value)
+        row.updated_at = utc_now()
+        db.commit()
+        db.refresh(row)
+        db.expunge(row)
+        db.close()
+        return row
+
+    def get_position_fill(self, fill_key: str) -> Optional[PositionFillV1]:
+        db = self.SessionLocal()
+        row = db.query(PositionFillV1).filter(PositionFillV1.fill_key == str(fill_key)).first()
+        db.expunge_all() if row is not None else None
+        db.close()
+        return row
+
+    def create_position_fill(
+        self,
+        fill_key: str,
+        position_id: int,
+        account_id: str,
+        symbol: str,
+        action: str,
+        quantity: float,
+        price: float,
+        fee: float,
+        realized_pnl: float,
+        order_id: Optional[str] = None,
+        client_order_id: Optional[str] = None,
+        source: str = "exchange",
+    ) -> PositionFillV1:
+        db = self.SessionLocal()
+        row = PositionFillV1(
+            fill_key=str(fill_key),
+            position_id=int(position_id),
+            account_id=account_id,
+            symbol=symbol,
+            action=action,
+            quantity=float(quantity),
+            price=float(price),
+            fee=float(fee),
+            realized_pnl=float(realized_pnl),
+            order_id=order_id,
+            client_order_id=client_order_id,
+            source=source,
+        )
+        db.add(row)
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            existing = db.query(PositionFillV1).filter(PositionFillV1.fill_key == str(fill_key)).first()
+            db.expunge_all() if existing is not None else None
+            db.close()
+            return existing
+        db.refresh(row)
+        db.expunge(row)
+        db.close()
+        return row
+
+    def get_position_fills(self, position_id: int) -> List[PositionFillV1]:
+        db = self.SessionLocal()
+        rows = db.query(PositionFillV1).filter(
+            PositionFillV1.position_id == int(position_id)
+        ).order_by(PositionFillV1.filled_at.asc(), PositionFillV1.id.asc()).all()
+        db.expunge_all()
+        db.close()
+        return rows
+
     # PnL Operations
     @staticmethod
     def _day_bounds(timestamp: datetime) -> tuple[datetime, datetime]:
@@ -317,13 +460,93 @@ class DatabaseManager:
         return daily_pnl
 
     def get_verified_risk_periods(self, account_id: str, as_of: datetime) -> Optional[Dict[str, object]]:
-        """Retorna None até existir um ledger de equity por período auditável.
+        """Deriva limites periódicos de evidência imutável, nunca de tabelas de P&L soltas.
 
-        As tabelas daily_pnl/weekly_pnl/monthly_pnl atuais não identificam
-        completude, fees/funding, fluxos externos, equity inicial nem proveniência
-        suficiente; tratá-las como orçamento de risco seria uma falsa garantia.
+        A equidade atual vem de um `balance_snapshot` do equity ledger; o P&L
+        realizado vem de `position_fill_v1` (líquido de taxas) e os fluxos
+        externos de eventos `cashflow`. Sem snapshot, com posição aberta ou com
+        qualquer lacuna, retorna ``None`` e o RiskAI continua fail-closed.
         """
-        return None
+        if not isinstance(as_of, datetime):
+            return None
+        current = as_of.replace(tzinfo=timezone.utc) if as_of.tzinfo is None else as_of.astimezone(timezone.utc)
+        day_start = current.replace(hour=0, minute=0, second=0, microsecond=0)
+        week_start = (current - timedelta(days=current.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+        month_start = current.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        db = self.SessionLocal()
+        try:
+            snapshot = (
+                db.query(EquityLedgerEvent)
+                .filter(
+                    EquityLedgerEvent.account_id == account_id,
+                    EquityLedgerEvent.event_type == "balance_snapshot",
+                    EquityLedgerEvent.balance_component == "equity",
+                    EquityLedgerEvent.occurred_at <= current,
+                )
+                .order_by(EquityLedgerEvent.occurred_at.desc(), EquityLedgerEvent.id.desc())
+                .first()
+            )
+            if snapshot is None:
+                return None
+            equity = float(snapshot.amount)
+            if not math.isfinite(equity) or equity <= 0.0:
+                return None
+            open_positions = (
+                db.query(PositionLedgerV1)
+                .filter(PositionLedgerV1.account_id == account_id, PositionLedgerV1.status == "open")
+                .count()
+            )
+            periods: Dict[str, object] = {}
+            for name, start in (("daily", day_start), ("weekly", week_start), ("monthly", month_start)):
+                fills = (
+                    db.query(PositionFillV1)
+                    .filter(
+                        PositionFillV1.account_id == account_id,
+                        PositionFillV1.filled_at >= start,
+                        PositionFillV1.filled_at <= current,
+                    )
+                    .all()
+                )
+                realized = sum(float(fill.realized_pnl) for fill in fills)
+                cashflows = (
+                    db.query(EquityLedgerEvent)
+                    .filter(
+                        EquityLedgerEvent.account_id == account_id,
+                        EquityLedgerEvent.event_type == "cashflow",
+                        EquityLedgerEvent.occurred_at >= start,
+                        EquityLedgerEvent.occurred_at <= current,
+                    )
+                    .all()
+                )
+                external = sum(float(event.amount) for event in cashflows)
+                starting_equity = equity - realized - external
+                if not math.isfinite(starting_equity) or starting_equity <= 0.0:
+                    return None
+                periods[name] = {
+                    "period_start": start,
+                    "starting_equity": starting_equity,
+                    "realized_pnl": realized,
+                    "unrealized_pnl": 0.0,
+                    "fees_included": True,
+                    "funding_included": True,
+                    "external_flows": external,
+                }
+            return {
+                "account_id": account_id,
+                "source": "equity_ledger_v1",
+                "complete": open_positions == 0,
+                "fees_included": True,
+                "funding_included": True,
+                "external_flows_adjusted": True,
+                "ledger_consistent": True,
+                "updated_at": current,
+                "equity": equity,
+                **periods,
+            }
+        except Exception:
+            return None
+        finally:
+            db.close()
 
     def get_verified_trade_returns(self, account_id: str, limit: int = 100) -> Optional[Dict[str, object]]:
         """Retorna None até existir ledger persistente de execuções fechadas auditável.
@@ -674,7 +897,9 @@ class DatabaseManager:
         return record
 
     def create_decision_snapshot(self, snapshot: Dict[str, object]) -> DecisionSnapshot:
+        supplied_observed_at = isinstance(snapshot.get("observed_at"), datetime)
         observed_at = snapshot.get("observed_at") if isinstance(snapshot.get("observed_at"), datetime) else utc_now()
+        observed_at = observed_at.astimezone(timezone.utc).replace(tzinfo=None) if observed_at.tzinfo else observed_at
         symbol = str(snapshot.get("symbol") or "unknown")
         before_context = self._json_safe(dict(snapshot.get("before_context") or {}))
         snapshot_id = str(snapshot.get("snapshot_id") or hashlib.sha256(
@@ -683,6 +908,15 @@ class DatabaseManager:
         db = self.SessionLocal()
         try:
             record = db.query(DecisionSnapshot).filter(DecisionSnapshot.snapshot_id == snapshot_id).first()
+            immutable = {
+                "symbol": symbol, "timeframe": str(snapshot.get("timeframe") or "1h"),
+                "mode": str(snapshot.get("mode") or "shadow"), "observed_at": observed_at.isoformat(),
+                "action": str(snapshot.get("action") or "hold"),
+                "candidate_action": str(snapshot.get("candidate_action") or "hold"),
+                "confidence": float(snapshot.get("confidence") or 0.0),
+                "dataset_path": snapshot.get("dataset_path"), "dataset_sha256": snapshot.get("dataset_sha256"),
+                "feature_hash": snapshot.get("feature_hash"), "before_context": before_context,
+            }
             if record is None:
                 record = DecisionSnapshot(
                     snapshot_id=snapshot_id,
@@ -701,6 +935,19 @@ class DatabaseManager:
                     after_context_json=self._json_safe(dict(snapshot.get("after_context") or {})) if snapshot.get("after_context") else None,
                 )
                 db.add(record)
+            else:
+                existing = {
+                    "symbol": record.symbol, "timeframe": record.timeframe, "mode": record.mode,
+                    "observed_at": record.observed_at.isoformat(), "action": record.action,
+                    "candidate_action": record.candidate_action, "confidence": float(record.confidence or 0.0),
+                    "dataset_path": record.dataset_path, "dataset_sha256": record.dataset_sha256,
+                    "feature_hash": record.feature_hash, "before_context": record.before_context_json or {},
+                }
+                if not supplied_observed_at:
+                    immutable.pop("observed_at")
+                    existing.pop("observed_at")
+                if json.dumps(existing, sort_keys=True, ensure_ascii=False) != json.dumps(self._json_safe(immutable), sort_keys=True, ensure_ascii=False):
+                    raise DecisionSnapshotConflictError("snapshot_id já existe com conteúdo imutável diferente")
             db.commit()
             db.refresh(record)
             return record
@@ -716,6 +963,26 @@ class DatabaseManager:
                 db.commit()
                 db.refresh(record)
             return record
+        finally:
+            db.close()
+
+    def get_decision_snapshot(self, snapshot_id: str) -> Optional[Dict[str, object]]:
+        """Read-only trace lookup; no update, execution or credential resolution."""
+        db = self.SessionLocal()
+        try:
+            row = db.query(DecisionSnapshot).filter(DecisionSnapshot.snapshot_id == str(snapshot_id)).first()
+            if row is None:
+                return None
+            return {
+                "snapshot_id": row.snapshot_id, "symbol": row.symbol, "timeframe": row.timeframe,
+                "mode": row.mode, "observed_at": row.observed_at.isoformat() if row.observed_at else None,
+                "dataset_path": row.dataset_path, "dataset_sha256": row.dataset_sha256,
+                "feature_hash": row.feature_hash, "action": row.action, "candidate_action": row.candidate_action,
+                "confidence": row.confidence, "gate_status": row.gate_status,
+                "before_context": row.before_context_json or {}, "after_context": row.after_context_json or {},
+                "refined_decision": (row.before_context_json or {}).get("refined_decision"),
+                "execution_authorized": False, "orders_sent": 0,
+            }
         finally:
             db.close()
 
@@ -742,6 +1009,7 @@ class DatabaseManager:
                     "gate_status": row.gate_status,
                     "before_context": row.before_context_json or {},
                     "after_context": row.after_context_json or {},
+                    "refined_decision": (row.before_context_json or {}).get("refined_decision"),
                 }
                 for row in rows
             ]
@@ -909,6 +1177,51 @@ class DatabaseManager:
                 db.execute(statement.on_conflict_do_update(index_elements=key_columns, set_=updates))
             db.commit()
             return len(rows)
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
+
+    def register_market_candle_dataset(self, record: Dict[str, object]) -> int:
+        """Persist verified metadata; never replace a known dataset's hash silently."""
+        required = ("source", "asset_class", "symbol", "timeframe", "provider", "provider_symbol",
+                    "dataset_sha256", "manifest_path", "source_url", "price_unit", "quote_status",
+                    "volume_unit", "row_count", "first_timestamp", "last_timestamp", "certification")
+        if any(key not in record for key in required):
+            raise ValueError("incomplete_dataset_provenance")
+        row = {key: record[key] for key in required}
+        for key in ("source", "asset_class", "symbol", "timeframe"):
+            row[key] = str(row[key]).strip()
+        if not re.fullmatch(r"[a-f0-9]{64}", str(row["dataset_sha256"])):
+            raise ValueError("invalid_dataset_sha256")
+        for key in ("first_timestamp", "last_timestamp"):
+            if not isinstance(row[key], datetime):
+                raise ValueError("invalid_dataset_timestamp")
+            if row[key].tzinfo is not None:
+                row[key] = row[key].astimezone(timezone.utc).replace(tzinfo=None)
+        if row["first_timestamp"] > row["last_timestamp"] or int(row["row_count"]) < 1:
+            raise ValueError("invalid_dataset_bounds")
+        row["ingested_at"] = utc_now()
+        if self.engine.dialect.name == "postgresql":
+            from sqlalchemy.dialects.postgresql import insert as dialect_insert
+        elif self.engine.dialect.name == "sqlite":
+            from sqlalchemy.dialects.sqlite import insert as dialect_insert
+        else:
+            raise RuntimeError("unsupported_dataset_dialect")
+        db = self.SessionLocal()
+        try:
+            statement = dialect_insert(MarketCandleDataset).values(row)
+            key = [MarketCandleDataset.symbol, MarketCandleDataset.timeframe,
+                   MarketCandleDataset.source, MarketCandleDataset.asset_class]
+            statement = statement.on_conflict_do_update(
+                index_elements=key, set_={"ingested_at": statement.excluded.ingested_at},
+                where=MarketCandleDataset.dataset_sha256 == statement.excluded.dataset_sha256,
+            )
+            if db.execute(statement).rowcount != 1:
+                raise ValueError("dataset_provenance_hash_conflict")
+            db.commit()
+            return 1
         except Exception:
             db.rollback()
             raise
@@ -1348,5 +1661,16 @@ class DatabaseManager:
                 }
                 for row in rows
             ]
+        finally:
+            db.close()
+
+    def list_protection_history(self, account_id: str, parent_client_order_id: Optional[str] = None) -> List[Dict]:
+        """Histórico para gerar IDs determinísticos, inclusive após cancelamento."""
+        db = self.SessionLocal()
+        try:
+            query = db.query(ProtectionOrder).filter(ProtectionOrder.account_id == account_id)
+            if parent_client_order_id:
+                query = query.filter(ProtectionOrder.parent_client_order_id == parent_client_order_id)
+            return [{"client_order_id": row.client_order_id, "parent_client_order_id": row.parent_client_order_id, "exchange_order_id": row.exchange_order_id, "symbol": row.symbol, "action": row.action, "order_type": row.order_type, "quantity": row.quantity, "stop_price": row.stop_price, "limit_price": row.limit_price, "status": row.status} for row in query.order_by(ProtectionOrder.id).all()]
         finally:
             db.close()

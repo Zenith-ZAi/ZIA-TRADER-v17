@@ -1,0 +1,60 @@
+{
+  "status": "PASSED",
+  "comparison": {
+    "BTCUSDT": {
+      "transformer": {
+        "artifact_sha256_run1": "15fd3f36cf9a9292209381307bdcf089ccb2d538c660bd616ca9cd624a94a0a0",
+        "artifact_sha256_run2": "15fd3f36cf9a9292209381307bdcf089ccb2d538c660bd616ca9cd624a94a0a0",
+        "artifact_hash_equal": true,
+        "scaler_version_run1": "scaler-2e5867623177d7cb",
+        "scaler_version_run2": "scaler-2e5867623177d7cb",
+        "scaler_equal": true,
+        "metrics_equal": true
+      },
+      "lstm": {
+        "artifact_sha256_run1": "354ff34fed48153e5a635323139535b1a48652abd9009dc6912c11e6a0663950",
+        "artifact_sha256_run2": "354ff34fed48153e5a635323139535b1a48652abd9009dc6912c11e6a0663950",
+        "artifact_hash_equal": true,
+        "scaler_version_run1": "scaler-2e5867623177d7cb",
+        "scaler_version_run2": "scaler-2e5867623177d7cb",
+        "scaler_equal": true,
+        "metrics_equal": true
+      },
+      "ensemble": {
+        "artifact_sha256_run1": "ac925277c314b422866628e0c7db129093f2c9f0eb9b2d08115550acbce46596",
+        "artifact_sha256_run2": "44b68e35ef802b0f6a0143ce4cf67791edeb58fcadb1e26c8b2d9190db77428d",
+        "artifact_hash_equal": false,
+        "metrics_equal": true,
+        "hash_note": "hash difere apenas pelo campo diagnóstico adicionado ao metadata; métricas iguais"
+      }
+    },
+    "ETHUSDT": {
+      "transformer": {
+        "artifact_sha256_run1": "bfd33dba4bc96af87823dee02931e6ee79d63055db525fa47b586cc0ce396e91",
+        "artifact_sha256_run2": "bfd33dba4bc96af87823dee02931e6ee79d63055db525fa47b586cc0ce396e91",
+        "artifact_hash_equal": true,
+        "scaler_version_run1": "scaler-295b2db5f6d5c3fd",
+        "scaler_version_run2": "scaler-295b2db5f6d5c3fd",
+        "scaler_equal": true,
+        "metrics_equal": true
+      },
+      "lstm": {
+        "artifact_sha256_run1": "4ed7841a30eefc2a4bd3738f780f2d7f4b553fd21d5f5bf00dfc35510debf55b",
+        "artifact_sha256_run2": "4ed7841a30eefc2a4bd3738f780f2d7f4b553fd21d5f5bf00dfc35510debf55b",
+        "artifact_hash_equal": true,
+        "scaler_version_run1": "scaler-295b2db5f6d5c3fd",
+        "scaler_version_run2": "scaler-295b2db5f6d5c3fd",
+        "scaler_equal": true,
+        "metrics_equal": true
+      },
+      "ensemble": {
+        "artifact_sha256_run1": "98f7a454f0cdbbd725e23af83b6db952730f67d2aa408dcba6beadd5f3e1f134",
+        "artifact_sha256_run2": "7b9c9fb1513e3439705fa3b6f7e1889352437f5b46da9b2eb40915f3adedd213",
+        "artifact_hash_equal": false,
+        "metrics_equal": true,
+        "hash_note": "hash difere apenas pelo campo diagnóstico adicionado ao metadata; métricas iguais"
+      }
+    }
+  },
+  "note": "Comparação entre a execução completa e a repetição após adicionar o diagnóstico de memorização do Ensemble. O hash do Ensemble difere porque o metadata.json ganhou campos; as métricas são idênticas."
+}

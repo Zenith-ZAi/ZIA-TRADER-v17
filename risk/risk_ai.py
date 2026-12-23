@@ -14,10 +14,10 @@ from risk.adaptive_kelly import AdaptiveKellySizer
 class RiskAI:
     """Módulo de risco determinístico e auditável."""
 
-    def __init__(self, settings: Settings, db_manager: DatabaseManager):
+    def __init__(self, settings: Settings, db_manager: DatabaseManager, account_id: str = "default_account"):
         self.settings = settings
         self.db_manager = db_manager
-        self.account_id = "default_account"
+        self.account_id = str(account_id or "default_account")
         self.max_risk_per_trade = float(settings.MAX_RISK_PER_TRADE)
         self.daily_loss_limit = float(settings.DAILY_LOSS_LIMIT_PERCENT)
         self.adaptive_kelly = AdaptiveKellySizer(

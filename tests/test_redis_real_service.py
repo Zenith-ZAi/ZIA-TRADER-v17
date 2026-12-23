@@ -189,7 +189,8 @@ def test_concurrent_acquire_has_single_winner():
 def test_unreachable_redis_falls_back_to_memory_and_flags_it():
     cache = RedisCache("redis://127.0.0.1:6399/0")
     assert cache.is_persistent is False
-    assert cache.health() == {"persistent": False, "backend": "memory_fallback"}
+    # B18: health inclui reachable (real PING); fallback de memória continua permitido aqui.
+    assert cache.health() == {"persistent": False, "backend": "memory_fallback", "reachable": False}
     started = time.monotonic()
 
     async def run():

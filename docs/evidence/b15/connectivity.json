@@ -1,0 +1,230 @@
+{
+  "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+  "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "dataset_id": null,
+  "model_id": null,
+  "execution_mode": "public_and_testnet_read_only",
+  "scenario": "b15_lightweight_connectivity_preflight",
+  "expected": "availability and restriction report",
+  "actual": {
+    "checks": {
+      "binance_testnet_account_get": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "testnet_account_read_only",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "authenticated GET only; no financial order",
+        "actual": {
+          "passed": true,
+          "status": "passed",
+          "error_code": null,
+          "http_status": 200,
+          "latency_ms": 2077,
+          "permission_count": 1,
+          "account_identity": "SPOT"
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Testnet credentials/account only; never production or Mainnet"
+        ]
+      },
+      "binance_public_time": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "public_connectivity_read_only",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "allowed public endpoint",
+        "actual": {
+          "http_status": 200,
+          "latency_ms": 2049,
+          "body_omitted": true,
+          "provider_error_code": null
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "No financial order, training or production execution"
+        ]
+      },
+      "postgresql": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "local_database_read_only",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "SELECT 1 succeeds",
+        "actual": {
+          "persistent_driver": false,
+          "connection_ok": true
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "No financial order, training or production execution"
+        ]
+      },
+      "redis": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "local_cache_read_only",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "PING succeeds",
+        "actual": {
+          "persistent_endpoint": false,
+          "connection_ok": true,
+          "db0_keys": 12
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "No financial order, training or production execution"
+        ]
+      },
+      "kms_identity_and_key_read": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "kms_read_only",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "authorized metadata read; no encrypt/decrypt/order",
+        "actual": {
+          "identity_resolved": true,
+          "key_state": "Enabled",
+          "key_enabled": true,
+          "key_arn_matches_reference": true
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "No financial order, training or production execution"
+        ]
+      },
+      "binance_public_candles": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "historical_real_public_ohlcv",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "35 closed valid candles",
+        "actual": {
+          "provider": "binance_public",
+          "asset_class": "crypto",
+          "symbol": "BTC/USDT",
+          "timeframe": "1h",
+          "status": "preview",
+          "rows_received": 34,
+          "persisted_rows": 0,
+          "first_timestamp": "2026-12-20T13:00:00+00:00",
+          "last_timestamp": "2026-12-21T22:00:00+00:00",
+          "volume_unavailable_rows": 0,
+          "error_code": null
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Lightweight recent public feed, not a trading authorization"
+        ]
+      },
+      "alpha_vantage_daily": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "historical_real_public_ohlcv",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "closed daily reference candles",
+        "actual": {
+          "provider": "alpha_vantage",
+          "asset_class": "equity",
+          "symbol": "SPY",
+          "timeframe": "1d",
+          "status": "preview",
+          "rows_received": 30,
+          "persisted_rows": 0,
+          "first_timestamp": "2026-11-06T00:00:00+00:00",
+          "last_timestamp": "2026-12-18T00:00:00+00:00",
+          "volume_unavailable_rows": 0,
+          "error_code": null
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Read-only daily equity reference, never crypto/Testnet execution data"
+        ]
+      },
+      "coingecko_market_context": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "live_public_aggregate_context",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "positive USD price, no candle/order claim",
+        "actual": {
+          "http_status": 200,
+          "positive_btc_usd_price": true,
+          "body_omitted": true
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Aggregate market price context; not executable exchange OHLCV"
+        ]
+      },
+      "binance_public_market_websocket": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "live_public_market_trade_only",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "public BTCUSDT trade frame",
+        "actual": {
+          "frame_received": true,
+          "event_type": "trade",
+          "positive_price": true
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "No financial order, training or production execution"
+        ]
+      },
+      "financial_news_public_rss": {
+        "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+        "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+        "dataset_id": null,
+        "model_id": null,
+        "execution_mode": "live_public_financial_news",
+        "scenario": "b15_lightweight_connectivity_preflight",
+        "expected": "available public news headlines; no trade authorization",
+        "actual": {
+          "http_status": 200,
+          "headline_count": 100,
+          "body_omitted": true
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Headline availability only; no sentiment reliability or shock gate approval claimed"
+        ]
+      }
+    },
+    "missing_configuration": []
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "No financial order, training or production execution"
+  ]
+}

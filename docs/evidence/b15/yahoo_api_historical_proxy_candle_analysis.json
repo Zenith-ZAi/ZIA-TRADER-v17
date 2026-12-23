@@ -1,0 +1,4053 @@
+{
+  "timestamp_utc": "2026-12-21T23:40:28.315617+00:00",
+  "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "dataset_id": "yahoo_api_historical_proxy:sha256:22b5b69c45fee2ca26f40cdc79c2e8e832e8fd187b4eefcd3281d5874bc381e6",
+  "model_id": null,
+  "execution_mode": "historical_candle_analysis_only",
+  "scenario": "120_closed_causal_candles",
+  "expected": "no future leakage; explicit quality failures; no execution authority",
+  "actual": {
+    "events": 120,
+    "statuses": {
+      "contradictory": 76,
+      "neutral": 42,
+      "good": 2
+    },
+    "actions": {
+      "hold": 118,
+      "buy": 1,
+      "sell": 1
+    },
+    "patterns": {
+      "bearish_engulfing": 10,
+      "bullish_engulfing": 10,
+      "doji": 4,
+      "shooting_star_requires_reversal_context": 5,
+      "breakout_upper_wick_unconfirmed": 1,
+      "hammer_requires_reversal_context": 1,
+      "breakout_lower_wick_unconfirmed": 1
+    },
+    "execution_authorized_count": 0,
+    "orders_sent": 0,
+    "complete_feature_rows": 120,
+    "observations": [
+      {
+        "candle_open": "2026-12-12T02:00:00+00:00",
+        "as_of": "2026-12-12T03:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 58.829662356970516,
+          "atr_pct": 0.009749062885998803,
+          "components": {
+            "trend": -0.011807688821421358,
+            "momentum": 0.3139849215770829,
+            "mean_reversion": -0.4414831178485258
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T03:00:00+00:00",
+        "as_of": "2026-12-12T04:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 62.209934656446045,
+          "atr_pct": 0.009529378114117653,
+          "components": {
+            "trend": 0.02096567553311779,
+            "momentum": 0.3248854614101619,
+            "mean_reversion": -0.6104967328223022
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T04:00:00+00:00",
+        "as_of": "2026-12-12T05:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 82.92586561453521,
+          "atr_pct": 0.008395034647339759,
+          "components": {
+            "trend": 0.05496352901833035,
+            "momentum": 0.37441214608888346,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T05:00:00+00:00",
+        "as_of": "2026-12-12T06:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 69.75819602429044,
+          "atr_pct": 0.006769479947524783,
+          "components": {
+            "trend": 0.07387129520061819,
+            "momentum": 0.42779543821833654,
+            "mean_reversion": -0.9879098012145221
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T06:00:00+00:00",
+        "as_of": "2026-12-12T07:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 70.74770026960022,
+          "atr_pct": 0.006276535353142266,
+          "components": {
+            "trend": 0.09440890111908296,
+            "momentum": 0.4333722792201397,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T07:00:00+00:00",
+        "as_of": "2026-12-12T08:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 64.07424066861375,
+          "atr_pct": 0.006138144257923816,
+          "components": {
+            "trend": 0.103543532479895,
+            "momentum": 0.3848897066817311,
+            "mean_reversion": -0.7037120334306877
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T08:00:00+00:00",
+        "as_of": "2026-12-12T09:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 71.82188439256001,
+          "atr_pct": 0.005927124467307455,
+          "components": {
+            "trend": 0.1149478004593174,
+            "momentum": 0.35673176258455874,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T09:00:00+00:00",
+        "as_of": "2026-12-12T10:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 79.25867757747474,
+          "atr_pct": 0.005903504384039236,
+          "components": {
+            "trend": 0.1279421639230538,
+            "momentum": 0.32995490617568907,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T10:00:00+00:00",
+        "as_of": "2026-12-12T11:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 85.42940441869426,
+          "atr_pct": 0.005787943493232908,
+          "components": {
+            "trend": 0.14132114435150278,
+            "momentum": 0.31496865065049906,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T11:00:00+00:00",
+        "as_of": "2026-12-12T12:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 80.89966649766497,
+          "atr_pct": 0.0054211638509481155,
+          "components": {
+            "trend": 0.14695764707120418,
+            "momentum": 0.29025156793418183,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T12:00:00+00:00",
+        "as_of": "2026-12-12T13:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 81.2910986167157,
+          "atr_pct": 0.005224232245247163,
+          "components": {
+            "trend": 0.15536348600750038,
+            "momentum": 0.27282247057801123,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T13:00:00+00:00",
+        "as_of": "2026-12-12T14:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 80.33569052890013,
+          "atr_pct": 0.005257580842284287,
+          "components": {
+            "trend": 0.1672825000542577,
+            "momentum": 0.2617526651323444,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T14:00:00+00:00",
+        "as_of": "2026-12-12T15:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 79.5503582894848,
+          "atr_pct": 0.005178923921566731,
+          "components": {
+            "trend": 0.18588940598474046,
+            "momentum": 0.2834414217305265,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T15:00:00+00:00",
+        "as_of": "2026-12-12T16:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 76.350398581699,
+          "atr_pct": 0.0048468115081373156,
+          "components": {
+            "trend": 0.2041473771894431,
+            "momentum": 0.31700221811267015,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T16:00:00+00:00",
+        "as_of": "2026-12-12T17:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 72.33650837295906,
+          "atr_pct": 0.004970059897654844,
+          "components": {
+            "trend": 0.2078380016683834,
+            "momentum": 0.2633137180553069,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T17:00:00+00:00",
+        "as_of": "2026-12-12T18:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 66.2817631706917,
+          "atr_pct": 0.004990251176743303,
+          "components": {
+            "trend": 0.20190557014858612,
+            "momentum": 0.18712498267803165,
+            "mean_reversion": -0.8140881585345852
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-12T18:00:00+00:00",
+        "as_of": "2026-12-12T19:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.07038668867742179,
+        "confidence": 0.5351933443387109,
+        "indicators": {
+          "rsi": 53.305584740968236,
+          "atr_pct": 0.005022269600649874,
+          "ema_fast": 47736.2106975358,
+          "ema_slow": 47522.02051953706,
+          "macd_normalized": 0.0637524070468102,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.1802870969349346,
+            "momentum": 0.0637524070468102,
+            "mean_reversion": -0.1652792370484118
+          },
+          "support_20": 46711.7890625,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.8532247820312951,
+          "upper_wick_ratio": 0.09600727524683873,
+          "lower_wick_ratio": 0.05076794272186616,
+          "range_pct": 0.005678775392530717
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-12T18:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-12T19:00:00+00:00",
+        "as_of": "2026-12-12T20:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.027749057734955368,
+        "confidence": 0.5138745288674776,
+        "indicators": {
+          "rsi": 60.45211453352428,
+          "atr_pct": 0.004943234962960297,
+          "ema_fast": 47739.17047003029,
+          "ema_slow": 47539.31153397413,
+          "macd_normalized": 0.0031391367839981098,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.16816308827975135,
+            "momentum": 0.0031391367839981098,
+            "mean_reversion": -0.5226057266762141
+          },
+          "support_20": 46908.33984375,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.5572279421949305,
+          "upper_wick_ratio": 0.2900641765547809,
+          "lower_wick_ratio": 0.15270788125028856,
+          "range_pct": 0.003543280196672582
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-12T19:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-12T20:00:00+00:00",
+        "as_of": "2026-12-12T21:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.028682810756345323,
+        "confidence": 0.5143414053781726,
+        "indicators": {
+          "rsi": 58.94587428993776,
+          "atr_pct": 0.004871315223180682,
+          "ema_fast": 47748.49941214101,
+          "ema_slow": 47558.607614197674,
+          "macd_normalized": -0.03169825192064349,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.1597118229227945,
+            "momentum": -0.03169825192064349,
+            "mean_reversion": -0.44729371449688815
+          },
+          "support_20": 47116.01171875,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.2978254481339994,
+          "upper_wick_ratio": 0.35674404936820453,
+          "lower_wick_ratio": 0.34543050249779605,
+          "range_pct": 0.002780966941306561
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-12T20:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-12T21:00:00+00:00",
+        "as_of": "2026-12-12T22:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.10479604020200807,
+        "confidence": 0.552398020101004,
+        "indicators": {
+          "rsi": 67.64603435368491,
+          "atr_pct": 0.004866810959681955,
+          "ema_fast": 47786.254911234704,
+          "ema_slow": 47590.8522469184,
+          "macd_normalized": -0.0064047534509469204,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.16423548231704999,
+            "momentum": -0.0064047534509469204,
+            "mean_reversion": -0.8823017176842456
+          },
+          "support_20": 47324.73828125,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.6868484590257066,
+          "upper_wick_ratio": 0.31016901008379494,
+          "lower_wick_ratio": 0.002982530890498509,
+          "range_pct": 0.00573070753361368
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-12T21:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-12T22:00:00+00:00",
+        "as_of": "2026-12-12T23:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.08670375846171598,
+        "confidence": 0.543351879230858,
+        "indicators": {
+          "rsi": 66.66327407911336,
+          "atr_pct": 0.004866559979387998,
+          "ema_fast": 47823.79562200629,
+          "ema_slow": 47623.4016746043,
+          "macd_normalized": 0.011962844836108618,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.16831552585951037,
+            "momentum": 0.011962844836108618,
+            "mean_reversion": -0.8331637039556682
+          },
+          "support_20": 47352.359375,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.193226388860066,
+          "upper_wick_ratio": 0.601137236184033,
+          "lower_wick_ratio": 0.20563637495590098,
+          "range_pct": 0.003918996719923284
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-12T22:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-12T23:00:00+00:00",
+        "as_of": "2026-12-13T00:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.036439453640932595,
+        "confidence": 0.5182197268204662,
+        "indicators": {
+          "rsi": 49.509190885623816,
+          "atr_pct": 0.005392140906100933,
+          "ema_fast": 47790.3637234284,
+          "ema_slow": 47622.148829634134,
+          "macd_normalized": -0.09157064746224321,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.14129130913101307,
+            "momentum": -0.09157064746224321,
+            "mean_reversion": 0.024540455718809185
+          },
+          "support_20": 47360.828125,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.6658550549568084,
+          "upper_wick_ratio": 0.009393304517971851,
+          "lower_wick_ratio": 0.3247516405252197,
+          "range_pct": 0.01304173267479871
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-12T23:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T00:00:00+00:00",
+        "as_of": "2026-12-13T01:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.005364931199614859,
+        "confidence": 0.5026824655998074,
+        "indicators": {
+          "rsi": 50.69307601294504,
+          "atr_pct": 0.005499275800060638,
+          "ema_fast": 47779.43096309326,
+          "ema_slow": 47629.345270922364,
+          "macd_normalized": -0.12692695584346744,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.12604472416506418,
+            "momentum": -0.12692695584346744,
+            "mean_reversion": -0.0346538006472521
+          },
+          "support_20": 47360.828125,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.49196815197653304,
+          "upper_wick_ratio": 0.3752444475485403,
+          "lower_wick_ratio": 0.13278740047492665,
+          "range_pct": 0.004688223556031319
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T00:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T01:00:00+00:00",
+        "as_of": "2026-12-13T02:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.03970957950123118,
+        "confidence": 0.5198547897506156,
+        "indicators": {
+          "rsi": 55.49029688996421,
+          "atr_pct": 0.005614012851814802,
+          "ema_fast": 47791.64290627122,
+          "ema_slow": 47646.34255429631,
+          "macd_normalized": -0.11342479960887733,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.1219823761367067,
+            "momentum": -0.11342479960887733,
+            "mean_reversion": -0.2745148444982107
+          },
+          "support_20": 47360.828125,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.5855226618644496,
+          "upper_wick_ratio": 0.2799703788478045,
+          "lower_wick_ratio": 0.13450695928774592,
+          "range_pct": 0.004849632973945578
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T01:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T02:00:00+00:00",
+        "as_of": "2026-12-13T03:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.028561729471602064,
+        "confidence": 0.514280864735801,
+        "indicators": {
+          "rsi": 55.06959666701267,
+          "atr_pct": 0.005465542663402511,
+          "ema_fast": 47812.19003126796,
+          "ema_slow": 47666.99860266767,
+          "macd_normalized": -0.09340832422998775,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.12183811262004518,
+            "momentum": -0.09340832422998775,
+            "mean_reversion": -0.2534798333506334
+          },
+          "support_20": 47360.828125,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.46854243542435425,
+          "upper_wick_ratio": 0.14714022140221403,
+          "lower_wick_ratio": 0.38431734317343175,
+          "range_pct": 0.002650614959787188
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T02:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T03:00:00+00:00",
+        "as_of": "2026-12-13T04:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.0011510860872560695,
+        "confidence": 0.5005755430436281,
+        "indicators": {
+          "rsi": 52.81003837068864,
+          "atr_pct": 0.005300189588817357,
+          "ema_fast": 47831.768367803656,
+          "ema_slow": 47687.18012911379,
+          "macd_normalized": -0.07893419950064737,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.12128059432190419,
+            "momentum": -0.07893419950064737,
+            "mean_reversion": -0.1405019185344319
+          },
+          "support_20": 47360.828125,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.07763849575414476,
+          "upper_wick_ratio": 0.9093366250239427,
+          "lower_wick_ratio": 0.013024879221912445,
+          "range_pct": 0.003828641583103816
+        },
+        "patterns": [
+          {
+            "name": "doji",
+            "directional": false,
+            "requires_confirmation": true
+          },
+          {
+            "name": "shooting_star_requires_reversal_context",
+            "directional": false,
+            "requires_confirmation": true
+          },
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T03:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T04:00:00+00:00",
+        "as_of": "2026-12-13T05:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.022610527225430655,
+        "confidence": 0.5113052636127153,
+        "indicators": {
+          "rsi": 52.427981588111585,
+          "atr_pct": 0.005096197613749451,
+          "ema_fast": 47871.7919842954,
+          "ema_slow": 47717.161000914915,
+          "macd_normalized": -0.032685674024374604,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.12962295336683916,
+            "momentum": -0.032685674024374604,
+            "mean_reversion": -0.12139907940557926
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48241.78125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.664747797395486,
+          "upper_wick_ratio": 0.08684053494331145,
+          "lower_wick_ratio": 0.24841166766120257,
+          "range_pct": 0.004628018673874218
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T04:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T05:00:00+00:00",
+        "as_of": "2026-12-13T06:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.016167476103712428,
+        "confidence": 0.5080837380518562,
+        "indicators": {
+          "rsi": 57.92379826935539,
+          "atr_pct": 0.0055213150120627,
+          "ema_fast": 47955.53312132688,
+          "ema_slow": 47768.934953854594,
+          "macd_normalized": 0.07169334405215325,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.15625064084225038,
+            "momentum": 0.07169334405215325,
+            "mean_reversion": -0.3961899134677694
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.5677431165291441,
+          "upper_wick_ratio": 0.43225688347085583,
+          "lower_wick_ratio": 0.0,
+          "range_pct": 0.011899690540758161
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          },
+          {
+            "name": "breakout_upper_wick_unconfirmed",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T06:00:00+00:00",
+        "as_of": "2026-12-13T07:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.02184402816339248,
+        "confidence": 0.5109220140816962,
+        "indicators": {
+          "rsi": 59.26738512303858,
+          "atr_pct": 0.0054923090092220545,
+          "ema_fast": 48014.60675169967,
+          "ema_slow": 47811.19989728607,
+          "macd_normalized": 0.10839742558595468,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.17017506764154255,
+            "momentum": 0.10839742558595468,
+            "mean_reversion": -0.463369256151929
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.2712604823506468,
+          "upper_wick_ratio": 0.6805694597932783,
+          "lower_wick_ratio": 0.04817005785607489,
+          "range_pct": 0.006215396226963983
+        },
+        "patterns": [
+          {
+            "name": "shooting_star_requires_reversal_context",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T06:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T07:00:00+00:00",
+        "as_of": "2026-12-13T08:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.020519472340748718,
+        "confidence": 0.5102597361703743,
+        "indicators": {
+          "rsi": 67.21760683547772,
+          "atr_pct": 0.005777146258049568,
+          "ema_fast": 48108.982756245874,
+          "ema_slow": 47871.70737035259,
+          "macd_normalized": 0.17839963180658333,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.1982593886260542,
+            "momentum": 0.17839963180658333,
+            "mean_reversion": -0.8608803417738862
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.723143348924956,
+          "upper_wick_ratio": 0.06913150447813445,
+          "lower_wick_ratio": 0.20772514659690955,
+          "range_pct": 0.008260487512793421
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T07:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T08:00:00+00:00",
+        "as_of": "2026-12-13T09:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.006326237915113761,
+        "confidence": 0.5031631189575568,
+        "indicators": {
+          "rsi": 61.9234564582384,
+          "atr_pct": 0.006076763094918985,
+          "ema_fast": 48126.223990861894,
+          "ema_slow": 47897.58465881805,
+          "macd_normalized": 0.11325063699901051,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.1909401767729868,
+            "momentum": 0.11325063699901051,
+            "mean_reversion": -0.5961728229119199
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.9189550151152822,
+          "upper_wick_ratio": 0.004900058656319091,
+          "lower_wick_ratio": 0.07614492622839868,
+          "range_pct": 0.00897680757131728
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T08:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T09:00:00+00:00",
+        "as_of": "2026-12-13T10:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0071108115160172375,
+        "confidence": 0.5035554057580086,
+        "indicators": {
+          "rsi": 59.511860618682384,
+          "atr_pct": 0.0060956177739131135,
+          "ema_fast": 48136.70335284468,
+          "ema_slow": 47919.56652583017,
+          "macd_normalized": 0.0590469505492333,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.1812510778013543,
+            "momentum": 0.0590469505492333,
+            "mean_reversion": -0.4755930309341192
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.17767921205400822,
+          "upper_wick_ratio": 0.4286956710803818,
+          "lower_wick_ratio": 0.39362511686560997,
+          "range_pct": 0.0037278268948692512
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T09:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T10:00:00+00:00",
+        "as_of": "2026-12-13T11:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.05461396982295935,
+        "confidence": 0.5273069849114796,
+        "indicators": {
+          "rsi": 47.57426857396226,
+          "atr_pct": 0.0068940608675846955,
+          "ema_fast": 48064.0290389455,
+          "ema_slow": 47900.659400080105,
+          "macd_normalized": -0.08866860823845456,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.13642370765786893,
+            "momentum": -0.08866860823845456,
+            "mean_reversion": 0.12128657130188714
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.8477742068921628,
+          "upper_wick_ratio": 0.004817513602952875,
+          "lower_wick_ratio": 0.14740827950488433,
+          "range_pct": 0.012877737261870244
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T10:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T11:00:00+00:00",
+        "as_of": "2026-12-13T12:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.04630425696433552,
+        "confidence": 0.5231521284821677,
+        "indicators": {
+          "rsi": 43.66448676653826,
+          "atr_pct": 0.006933240481533412,
+          "ema_fast": 48002.57865795388,
+          "ema_slow": 47883.17363337752,
+          "macd_normalized": -0.17696287760935284,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.09974695953998136,
+            "momentum": -0.17696287760935284,
+            "mean_reversion": 0.31677566167308696
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.005598946682176686,
+          "upper_wick_ratio": 0.624410384895627,
+          "lower_wick_ratio": 0.36999066842219636,
+          "range_pct": 0.006411089597577081
+        },
+        "patterns": [
+          {
+            "name": "doji",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T11:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T12:00:00+00:00",
+        "as_of": "2026-12-13T13:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 44.47484634039029,
+          "atr_pct": 0.006992937960556735,
+          "components": {
+            "trend": 0.0748031049481579,
+            "momentum": -0.21174695409535907,
+            "mean_reversion": 0.27625768298048536
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-13T13:00:00+00:00",
+        "as_of": "2026-12-13T14:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.10210548723299337,
+        "confidence": 0.5510527436164967,
+        "indicators": {
+          "rsi": 55.51814271994655,
+          "atr_pct": 0.006621816613795942,
+          "ema_fast": 47947.02515968888,
+          "ema_slow": 47871.901967718426,
+          "macd_normalized": -0.21477325406260306,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.06277017530751827,
+            "momentum": -0.21477325406260306,
+            "mean_reversion": -0.27590713599732763
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.3221676657529295,
+          "upper_wick_ratio": 0.5103674026769487,
+          "lower_wick_ratio": 0.1674649315701218,
+          "range_pct": 0.008127662845830254
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T13:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T14:00:00+00:00",
+        "as_of": "2026-12-13T15:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.08800514211031986,
+        "confidence": 0.5440025710551599,
+        "indicators": {
+          "rsi": 54.95668586853205,
+          "atr_pct": 0.006644915868847427,
+          "ema_fast": 47947.21539954443,
+          "ema_slow": 47877.558237293946,
+          "macd_normalized": -0.18464720589343736,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.05819608586156377,
+            "momentum": -0.18464720589343736,
+            "mean_reversion": -0.2478342934266024
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.3731159156689389,
+          "upper_wick_ratio": 0.1966090436047891,
+          "lower_wick_ratio": 0.430275040726272,
+          "range_pct": 0.005150978573503096
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T14:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T15:00:00+00:00",
+        "as_of": "2026-12-13T16:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.035969778083698445,
+        "confidence": 0.5179848890418493,
+        "indicators": {
+          "rsi": 49.334500069083035,
+          "atr_pct": 0.006794272726988465,
+          "ema_fast": 47928.92504961452,
+          "ema_slow": 47873.9115631603,
+          "macd_normalized": -0.18088334129139452,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.045965315686933295,
+            "momentum": -0.18088334129139452,
+            "mean_reversion": 0.03327499654584827
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.35872594720251205,
+          "upper_wick_ratio": 0.30798534620206175,
+          "lower_wick_ratio": 0.33328870659542614,
+          "range_pct": 0.0067104419353985105
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T15:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T16:00:00+00:00",
+        "as_of": "2026-12-13T17:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0011777205361554882,
+        "confidence": 0.5005888602680777,
+        "indicators": {
+          "rsi": 43.97952787453068,
+          "atr_pct": 0.007322508128580202,
+          "ema_fast": 47883.56097948152,
+          "ema_slow": 47856.14467279309,
+          "macd_normalized": -0.19811148773160728,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.022915599972277434,
+            "momentum": -0.19811148773160728,
+            "mean_reversion": 0.3010236062734659
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.42916843265236926,
+          "upper_wick_ratio": 0.11128252945664152,
+          "lower_wick_ratio": 0.4595490378909892,
+          "range_pct": 0.009674176967159871
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T16:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T17:00:00+00:00",
+        "as_of": "2026-12-13T18:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.04283249051031732,
+        "confidence": 0.5214162452551586,
+        "indicators": {
+          "rsi": 50.60427006113925,
+          "atr_pct": 0.00762591351895156,
+          "ema_fast": 47897.25772783051,
+          "ema_slow": 47864.77023979104,
+          "macd_normalized": -0.1400200495593424,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.02714939432632235,
+            "momentum": -0.1400200495593424,
+            "mean_reversion": -0.030213503056962666
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.8107870451789665,
+          "upper_wick_ratio": 0.0,
+          "lower_wick_ratio": 0.18921295482103354,
+          "range_pct": 0.008797097105337577
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T17:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T18:00:00+00:00",
+        "as_of": "2026-12-13T19:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0024121993554958032,
+        "confidence": 0.5012060996777479,
+        "indicators": {
+          "rsi": 47.32599471679475,
+          "atr_pct": 0.00770966982620497,
+          "ema_fast": 47905.731899510436,
+          "ema_slow": 47871.25686447052,
+          "macd_normalized": -0.10654502874001247,
+          "volume_ratio": 65.70795616960457,
+          "components": {
+            "trend": 0.028806459072105994,
+            "momentum": -0.10654502874001247,
+            "mean_reversion": 0.13370026416026234
+          },
+          "support_20": 47404.859375,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.10545192674282325,
+          "upper_wick_ratio": 0.49392112286250867,
+          "lower_wick_ratio": 0.4006269503946681,
+          "range_pct": 0.005768993122158485
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T18:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T19:00:00+00:00",
+        "as_of": "2026-12-13T20:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.08371305626509762,
+        "confidence": 0.5418565281325488,
+        "indicators": {
+          "rsi": 39.70273044689171,
+          "atr_pct": 0.00701759415424876,
+          "ema_fast": 47911.55018900883,
+          "ema_slow": 47876.61196879689,
+          "macd_normalized": -0.09255782287197614,
+          "volume_ratio": 3.0343020485945686,
+          "components": {
+            "trend": 0.02919021942045852,
+            "momentum": -0.09255782287197614,
+            "mean_reversion": 0.5148634776554146
+          },
+          "support_20": 47422.2890625,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.16202478026051043,
+          "upper_wick_ratio": 0.2105616153058703,
+          "lower_wick_ratio": 0.6274136044336193,
+          "range_pct": 0.002308134346471424
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T19:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T20:00:00+00:00",
+        "as_of": "2026-12-13T21:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0774432181874499,
+        "confidence": 0.5387216090937249,
+        "indicators": {
+          "rsi": 40.70224856366975,
+          "atr_pct": 0.006830704126309531,
+          "ema_fast": 47913.357972430545,
+          "ema_slow": 47880.07039761219,
+          "macd_normalized": -0.08013829613719153,
+          "volume_ratio": 5.090239022849321,
+          "components": {
+            "trend": 0.027809127715920923,
+            "momentum": -0.08013829613719153,
+            "mean_reversion": 0.4648875718165126
+          },
+          "support_20": 47422.2890625,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.1464587189094028,
+          "upper_wick_ratio": 0.4074843136369792,
+          "lower_wick_ratio": 0.446056967453618,
+          "range_pct": 0.003611402171356982
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T20:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T21:00:00+00:00",
+        "as_of": "2026-12-13T22:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "buy",
+        "status": "good",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.17086437822308942,
+        "confidence": 0.5854321891115447,
+        "indicators": {
+          "rsi": 31.065748585643163,
+          "atr_pct": 0.006555976353519842,
+          "ema_fast": 47906.575135325846,
+          "ema_slow": 47879.27032857161,
+          "macd_normalized": -0.08212359229111205,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.022811380847578278,
+            "momentum": -0.08212359229111205,
+            "mean_reversion": 0.9467125707178419
+          },
+          "support_20": 47422.2890625,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.222686062121853,
+          "upper_wick_ratio": 0.31632859481030584,
+          "lower_wick_ratio": 0.46098534306784117,
+          "range_pct": 0.004437296794582054
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "confluência compradora"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T21:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T22:00:00+00:00",
+        "as_of": "2026-12-13T23:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.09775344055447852,
+        "confidence": 0.5488767202772392,
+        "indicators": {
+          "rsi": 37.676379352739794,
+          "atr_pct": 0.006398980346033954,
+          "ema_fast": 47892.3081673911,
+          "ema_slow": 47874.42363079479,
+          "macd_normalized": -0.09202016875728457,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": 0.014942873659835598,
+            "momentum": -0.09202016875728457,
+            "mean_reversion": 0.6161810323630104
+          },
+          "support_20": 47422.2890625,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.17960532549985786,
+          "upper_wick_ratio": 0.17190609305410784,
+          "lower_wick_ratio": 0.6484885814460343,
+          "range_pct": 0.006897192341750554
+        },
+        "patterns": [
+          {
+            "name": "hammer_requires_reversal_context",
+            "directional": false,
+            "requires_confirmation": true
+          },
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T22:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-13T23:00:00+00:00",
+        "as_of": "2026-12-14T00:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.11589698879378404,
+        "confidence": 0.557948494396892,
+        "indicators": {
+          "rsi": 33.27153108799094,
+          "atr_pct": 0.006798252328619374,
+          "ema_fast": 47842.47590125401,
+          "ema_slow": 47851.75509952599,
+          "macd_normalized": -0.13684920243958854,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": -0.007756621049890278,
+            "momentum": -0.13684920243958854,
+            "mean_reversion": 0.8364234456004531
+          },
+          "support_20": 47422.2890625,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.5800486932143055,
+          "upper_wick_ratio": 0.41393843259494256,
+          "lower_wick_ratio": 0.006012874190751978,
+          "range_pct": 0.00890444762517132
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-13T23:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T00:00:00+00:00",
+        "as_of": "2026-12-14T01:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.0675673439645356,
+        "confidence": 0.5337836719822678,
+        "indicators": {
+          "rsi": 50.99092617020427,
+          "atr_pct": 0.006518634355082735,
+          "ema_fast": 47819.53670009955,
+          "ema_slow": 47840.02295930359,
+          "macd_normalized": -0.14271441511801106,
+          "volume_ratio": 19.280253685293108,
+          "components": {
+            "trend": -0.017128971047086772,
+            "momentum": -0.14271441511801106,
+            "mean_reversion": -0.049546308510213424
+          },
+          "support_20": 47422.2890625,
+          "resistance_20": 48665.1484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.26159320578104595,
+          "upper_wick_ratio": 0.6632602084191521,
+          "lower_wick_ratio": 0.07514658579980192,
+          "range_pct": 0.009344934023932014
+        },
+        "patterns": [
+          {
+            "name": "shooting_star_requires_reversal_context",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T00:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T01:00:00+00:00",
+        "as_of": "2026-12-14T02:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 36.89720426622839,
+          "atr_pct": 0.007063462984707702,
+          "components": {
+            "trend": -0.06165610516044584,
+            "momentum": -0.23438798716456058,
+            "mean_reversion": 0.6551397866885804
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T02:00:00+00:00",
+        "as_of": "2026-12-14T03:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.06844784665842871,
+        "confidence": 0.5342239233292143,
+        "indicators": {
+          "rsi": 48.203725079446514,
+          "atr_pct": 0.007761976507844329,
+          "ema_fast": 47704.2453037695,
+          "ema_slow": 47777.53847290772,
+          "macd_normalized": -0.1679933777406659,
+          "volume_ratio": 58.43071381794368,
+          "components": {
+            "trend": -0.061362030343845575,
+            "momentum": -0.1679933777406659,
+            "mean_reversion": 0.08981374602767431
+          },
+          "support_20": 47107.2109375,
+          "resistance_20": 48655.8203125
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.6610906032428391,
+          "upper_wick_ratio": 0.27822168226822214,
+          "lower_wick_ratio": 0.060687714488938733,
+          "range_pct": 0.015789607005536024
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T02:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T03:00:00+00:00",
+        "as_of": "2026-12-14T04:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.0015199900063709165,
+        "confidence": 0.5007599950031855,
+        "indicators": {
+          "rsi": 39.907535396148084,
+          "atr_pct": 0.007841744513243779,
+          "ema_fast": 47646.161290689575,
+          "ema_slow": 47744.142968347966,
+          "macd_normalized": -0.1871560098340959,
+          "volume_ratio": 10.209581510153708,
+          "components": {
+            "trend": -0.0820889613399034,
+            "momentum": -0.1871560098340959,
+            "mean_reversion": 0.5046232301925958
+          },
+          "support_20": 47107.2109375,
+          "resistance_20": 48620.9609375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.814051094890511,
+          "upper_wick_ratio": 0.0,
+          "lower_wick_ratio": 0.18594890510948905,
+          "range_pct": 0.008593854139712859
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T03:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T04:00:00+00:00",
+        "as_of": "2026-12-14T05:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.01387459137740725,
+        "confidence": 0.5069372956887036,
+        "indicators": {
+          "rsi": 37.04357329040738,
+          "atr_pct": 0.007860608822028872,
+          "ema_fast": 47587.19056327579,
+          "ema_slow": 47708.49175084827,
+          "macd_normalized": -0.19978225744035735,
+          "volume_ratio": 6.114015732326066,
+          "components": {
+            "trend": -0.10170196803198639,
+            "momentum": -0.19978225744035735,
+            "mean_reversion": 0.6478213354796309
+          },
+          "support_20": 47107.2109375,
+          "resistance_20": 48303.28125
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.22502630438819088,
+          "upper_wick_ratio": 0.28758432877390605,
+          "lower_wick_ratio": 0.48738936683790307,
+          "range_pct": 0.005341470449918962
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T04:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T05:00:00+00:00",
+        "as_of": "2026-12-14T06:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.03323059702275598,
+        "confidence": 0.516615298511378,
+        "indicators": {
+          "rsi": 42.676489212636184,
+          "atr_pct": 0.007695945486252323,
+          "ema_fast": 47563.54285642567,
+          "ema_slow": 47688.120550077685,
+          "macd_normalized": -0.1698386966405562,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": -0.10449369127155439,
+            "momentum": -0.1698386966405562,
+            "mean_reversion": 0.3661755393681908
+          },
+          "support_20": 47107.2109375,
+          "resistance_20": 48187.6484375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.7974634179425878,
+          "upper_wick_ratio": 0.06146463875748173,
+          "lower_wick_ratio": 0.14107194329993047,
+          "range_pct": 0.004856883871335936
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T05:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T06:00:00+00:00",
+        "as_of": "2026-12-14T07:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.05930488469965174,
+        "confidence": 0.5296524423498259,
+        "indicators": {
+          "rsi": 46.15913895470296,
+          "atr_pct": 0.0073106379075523675,
+          "ema_fast": 47544.736383321724,
+          "ema_slow": 47669.8376093923,
+          "macd_normalized": -0.14421604325374573,
+          "volume_ratio": 2.2041711856589004,
+          "components": {
+            "trend": -0.10497306669735806,
+            "momentum": -0.14421604325374573,
+            "mean_reversion": 0.19204305226485197
+          },
+          "support_20": 47107.2109375,
+          "resistance_20": 48118.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.04383733292831106,
+          "upper_wick_ratio": 0.8737849331713244,
+          "lower_wick_ratio": 0.08237773390036451,
+          "range_pct": 0.0043369384188832695
+        },
+        "patterns": [
+          {
+            "name": "doji",
+            "directional": false,
+            "requires_confirmation": true
+          },
+          {
+            "name": "shooting_star_requires_reversal_context",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T06:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T07:00:00+00:00",
+        "as_of": "2026-12-14T08:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0450048321321139,
+        "confidence": 0.522502416066057,
+        "indicators": {
+          "rsi": 35.47737589072129,
+          "atr_pct": 0.007248717831832653,
+          "ema_fast": 47507.31059357992,
+          "ema_slow": 47642.551027199144,
+          "macd_normalized": -0.14035926977152488,
+          "volume_ratio": 1.4392709774736028,
+          "components": {
+            "trend": -0.11354592120142115,
+            "momentum": -0.14035926977152488,
+            "mean_reversion": 0.7261312054639355
+          },
+          "support_20": 47107.2109375,
+          "resistance_20": 48118.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.37840342579573055,
+          "upper_wick_ratio": 0.333216157484341,
+          "lower_wick_ratio": 0.2883804167199284,
+          "range_pct": 0.007752468045720039
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T07:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T08:00:00+00:00",
+        "as_of": "2026-12-14T09:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.06000921730159833,
+        "confidence": 0.5300046086507991,
+        "indicators": {
+          "rsi": 31.720747860760895,
+          "atr_pct": 0.007695888224709209,
+          "ema_fast": 47430.42867533685,
+          "ema_slow": 47595.51599355135,
+          "macd_normalized": -0.17242698637664874,
+          "volume_ratio": 0.7067998800156903,
+          "components": {
+            "trend": -0.1387419085754793,
+            "momentum": -0.17242698637664874,
+            "mean_reversion": 0.9139626069619553
+          },
+          "support_20": 46830.23046875,
+          "resistance_20": 48118.1484375
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.5612867363071303,
+          "upper_wick_ratio": 0.11095790529955747,
+          "lower_wick_ratio": 0.3277553583933122,
+          "range_pct": 0.011510860117301566
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          },
+          {
+            "name": "breakout_lower_wick_unconfirmed",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T08:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T09:00:00+00:00",
+        "as_of": "2026-12-14T10:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 29.609990870955954,
+          "atr_pct": 0.008025620171528271,
+          "components": {
+            "trend": -0.16995947704300463,
+            "momentum": -0.21138877883855095,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T10:00:00+00:00",
+        "as_of": "2026-12-14T11:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 30.832826628484,
+          "atr_pct": 0.00800652137745561,
+          "components": {
+            "trend": -0.18987125010414996,
+            "momentum": -0.2193218656550639,
+            "mean_reversion": 0.9583586685758
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T11:00:00+00:00",
+        "as_of": "2026-12-14T12:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 31.707924526153704,
+          "atr_pct": 0.0081807048629562,
+          "components": {
+            "trend": -0.2026475637181857,
+            "momentum": -0.20284541116995433,
+            "mean_reversion": 0.9146037736923148
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T12:00:00+00:00",
+        "as_of": "2026-12-14T13:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 31.539020153818498,
+          "atr_pct": 0.007997673171736906,
+          "components": {
+            "trend": -0.21513753752233633,
+            "momentum": -0.1973539340179738,
+            "mean_reversion": 0.9230489923090751
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T13:00:00+00:00",
+        "as_of": "2026-12-14T14:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 36.23540892883392,
+          "atr_pct": 0.007994930291387488,
+          "components": {
+            "trend": -0.21820041324116524,
+            "momentum": -0.16501073196862712,
+            "mean_reversion": 0.6882295535583041
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T14:00:00+00:00",
+        "as_of": "2026-12-14T15:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 30.158621533157046,
+          "atr_pct": 0.007957215255301494,
+          "components": {
+            "trend": -0.23373543956056508,
+            "momentum": -0.1722653770627616,
+            "mean_reversion": 0.9920689233421477
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T15:00:00+00:00",
+        "as_of": "2026-12-14T16:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.10098660562312109,
+        "confidence": 0.5504933028115605,
+        "indicators": {
+          "rsi": 46.578035214409674,
+          "atr_pct": 0.007957980997240308,
+          "ema_fast": 47014.56964999291,
+          "ema_slow": 47275.1070768473,
+          "macd_normalized": -0.10287603365274875,
+          "volume_ratio": 4.670088159014769,
+          "components": {
+            "trend": -0.22044364822347173,
+            "momentum": -0.10287603365274875,
+            "mean_reversion": 0.1710982392795163
+          },
+          "support_20": 46579.76171875,
+          "resistance_20": 48019.171875
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.5467681063919008,
+          "upper_wick_ratio": 0.4532318936080992,
+          "lower_wick_ratio": 0.0,
+          "range_pct": 0.01388400711758098
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-14T15:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-14T16:00:00+00:00",
+        "as_of": "2026-12-14T17:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 30.25683674599614,
+          "atr_pct": 0.007976083445752036,
+          "components": {
+            "trend": -0.21681510576992302,
+            "momentum": -0.0727848997718723,
+            "mean_reversion": 0.9871581627001931
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T17:00:00+00:00",
+        "as_of": "2026-12-14T18:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 30.267235065447238,
+          "atr_pct": 0.007932238195851983,
+          "components": {
+            "trend": -0.23345620161766334,
+            "momentum": -0.10088833357475915,
+            "mean_reversion": 0.9866382467276381
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T18:00:00+00:00",
+        "as_of": "2026-12-14T19:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 36.72268143597935,
+          "atr_pct": 0.008023769973175023,
+          "components": {
+            "trend": -0.23197798684762017,
+            "momentum": -0.075301236893503,
+            "mean_reversion": 0.6638659282010326
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T19:00:00+00:00",
+        "as_of": "2026-12-14T20:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 34.15072569155883,
+          "atr_pct": 0.0079940491608276,
+          "components": {
+            "trend": -0.22240980062878446,
+            "momentum": -0.035881737938556084,
+            "mean_reversion": 0.7924637154220584
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T20:00:00+00:00",
+        "as_of": "2026-12-14T21:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 29.71044168778215,
+          "atr_pct": 0.008267175308147162,
+          "components": {
+            "trend": -0.23256529989521546,
+            "momentum": -0.05226227441517609,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T21:00:00+00:00",
+        "as_of": "2026-12-14T22:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 29.923701504114007,
+          "atr_pct": 0.008311367161869507,
+          "components": {
+            "trend": -0.24629632394394196,
+            "momentum": -0.07456904194189928,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T22:00:00+00:00",
+        "as_of": "2026-12-14T23:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 22.517197502636975,
+          "atr_pct": 0.009801585456037005,
+          "components": {
+            "trend": -0.32794744049166713,
+            "momentum": -0.22291504831590486,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-14T23:00:00+00:00",
+        "as_of": "2026-12-15T00:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 33.64038133430215,
+          "atr_pct": 0.010414978369734042,
+          "components": {
+            "trend": -0.35894734247025717,
+            "momentum": -0.22599347692826718,
+            "mean_reversion": 0.8179809332848926
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T00:00:00+00:00",
+        "as_of": "2026-12-15T01:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 32.62140565668281,
+          "atr_pct": 0.010617861650709602,
+          "components": {
+            "trend": -0.3809531438827962,
+            "momentum": -0.21859501146576435,
+            "mean_reversion": 0.8689297171658594
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T01:00:00+00:00",
+        "as_of": "2026-12-15T02:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 31.112859029400994,
+          "atr_pct": 0.010497701260134417,
+          "components": {
+            "trend": -0.40369609505114923,
+            "momentum": -0.2203988927813971,
+            "mean_reversion": 0.9443570485299503
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T02:00:00+00:00",
+        "as_of": "2026-12-15T03:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 28.96595226356544,
+          "atr_pct": 0.011054538004389932,
+          "components": {
+            "trend": -0.43995540137113487,
+            "momentum": -0.23447094609229058,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T03:00:00+00:00",
+        "as_of": "2026-12-15T04:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 27.253082522814907,
+          "atr_pct": 0.010953670255985875,
+          "components": {
+            "trend": -0.46824899420123245,
+            "momentum": -0.24088692798535066,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T04:00:00+00:00",
+        "as_of": "2026-12-15T05:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 25.843713320012398,
+          "atr_pct": 0.011443459187761455,
+          "components": {
+            "trend": -0.515688442411455,
+            "momentum": -0.2697912317953663,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T05:00:00+00:00",
+        "as_of": "2026-12-15T06:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 17.53418717534187,
+          "atr_pct": 0.011248689962195734,
+          "components": {
+            "trend": -0.568524212957997,
+            "momentum": -0.31581849461461375,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T06:00:00+00:00",
+        "as_of": "2026-12-15T07:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 15.194941682645478,
+          "atr_pct": 0.011481450308506998,
+          "components": {
+            "trend": -0.6563028968551476,
+            "momentum": -0.4085598123207604,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T07:00:00+00:00",
+        "as_of": "2026-12-15T08:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 24.147029540055385,
+          "atr_pct": 0.01196260668844317,
+          "components": {
+            "trend": -0.6877197995577955,
+            "momentum": -0.36174503907879985,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T08:00:00+00:00",
+        "as_of": "2026-12-15T09:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 28.256594448822483,
+          "atr_pct": 0.012928436029907692,
+          "components": {
+            "trend": -0.6735498875585799,
+            "momentum": -0.2403125334076396,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T09:00:00+00:00",
+        "as_of": "2026-12-15T10:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 31.915563672987744,
+          "atr_pct": 0.013054996336907716,
+          "components": {
+            "trend": -0.6300832694007497,
+            "momentum": -0.11969689261907816,
+            "mean_reversion": 0.9042218163506128
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T10:00:00+00:00",
+        "as_of": "2026-12-15T11:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 38.794222272038134,
+          "atr_pct": 0.013186429265236476,
+          "components": {
+            "trend": -0.5607859643770707,
+            "momentum": 0.012580455816492057,
+            "mean_reversion": 0.5602888863980933
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T11:00:00+00:00",
+        "as_of": "2026-12-15T12:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 39.99391361846653,
+          "atr_pct": 0.0130796721523285,
+          "components": {
+            "trend": -0.49837908363419725,
+            "momentum": 0.10669828318017369,
+            "mean_reversion": 0.5003043190766736
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T12:00:00+00:00",
+        "as_of": "2026-12-15T13:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 55.99288062856378,
+          "atr_pct": 0.012036484211271792,
+          "components": {
+            "trend": -0.4069707260036104,
+            "momentum": 0.24266738148674596,
+            "mean_reversion": -0.2996440314281891
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T13:00:00+00:00",
+        "as_of": "2026-12-15T14:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 50.707440108945136,
+          "atr_pct": 0.011403742884645041,
+          "components": {
+            "trend": -0.3352852748033319,
+            "momentum": 0.33044039703715317,
+            "mean_reversion": -0.035372005447256785
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T14:00:00+00:00",
+        "as_of": "2026-12-15T15:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 43.41644997947174,
+          "atr_pct": 0.01259742938158182,
+          "components": {
+            "trend": -0.32756210771115235,
+            "momentum": 0.25621046604603975,
+            "mean_reversion": 0.32917750102641286
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T15:00:00+00:00",
+        "as_of": "2026-12-15T16:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 44.53265248172337,
+          "atr_pct": 0.013235768928327788,
+          "components": {
+            "trend": -0.318882184588305,
+            "momentum": 0.20890650283486953,
+            "mean_reversion": 0.27336737591383165
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T16:00:00+00:00",
+        "as_of": "2026-12-15T17:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.04934593033292886,
+        "confidence": 0.5246729651664644,
+        "indicators": {
+          "rsi": 47.071396837132326,
+          "atr_pct": 0.013115033619525684,
+          "ema_fast": 45152.218755977025,
+          "ema_slow": 45508.616930401375,
+          "macd_normalized": 0.1780972167208323,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": -0.3132577506975487,
+            "momentum": 0.1780972167208323,
+            "mean_reversion": 0.1464301581433837
+          },
+          "support_20": 43633.1796875,
+          "resistance_20": 46503.73828125
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.16298709810310283,
+          "upper_wick_ratio": 0.3551204988483793,
+          "lower_wick_ratio": 0.4818924030485179,
+          "range_pct": 0.009284019761681823
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-15T16:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-15T17:00:00+00:00",
+        "as_of": "2026-12-15T18:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.0624286209234126,
+        "confidence": 0.5312143104617063,
+        "indicators": {
+          "rsi": 48.17235306821547,
+          "atr_pct": 0.013132786771907188,
+          "ema_fast": 45124.855774288255,
+          "ema_slow": 45469.04229824252,
+          "macd_normalized": 0.15871233585677577,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": -0.30278757286917646,
+            "momentum": 0.15871233585677577,
+            "mean_reversion": 0.09138234658922642
+          },
+          "support_20": 43633.1796875,
+          "resistance_20": 46416.05859375
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.04962464351618856,
+          "upper_wick_ratio": 0.42095495722194265,
+          "lower_wick_ratio": 0.5294203992618688,
+          "range_pct": 0.008283886756308022
+        },
+        "patterns": [
+          {
+            "name": "doji",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-15T17:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-15T18:00:00+00:00",
+        "as_of": "2026-12-15T19:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.12541410084034146,
+        "confidence": 0.5627070504201708,
+        "indicators": {
+          "rsi": 56.66755562161997,
+          "atr_pct": 0.013318437201274722,
+          "ema_fast": 45152.03781862852,
+          "ema_slow": 45456.63464751272,
+          "macd_normalized": 0.17678930253415892,
+          "volume_ratio": 1.7014025292717083,
+          "components": {
+            "trend": -0.2680328900246609,
+            "momentum": 0.17678930253415892,
+            "mean_reversion": -0.3333777810809984
+          },
+          "support_20": 43633.1796875,
+          "resistance_20": 46093.21875
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.3813522643039436,
+          "upper_wick_ratio": 0.6186477356960565,
+          "lower_wick_ratio": 0.0,
+          "range_pct": 0.017332727209702622
+        },
+        "patterns": [],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-15T18:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-15T19:00:00+00:00",
+        "as_of": "2026-12-15T20:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "sell",
+        "status": "good",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.15123895055805672,
+        "confidence": 0.5756194752790283,
+        "indicators": {
+          "rsi": 61.76322685289315,
+          "atr_pct": 0.013191841825926797,
+          "ema_fast": 45191.52298595491,
+          "ema_slow": 45453.0832952166,
+          "macd_normalized": 0.19992723539360838,
+          "volume_ratio": 1.0385560783762904,
+          "components": {
+            "trend": -0.2301804764819737,
+            "momentum": 0.19992723539360838,
+            "mean_reversion": -0.5881613426446574
+          },
+          "support_20": 43633.1796875,
+          "resistance_20": 46093.21875
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.2874872744099954,
+          "upper_wick_ratio": 0.7125127255900047,
+          "lower_wick_ratio": 0.0,
+          "range_pct": 0.009294923492155662
+        },
+        "patterns": [
+          {
+            "name": "shooting_star_requires_reversal_context",
+            "directional": false,
+            "requires_confirmation": true
+          },
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "confluência vendedora"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-15T19:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-15T20:00:00+00:00",
+        "as_of": "2026-12-15T21:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 73.75914867504584,
+          "atr_pct": 0.012335225751958242,
+          "components": {
+            "trend": -0.20139165546290805,
+            "momentum": 0.2180597602331747,
+            "mean_reversion": -1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T21:00:00+00:00",
+        "as_of": "2026-12-15T22:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 66.42076628163068,
+          "atr_pct": 0.011737485023443957,
+          "components": {
+            "trend": -0.18892031914695906,
+            "momentum": 0.20555640701733963,
+            "mean_reversion": -0.8210383140815338
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-15T22:00:00+00:00",
+        "as_of": "2026-12-15T23:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.1015289213426035,
+        "confidence": 0.5507644606713018,
+        "indicators": {
+          "rsi": 57.82817241993863,
+          "atr_pct": 0.010971526201674768,
+          "ema_fast": 45181.515653700946,
+          "ema_slow": 45396.04844872322,
+          "macd_normalized": 0.1766207486891835,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": -0.18903213152095866,
+            "momentum": 0.1766207486891835,
+            "mean_reversion": -0.3914086209969316
+          },
+          "support_20": 43633.1796875,
+          "resistance_20": 46093.21875
+        },
+        "candle": {
+          "direction": "bearish",
+          "body_ratio": 0.3617604549596255,
+          "upper_wick_ratio": 0.27083922455776543,
+          "lower_wick_ratio": 0.3674003204826091,
+          "range_pct": 0.011047818427280027
+        },
+        "patterns": [
+          {
+            "name": "bearish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-15T22:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-15T23:00:00+00:00",
+        "as_of": "2026-12-16T00:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 40.629391541707975,
+          "atr_pct": 0.012029107134578394,
+          "components": {
+            "trend": -0.2420145929717421,
+            "momentum": 0.04152068718206103,
+            "mean_reversion": 0.4685304229146013
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T00:00:00+00:00",
+        "as_of": "2026-12-16T01:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 36.47132417070163,
+          "atr_pct": 0.012105292201460031,
+          "components": {
+            "trend": -0.26898836958783257,
+            "momentum": -0.011920968447693994,
+            "mean_reversion": 0.6764337914649186
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T01:00:00+00:00",
+        "as_of": "2026-12-16T02:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 39.06381073593334,
+          "atr_pct": 0.012234680416940834,
+          "components": {
+            "trend": -0.2756386435834912,
+            "momentum": -0.019931005377994367,
+            "mean_reversion": 0.5468094632033331
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T02:00:00+00:00",
+        "as_of": "2026-12-16T03:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 32.94393858398291,
+          "atr_pct": 0.011651343062641206,
+          "components": {
+            "trend": -0.262667130172729,
+            "momentum": 0.00611748663117569,
+            "mean_reversion": 0.8528030708008544
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T03:00:00+00:00",
+        "as_of": "2026-12-16T04:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 33.54841295805171,
+          "atr_pct": 0.011489069652494507,
+          "components": {
+            "trend": -0.25016251953164925,
+            "momentum": 0.027205812530286175,
+            "mean_reversion": 0.8225793520974143
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T04:00:00+00:00",
+        "as_of": "2026-12-16T05:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "neutral",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": -0.0670437861552688,
+        "confidence": 0.5335218930776344,
+        "indicators": {
+          "rsi": 49.460101147187565,
+          "atr_pct": 0.010591824947179472,
+          "ema_fast": 44872.870843119745,
+          "ema_slow": 45122.76223857701,
+          "macd_normalized": 0.07783382547054277,
+          "volume_ratio": 0.0,
+          "components": {
+            "trend": -0.2215213635512958,
+            "momentum": 0.07783382547054277,
+            "mean_reversion": 0.026994942640621744
+          },
+          "support_20": 44078.0390625,
+          "resistance_20": 46093.21875
+        },
+        "candle": {
+          "direction": "bullish",
+          "body_ratio": 0.5679347022465818,
+          "upper_wick_ratio": 0.4320652977534182,
+          "lower_wick_ratio": 0.0,
+          "range_pct": 0.008806896193083405
+        },
+        "patterns": [
+          {
+            "name": "bullish_engulfing",
+            "directional": false,
+            "requires_confirmation": true
+          }
+        ],
+        "reasons": [
+          "contexto de vela; padrões e indicadores não substituem autorização",
+          "sem direção convergente"
+        ],
+        "orders_sent": 0,
+        "rows_used": 250,
+        "observed_at": "2026-12-16T04:00:00+00:00",
+        "data_age_seconds": 0.0
+      },
+      {
+        "candle_open": "2026-12-16T05:00:00+00:00",
+        "as_of": "2026-12-16T06:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 44.45818592787965,
+          "atr_pct": 0.010423708949128271,
+          "components": {
+            "trend": -0.21766161661608496,
+            "momentum": 0.07146206667443955,
+            "mean_reversion": 0.2770907036060176
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T06:00:00+00:00",
+        "as_of": "2026-12-16T07:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 40.21261592158932,
+          "atr_pct": 0.010637277153085514,
+          "components": {
+            "trend": -0.23793681269887124,
+            "momentum": 0.018273115540427393,
+            "mean_reversion": 0.48936920392053407
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T07:00:00+00:00",
+        "as_of": "2026-12-16T08:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 42.78511739681884,
+          "atr_pct": 0.011098880393026093,
+          "components": {
+            "trend": -0.23876004910162063,
+            "momentum": 0.012830846994852915,
+            "mean_reversion": 0.360744130159058
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T08:00:00+00:00",
+        "as_of": "2026-12-16T09:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 33.29183544539001,
+          "atr_pct": 0.010371747539141319,
+          "components": {
+            "trend": -0.25542856360381894,
+            "momentum": -0.02101929339728441,
+            "mean_reversion": 0.8354082277304997
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T09:00:00+00:00",
+        "as_of": "2026-12-16T10:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 26.66201168239013,
+          "atr_pct": 0.011173518348837373,
+          "components": {
+            "trend": -0.3006798944512967,
+            "momentum": -0.09789237280316122,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T10:00:00+00:00",
+        "as_of": "2026-12-16T11:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 26.41731262048347,
+          "atr_pct": 0.01162363778442588,
+          "components": {
+            "trend": -0.3388272520151947,
+            "momentum": -0.1416657516669259,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T11:00:00+00:00",
+        "as_of": "2026-12-16T12:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 32.534311405584475,
+          "atr_pct": 0.011697996056989186,
+          "components": {
+            "trend": -0.3478572105527977,
+            "momentum": -0.12688349529803417,
+            "mean_reversion": 0.8732844297207762
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T12:00:00+00:00",
+        "as_of": "2026-12-16T13:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 36.29115012947089,
+          "atr_pct": 0.011666775552279763,
+          "components": {
+            "trend": -0.34262017127841826,
+            "momentum": -0.09173034127299222,
+            "mean_reversion": 0.6854424935264554
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T13:00:00+00:00",
+        "as_of": "2026-12-16T14:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 42.00481910660789,
+          "atr_pct": 0.011090422336354731,
+          "components": {
+            "trend": -0.3556665078675314,
+            "momentum": -0.10073892009529772,
+            "mean_reversion": 0.3997590446696055
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T14:00:00+00:00",
+        "as_of": "2026-12-16T15:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 34.64300559782171,
+          "atr_pct": 0.011182062537284406,
+          "components": {
+            "trend": -0.38639731659433796,
+            "momentum": -0.13562096159494755,
+            "mean_reversion": 0.7678497201089144
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T15:00:00+00:00",
+        "as_of": "2026-12-16T16:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 26.07093306497285,
+          "atr_pct": 0.01193341989023033,
+          "components": {
+            "trend": -0.45069871434881836,
+            "momentum": -0.21295487360823162,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T16:00:00+00:00",
+        "as_of": "2026-12-16T17:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 22.19435319924445,
+          "atr_pct": 0.011818210774795914,
+          "components": {
+            "trend": -0.4943936636845292,
+            "momentum": -0.24629433246380705,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T17:00:00+00:00",
+        "as_of": "2026-12-16T18:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 21.162996078696494,
+          "atr_pct": 0.012186440213448507,
+          "components": {
+            "trend": -0.5365690409187351,
+            "momentum": -0.26126065148929106,
+            "mean_reversion": 1.0
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T18:00:00+00:00",
+        "as_of": "2026-12-16T19:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 30.34733467420166,
+          "atr_pct": 0.013006119396982813,
+          "components": {
+            "trend": -0.5116002396703889,
+            "momentum": -0.1524661239289722,
+            "mean_reversion": 0.9826332662899169
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T19:00:00+00:00",
+        "as_of": "2026-12-16T20:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 38.655071487537505,
+          "atr_pct": 0.012936879492728414,
+          "components": {
+            "trend": -0.4584329495506756,
+            "momentum": -0.038290739102559465,
+            "mean_reversion": 0.5672464256231248
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T20:00:00+00:00",
+        "as_of": "2026-12-16T21:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 42.707277448380246,
+          "atr_pct": 0.0126915296943329,
+          "components": {
+            "trend": -0.4091894328920809,
+            "momentum": 0.047232653371727266,
+            "mean_reversion": 0.3646361275809877
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-16T21:00:00+00:00",
+        "as_of": "2026-12-16T22:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 43.02767114965066,
+          "atr_pct": 0.012186486979080811,
+          "components": {
+            "trend": -0.3515811362266019,
+            "momentum": 0.1339492858224749,
+            "mean_reversion": 0.3486164425174671
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-17T00:00:00+00:00",
+        "as_of": "2026-12-17T01:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 50.79451209815384,
+          "atr_pct": 0.012718208910557216,
+          "components": {
+            "trend": -0.27657107880424636,
+            "momentum": 0.21884276894179966,
+            "mean_reversion": -0.039725604907691905
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-17T01:00:00+00:00",
+        "as_of": "2026-12-17T02:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 64.46052881626116,
+          "atr_pct": 0.012870211525199135,
+          "components": {
+            "trend": -0.16592442608852398,
+            "momentum": 0.3383918135709407,
+            "mean_reversion": -0.723026440813058
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-17T02:00:00+00:00",
+        "as_of": "2026-12-17T03:00:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 61.99921919363997,
+          "atr_pct": 0.01258850836393147,
+          "components": {
+            "trend": -0.09569537664009253,
+            "momentum": 0.3882035740487464,
+            "mean_reversion": -0.5999609596819987
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      },
+      {
+        "candle_open": "2026-12-17T02:30:00+00:00",
+        "as_of": "2026-12-17T03:30:00+00:00",
+        "schema_version": "b15_candle_analysis_v1",
+        "action": "hold",
+        "status": "contradictory",
+        "execution_authorized": false,
+        "production_eligible": false,
+        "score": 0.0,
+        "confidence": 0.0,
+        "indicators": {
+          "rsi": 59.9424976126408,
+          "atr_pct": 0.011990550077262359,
+          "components": {
+            "trend": -0.038750850228401745,
+            "momentum": 0.41963736758647724,
+            "mean_reversion": -0.49712488063203997
+          }
+        },
+        "candle": {},
+        "patterns": [],
+        "reasons": [
+          "indicadores relevantes contraditórios"
+        ],
+        "orders_sent": 0
+      }
+    ]
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "Candle context is not a trading backtest or edge/PnL evidence",
+    "Yahoo USD proxy is distinct from Binance USDT",
+    "Patterns are non-directional and require backend authorization",
+    "No model promotion, financial order or production execution"
+  ]
+}

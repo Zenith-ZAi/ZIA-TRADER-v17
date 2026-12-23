@@ -1,0 +1,61 @@
+# B19 — SOMENTE SANDBOX. NÃO usar em VPS/staging/produção.
+#
+# O daemon Docker deste Sandbox não cria endpoints em redes bridge (o kernel não
+# tem a tabela `iptables raw`). Este override roda o MESMO conjunto de imagens,
+# flags de hardening, healthchecks e configurações do docker-compose.yml, mas em
+# `network_mode: host`, com portas altas para não colidir com PostgreSQL/Redis
+# do host. Isso valida runtime, entrypoints, capacidades, migrations, TLS,
+# proxy e persistência. NÃO valida isolamento por redes internas nem o
+# namespace de rede por serviço: isso permanece bloqueado até o VPS staging.
+#
+# Uso: docker compose -f docker-compose.yml -f docker-compose.sandbox-hostnet.yml \
+#        --profile proxy up -d
+name: ${DOCKER_COMPOSE_PROJECT_NAME:-zia-trader-sandbox}
+x-hostnet-env: &hostnet-env
+  DATABASE_URL: postgresql+psycopg2://zia:sandbox-local-only@127.0.0.1:15432/zia_trader
+  REDIS_URL: redis://127.0.0.1:16379/0
+services:
+  db:
+    network_mode: host
+    networks: !reset []
+    command: ["postgres", "-p", "15432", "-c", "listen_addresses=127.0.0.1"]
+    ports: !reset []
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 15432 -U zia -d zia_trader"]
+  redis:
+    network_mode: host
+    networks: !reset []
+    command: ["redis-server", "--port", "16379", "--bind", "127.0.0.1", "--appendonly", "yes", "--save", "60", "1"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-h", "127.0.0.1", "-p", "16379", "ping"]
+  db-init:
+    network_mode: host
+    networks: !reset []
+    environment:
+      <<: *hostnet-env
+  api:
+    network_mode: host
+    networks: !reset []
+    environment:
+      <<: *hostnet-env
+      API_HOST: "127.0.0.1"
+  worker:
+    network_mode: host
+    networks: !reset []
+    environment:
+      <<: *hostnet-env
+  nginx:
+    network_mode: host
+    networks: !reset []
+    volumes:
+      - ./deploy/nginx.sandbox-hostnet.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./${TLS_DIR:-deploy/tls}:/etc/nginx/certs:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1:18443/livez"]
+  frontend:
+    network_mode: host
+    networks: !reset []
+    volumes:
+      - ./deploy/frontend-nginx.sandbox-hostnet.conf:/etc/nginx/conf.d/zia-frontend.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/livez"]

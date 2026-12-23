@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
@@ -179,6 +180,12 @@ class ModelRegistryStore:
             candidate = db.query(ModelRegistry).filter(ModelRegistry.version == str(version)).with_for_update().first()
             if candidate is None or candidate.status != "candidate":
                 raise ValueError("apenas um candidato registrado pode ser ativado")
+            qualification_error = self._qualification_error(
+                candidate.metrics_oos_json or {},
+                candidate.training_config_json or {},
+            )
+            if qualification_error:
+                raise ValueError(f"candidato não qualificado para ativação: {qualification_error}")
             if db.bind is not None and db.bind.dialect.name == "postgresql":
                 db.execute(
                     text("SELECT pg_advisory_xact_lock(hashtextextended(:model_name, 0))"),
@@ -197,6 +204,47 @@ class ModelRegistryStore:
             raise
         finally:
             db.close()
+
+    @staticmethod
+    def _qualification_error(metrics: Any, training_config: Any) -> str | None:
+        """Gate de promoção independente da confiança do pipeline de treino.
+
+        O registry não recalcula inferência; exige que o relatório OOS já
+        contenha validação e teste explícitos e que ambos respeitem o threshold
+        registrado. Ausência de métricas é rejeição, nunca promoção implícita.
+        """
+        if not isinstance(metrics, Mapping):
+            return "métricas OOS ausentes"
+        validation = metrics.get("validation")
+        test = metrics.get("test")
+        if not isinstance(validation, Mapping) or not isinstance(test, Mapping):
+            return "validação/teste OOS ausentes"
+        config = training_config if isinstance(training_config, Mapping) else {}
+        try:
+            threshold = float(config.get("min_directional_accuracy", 0.52))
+        except (TypeError, ValueError):
+            return "threshold de acurácia inválido"
+        if not math.isfinite(threshold) or not 0.5 <= threshold <= 1.0:
+            return "threshold de acurácia fora da faixa"
+
+        for split_name, report in (("validation", validation), ("test", test)):
+            try:
+                accuracy = float(
+                    report.get("directional_accuracy", report.get("accuracy"))
+                )
+                net_return = float(report.get("net_return_sum"))
+            except (TypeError, ValueError):
+                return f"{split_name}: acurácia ou retorno ausente"
+            if not math.isfinite(accuracy) or accuracy < threshold:
+                return f"{split_name}: acurácia {accuracy:.4f} < {threshold:.2f}"
+            if not math.isfinite(net_return) or net_return <= 0.0:
+                return f"{split_name}: retorno líquido não positivo"
+            if "mse_better_than_zero" in report and report.get("mse_better_than_zero") is not True:
+                return f"{split_name}: MSE não supera o preditor trivial"
+        overfitting = metrics.get("overfitting")
+        if isinstance(overfitting, Mapping) and overfitting.get("overfit") is True:
+            return "overfitting OOS detectado"
+        return None
 
     def set_status(self, version: str, status: str) -> None:
         if status != "rejected":

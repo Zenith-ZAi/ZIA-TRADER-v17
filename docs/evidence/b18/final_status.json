@@ -1,0 +1,70 @@
+{
+  "phase": "B18",
+  "date_utc": "2026-12-22",
+  "base_commit": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "commit_push_deploy": false,
+  "production": "BLOCKED",
+  "full_suite": {
+    "passed": 925,
+    "failed": 0,
+    "skipped": 8,
+    "deselected": 1,
+    "duration_s": 170.44
+  },
+  "pg_isolated": {
+    "passed": 1,
+    "failed": 0
+  },
+  "focused": {
+    "passed": 144,
+    "failed": 0
+  },
+  "resilience_light": {
+    "passed": 73,
+    "skipped": 1
+  },
+  "restore_integration": {
+    "tables": 55,
+    "rows": 1564,
+    "alembic_version": "b16f4a9c8e21",
+    "nonempty_refused": true,
+    "remote_unapproved_refused": true
+  },
+  "audit": {
+    "lock_runtime_vulns": 0,
+    "image_vulns": 0,
+    "before": {
+      "findings": 86,
+      "packages": 14
+    }
+  },
+  "image": {
+    "backend": "sha256:ea8a7eee2ceca27b775aa04ae73dc432b3408fbe3df06f8310d12fbd00847f04",
+    "user": "nonroot:nonroot"
+  },
+  "container_smoke": {
+    "network": "host",
+    "read_only": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "livez": 200,
+    "readyz": 200,
+    "order_unauth": 401
+  },
+  "compose_config": {
+    "sandbox": 0,
+    "staging": 0,
+    "production": 0
+  },
+  "compose_up": "BLOCKED_SANDBOX_DAEMON_NETWORKING",
+  "blockers": [
+    "Compose up completo indisponível no Sandbox (iptables raw)",
+    "capacidades do container DB não validadas em runtime",
+    "8 testes opt-in com credenciais reais (Testnet/KMS)",
+    "permissão de saque nas credenciais Testnet não comprovada",
+    "VPS/TLS/firewall/soak não validados",
+    "multi-tenant bloqueado (B8)"
+  ],
+  "recommended_next": "B19 — integração do Compose completo no staging VPS antes de qualquer produção"
+}

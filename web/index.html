@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ZIA Trader — Sandbox</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <section id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">ZIA</div>
+      <p class="eyebrow">AMBIENTE DE DESENVOLVIMENTO</p>
+      <h1>ZIA Trader</h1>
+      <p class="muted">Sandbox funcional. Nenhuma ordem Mainnet é enviada.</p>
+      <form id="login-form" novalidate>
+        <label for="username">Usuário</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="login-button" type="submit">Entrar no Sandbox</button>
+        <p id="login-error" class="error" role="alert" hidden></p>
+      </form>
+      <p class="safety-note">LIVE=false · KILL=true · SHADOW=true · NEURAL=false</p>
+    </div>
+  </section>
+
+  <section id="dashboard-view" class="dashboard" hidden>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ZIA TRADER / SANDBOX</p>
+        <h1>Painel operacional</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="user-label" class="user-label">—</span>
+        <button id="refresh-button" class="secondary" type="button">Atualizar</button>
+        <button id="logout-button" class="ghost" type="button">Sair</button>
+      </div>
+    </header>
+
+    <div class="safety-banner" role="note">
+      <strong>Modo seguro:</strong> dados e ordens são simulados ou somente leitura.
+      Nenhuma credencial é armazenada no navegador.
+    </div>
+    <p id="safety-state" class="muted">Aguardando estado autoritativo do backend…</p>
+    <p id="ws-state" class="muted" role="status">Sincronização WebSocket aguardando sessão.</p>
+
+    <main>
+      <section aria-labelledby="overview-title">
+        <h2 id="overview-title">Visão geral</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="card-label">Saldo</span>
+            <strong id="balance">—</strong>
+            <small>USDT equivalente</small>
+          </article>
+          <article class="card">
+            <span class="card-label">PnL diário</span>
+            <strong id="daily-pnl">—</strong>
+            <small>conta default</small>
+          </article>
+          <article class="card">
+            <span class="card-label">Exchange</span>
+            <strong id="exchange-status">—</strong>
+            <small id="exchange-mode">—</small>
+          </article>
+          <article class="card">
+            <span class="card-label">Modelos</span>
+            <strong id="model-status">—</strong>
+            <small>preflight, não promoção de produção</small>
+          </article>
+        </div>
+        <p id="status-error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section aria-labelledby="models-title">
+        <h2 id="models-title">Preflight de modelos</h2>
+        <div class="table-wrap"><table><thead><tr><th>Modelo</th><th>Classe</th><th>Versão</th><th>Resultado backend</th></tr></thead><tbody id="model-body"><tr><td colspan="4" class="empty">Aguardando preflight.</td></tr></tbody></table></div>
+      </section>
+
+      <section aria-labelledby="gates-title">
+        <div class="section-heading"><h2 id="gates-title">Autorização G1–G12</h2><span id="gate-summary" class="pill">Não avaliado</span></div>
+        <p class="muted">Somente resultados do backend. O navegador não modifica Gates, risco ou autorização.</p>
+        <div class="table-wrap"><table><thead><tr><th>Gate</th><th>Resultado</th><th>Estado</th><th>Motivo backend</th></tr></thead><tbody id="gate-body"><tr><td colspan="4" class="empty">Aguardando avaliação autoritativa.</td></tr></tbody></table></div>
+      </section>
+
+      <section aria-labelledby="broker-title">
+        <h2 id="broker-title">Broker virtual e Ledger</h2>
+        <p class="muted">Preços observados do replay são separados de fills e transações financeiras virtuais.</p>
+        <pre id="broker-ledger-output" class="output">Aguardando estado.</pre>
+      </section>
+
+      <section aria-labelledby="positions-title">
+        <div class="section-heading">
+          <h2 id="positions-title">Posições abertas</h2>
+          <span id="positions-count" class="pill">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Símbolo</th><th>Quantidade</th><th>Entrada</th><th>Atual</th><th>PnL</th></tr></thead>
+            <tbody id="positions-body"><tr><td colspan="5" class="empty">Nenhuma posição aberta.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="history-title">
+        <div class="section-heading">
+          <h2 id="history-title">Histórico persistido no banco</h2>
+          <span id="history-count" class="pill">Aguardando catálogo</span>
+        </div>
+        <p class="muted">OHLCV histórico do backend, sem interpolação e sem preços ao vivo. Yahoo USD é referência, não BTCUSDT. Integridade SHA-256 verificada na ingestão, não revalidada nesta leitura.</p>
+        <div class="history-controls">
+          <div><label for="history-dataset">Símbolo · fonte · timeframe</label><select id="history-dataset" disabled><option value="">Sem datasets persistidos</option></select></div>
+          <div><label for="history-limit">Velas por página</label><select id="history-limit"><option>50</option><option selected>100</option><option>200</option></select></div>
+          <button id="history-catalog-button" type="button" class="secondary">Atualizar catálogo</button>
+          <button id="history-load-button" type="button" disabled>Carregar velas</button>
+          <button id="history-older-button" type="button" class="secondary" disabled>Página mais antiga</button>
+        </div>
+        <p id="history-status" class="muted" role="status" aria-live="polite">Entre para consultar os candles autenticados.</p>
+        <p id="history-error" class="error" role="alert" hidden></p>
+        <p id="history-provenance" class="provenance-note"></p>
+        <div id="history-kpis" class="history-kpis">
+          <div><span>Linhas no banco</span><strong id="history-db-rows">—</strong></div>
+          <div><span>Velas fechadas visíveis</span><strong id="history-visible-rows">—</strong></div>
+          <div><span>Lacunas estimadas no intervalo</span><strong id="history-missing">—</strong></div>
+          <div><span>Último fechamento</span><strong id="history-latest-close">—</strong></div>
+        </div>
+        <p id="history-range" class="muted"></p>
+        <figure class="chart-shell">
+          <svg id="history-chart" role="img" aria-label="Velas OHLC históricas fechadas, somente leitura" xmlns="http://www.w3.org/2000/svg"></svg>
+          <figcaption id="chart-caption">Nenhum preço inventado: o gráfico mostra apenas velas retornadas pelo backend.</figcaption>
+        </figure>
+        <details class="history-table">
+          <summary>Últimas 10 velas fechadas e volume nativo</summary>
+          <div class="table-wrap"><table><thead><tr><th>Fechamento UTC</th><th>Abertura</th><th>Máxima</th><th>Mínima</th><th>Fechamento</th><th>Volume (nativo)</th></tr></thead><tbody id="history-body"><tr><td colspan="6" class="empty">Sem velas carregadas.</td></tr></tbody></table></div>
+        </details>
+      </section>
+
+      <section class="grid-two" aria-labelledby="market-title">
+        <div>
+          <div class="section-heading">
+            <h2 id="market-title">Mercado</h2>
+            <div class="inline-form">
+              <label class="sr-only" for="symbol-input">Símbolo</label>
+              <input id="symbol-input" value="BTC/USDT" maxlength="20">
+              <button id="market-button" type="button">Consultar</button>
+            </div>
+          </div>
+          <pre id="market-output" class="output">Informe um símbolo para consultar.</pre>
+        </div>
+        <div>
+          <div class="section-heading">
+            <h2>Análise</h2>
+            <button id="analyze-button" type="button" class="secondary" disabled>Analisar velas visíveis (≥35)</button>
+          </div>
+          <p id="decision-origin" class="muted">Contexto contextual B15 sobre o dataset selecionado; sem execução, PnL ou autorização de ordem.</p>
+          <p id="analysis-error" class="error" role="alert" hidden></p>
+          <div id="analysis-summary" class="analysis-summary" hidden>
+            <div class="history-kpis"><div><span>Contexto</span><strong id="analysis-action">—</strong></div><div><span>Status</span><strong id="analysis-status">—</strong></div><div><span>Força contextual</span><strong id="analysis-confidence">—</strong></div><div><span>Velas usadas</span><strong id="analysis-rows">—</strong></div></div>
+            <p id="analysis-freshness" class="muted"></p>
+            <ul id="analysis-indicators" class="compact-list"></ul>
+            <p id="analysis-patterns" class="muted"></p>
+            <ul id="analysis-reasons" class="compact-list"></ul>
+            <p class="provenance-note">Não é probabilidade de lucro. Janelas com lacunas retornam HOLD sem contexto direcional.</p>
+          </div>
+          <pre id="analysis-output" class="output">A análise é somente leitura e não envia ordens.</pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="order-title">
+        <h2 id="order-title">Ordem manual simulada</h2>
+        <p class="muted">Sujeita a confirmação, risco, kill switch e reconciliação. Nunca envia ordem real.</p>
+        <form id="order-form" class="order-form">
+          <div>
+            <label for="order-symbol">Símbolo</label>
+            <input id="order-symbol" value="BTC/USDT" maxlength="20" required>
+          </div>
+          <div>
+            <label for="order-action">Ação</label>
+            <select id="order-action"><option value="buy">Comprar</option><option value="sell">Vender</option></select>
+          </div>
+          <div>
+            <label for="order-quantity">Quantidade</label>
+            <input id="order-quantity" type="number" min="0.00000001" step="0.00000001" value="0.001" required>
+          </div>
+          <div>
+            <label for="order-price">Preço</label>
+            <input id="order-price" type="number" min="0.01" step="0.01" value="100" required>
+          </div>
+          <button id="order-button" type="submit">Solicitar ordem</button>
+        </form>
+        <div id="confirmation-panel" class="confirmation" hidden>
+          <p><strong>Confirmação necessária.</strong> Revise o resultado antes de aprovar.</p>
+          <p id="confirmation-output" class="muted"></p>
+          <div class="button-row">
+            <button id="confirm-button" type="button">Aprovar</button>
+            <button id="cancel-button" type="button" class="ghost">Cancelar</button>
+          </div>
+        </div>
+        <pre id="order-output" class="output">Nenhuma ordem solicitada.</pre>
+        <div class="button-row"><button id="order-cancel-submit" type="button" class="ghost">Cancelar ordem já aceita</button></div>
+      </section>
+
+      <section aria-labelledby="logs-title">
+        <div class="section-heading">
+          <h2 id="logs-title">Logs recentes</h2>
+          <button id="logs-button" type="button" class="secondary">Atualizar logs</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Horário</th><th>Nível</th><th>Módulo</th><th>Mensagem</th></tr></thead>
+            <tbody id="logs-body"><tr><td colspan="4" class="empty">Sem logs.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>ZIA Trader · Sandbox de engenharia · Sem Mainnet · Sem deploy</footer>
+  </section>
+
+  <script src="/ui/state.js" defer></script>
+  <script src="/ui/app.js" defer></script>
+</body>
+</html>

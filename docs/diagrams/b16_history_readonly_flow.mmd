@@ -1,0 +1,20 @@
+flowchart LR
+  A["Históricos certificados B14/B15<br/>Binance 120 · Yahoo 720<br/>JSONL local"] --> B["SHA-256 antes da escrita<br/>manifesto divergente = rejeitado"]
+  B --> C["MarketCandleDataset v1<br/>provedor · símbolo · unidade · hash<br/>proveniência imutável"]
+  B --> D["MarketCandles<br/>OHLCV + source + asset_class<br/>PK composta sem duplicação"]
+  E["Ingestão local B16<br/>apenas development / SQLite local"] --> B
+  E --> D
+  C --> F["Catálogo autenticado<br/>GET /market/candles/catalog"]
+  D --> G["Página cronológica autenticada<br/>GET /market/candles<br/>somente velas fechadas"]
+  D --> H["Análise B15 somente leitura<br/>GET /market/candles/analysis<br/>lacunas ou frescor insuficiente = HOLD"]
+  F --> I["Frontend nativo em memória<br/>seleção fonte → limpeza → carga"]
+  G --> I
+  H --> I
+  I --> J["SVG de velas + KPIs + proveniência<br/>análise apenas da janela visível ≥35"]
+  I -. "sem ordens, Mainnet, autonomia<br/>ou persistência de token" .-> K["Backend Gates/risco<br/>autorização permanece bloqueada"]
+  classDef safe fill:#142a23,stroke:#6ed8b0,color:#d8fff0;
+  classDef db fill:#17253d,stroke:#83b7ff,color:#e1eeff;
+  classDef gate fill:#34202a,stroke:#ff91ad,color:#ffe4ec;
+  class B,C,D,E db;
+  class I,J safe;
+  class K gate;

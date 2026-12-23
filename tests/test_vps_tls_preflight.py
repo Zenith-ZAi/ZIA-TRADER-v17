@@ -95,8 +95,9 @@ def test_vps_compose_passes_tls_probe_settings_without_mounting_private_key_in_a
     api_volumes = api.get("volumes", [])
     nginx_volumes = compose["services"]["nginx"]["volumes"]
 
-    assert api_environment["REQUIRE_TLS_PROXY"] == "${REQUIRE_TLS_PROXY:-false}"
+    # B18: staging/produção exigem proxy TLS; override explícito continua possível.
+    assert api_environment["REQUIRE_TLS_PROXY"] == "${REQUIRE_TLS_PROXY:-true}"
     assert api_environment["TLS_PREFLIGHT_URL"] == "${TLS_PREFLIGHT_URL:-}"
-    assert api_environment["TLS_PREFLIGHT_CONNECT_HOST"] == "${TLS_PREFLIGHT_CONNECT_HOST:-nginx}"
+    assert api_environment["TLS_PREFLIGHT_CONNECT_HOST"] == "nginx"
     assert all("deploy/tls" not in str(volume) for volume in api_volumes)
-    assert "./deploy/tls:/etc/nginx/certs:ro" in nginx_volumes
+    assert any(volume.endswith(":/etc/nginx/certs:ro") and "TLS_DIR" in volume for volume in nginx_volumes)

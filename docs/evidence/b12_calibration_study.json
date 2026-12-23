@@ -1,0 +1,1863 @@
+{
+  "schema_version": "b12_calibration_study_v1",
+  "status": "COMPLETED_RESEARCH_ONLY",
+  "run_id": "20261214T200534198483Z",
+  "generated_at": "2026-12-14T20:06:31.886503+00:00",
+  "seed": 42,
+  "horizon": 3,
+  "cost_bps": 15.0,
+  "symbols": {
+    "BTCUSDT": {
+      "schema_version": "b12_model_card_v1",
+      "symbol": "BTCUSDT",
+      "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+      "created_at": "2026-12-14T20:06:02.982434+00:00",
+      "artifact_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models/b12_candidates/20261214T200534198483Z/BTCUSDT",
+      "artifact_sha256": "4fdf939ddae13451009aa953d1ac0742d444c1d428a42ae1728ff5efa432b3ce",
+      "calibration_sha256": "2e0aad16de97d13265652d0cbef10c234ce394043baf649579a4985d900d1c54",
+      "dataset": {
+        "provider": "binance",
+        "dataset": "spot_monthly_klines",
+        "base_url": "https://data.binance.vision/data/spot/monthly/klines",
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "path": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+        "manifest_path": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+        "manifest_sha256": "18461be8f1502d51e8c502ff26a04151769ebfa083e5f77ebfc0307b4b81730d",
+        "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+        "file_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+        "rows": 34319,
+        "expected_rows": 34320,
+        "gaps": 1,
+        "coverage": 0.9999708624708624,
+        "first_timestamp": "2022-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-11-30T23:00:00+00:00",
+        "min_coverage": 0.995,
+        "real_market_certified": true,
+        "certification": "binance_public_archive_b1"
+      },
+      "splits": {
+        "train": 20566,
+        "validation": 6854,
+        "test": 6857,
+        "indices": {
+          "train": [
+            0,
+            20566
+          ],
+          "validation": [
+            20569,
+            27423
+          ],
+          "test": [
+            27426,
+            34283
+          ]
+        },
+        "purge_gap_rows": 3,
+        "embargo_rows": 3,
+        "test_used_for_fit": false,
+        "selection_uses": "validation_only"
+      },
+      "calibration": {
+        "selected_method": "isotonic",
+        "selection_rule": "menor Brier na validação; ECE como desempate; teste não participa",
+        "selected_test_delta": {
+          "brier": -0.004852884717963191,
+          "ece": -0.018955138319781767,
+          "f1_macro": -0.024733308922426533
+        },
+        "methods": {
+          "none": {
+            "validation": {
+              "brier_score": 0.610416622239923,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6151462548435078,
+              "brier_skill_uniform": 0.08437506664011563,
+              "brier_skill_climatology": 0.00768863106349893,
+              "reference_priors": [
+                0.41056317478844473,
+                0.14881820834549167,
+                0.44061861686606363
+              ],
+              "ece": 0.030296855462007884,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 562,
+                  "mean_confidence": 0.3776194708468226,
+                  "accuracy": 0.3540925266903915
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4056,
+                  "mean_confidence": 0.45625609236855713,
+                  "accuracy": 0.4317061143984221
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 2009,
+                  "mean_confidence": 0.5362545905073464,
+                  "accuracy": 0.49875559980089595
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 223,
+                  "mean_confidence": 0.6252270929187937,
+                  "accuracy": 0.5426008968609866
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 2,
+                  "mean_confidence": 0.7312502366304398,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 2,
+                  "mean_confidence": 0.8170897752046585,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4486431281003793,
+              "balanced_accuracy": 0.3694864898613394,
+              "f1_macro": 0.36637080632964586,
+              "rows": 6854
+            },
+            "test": {
+              "brier_score": 0.6253724378253777,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.622889368383887,
+              "brier_skill_uniform": 0.06194134326193357,
+              "brier_skill_climatology": -0.003986373130646204,
+              "reference_priors": [
+                0.4105293860288756,
+                0.1627533906956395,
+                0.4267172232754849
+              ],
+              "ece": 0.034750857824171436,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 910,
+                  "mean_confidence": 0.377662540946033,
+                  "accuracy": 0.38571428571428573
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 3966,
+                  "mean_confidence": 0.45192921607469105,
+                  "accuracy": 0.4331820474029249
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 1799,
+                  "mean_confidence": 0.5372233002214978,
+                  "accuracy": 0.46192329071706506
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 172,
+                  "mean_confidence": 0.6245287603382454,
+                  "accuracy": 0.5174418604651163
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 9,
+                  "mean_confidence": 0.7277218329906464,
+                  "accuracy": 0.4444444444444444
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 1,
+                  "mean_confidence": 0.8248869645595551,
+                  "accuracy": 1.0
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.436634096543678,
+              "balanced_accuracy": 0.36688775192697004,
+              "f1_macro": 0.3624864695892685,
+              "rows": 6857
+            }
+          },
+          "temperature": {
+            "validation": {
+              "brier_score": 0.6102460193739181,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6151462548435078,
+              "brier_skill_uniform": 0.08463097093912297,
+              "brier_skill_climatology": 0.007965968143358593,
+              "reference_priors": [
+                0.41056317478844473,
+                0.14881820834549167,
+                0.44061861686606363
+              ],
+              "ece": 0.02712578737703662,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 587,
+                  "mean_confidence": 0.3774822645561565,
+                  "accuracy": 0.36115843270868825
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4159,
+                  "mean_confidence": 0.45529527751326676,
+                  "accuracy": 0.43399855734551573
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 1927,
+                  "mean_confidence": 0.5356235902017535,
+                  "accuracy": 0.497145822522055
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 178,
+                  "mean_confidence": 0.6249798316044722,
+                  "accuracy": 0.5561797752808989
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 1,
+                  "mean_confidence": 0.7507770626137797,
+                  "accuracy": 0.0
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 2,
+                  "mean_confidence": 0.810576401539852,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4486431281003793,
+              "balanced_accuracy": 0.3694864898613394,
+              "f1_macro": 0.36637080632964586,
+              "rows": 6854
+            },
+            "test": {
+              "brier_score": 0.6250636346864495,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.622889368383887,
+              "brier_skill_uniform": 0.0624045479703258,
+              "brier_skill_climatology": -0.0034906139242731893,
+              "reference_priors": [
+                0.4105293860288756,
+                0.1627533906956395,
+                0.4267172232754849
+              ],
+              "ece": 0.032402417212074264,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 959,
+                  "mean_confidence": 0.37771338628227036,
+                  "accuracy": 0.38790406673618355
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4048,
+                  "mean_confidence": 0.45145044155858327,
+                  "accuracy": 0.433300395256917
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 1701,
+                  "mean_confidence": 0.536512760259009,
+                  "accuracy": 0.4673721340388007
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 140,
+                  "mean_confidence": 0.6240557712949232,
+                  "accuracy": 0.4928571428571429
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 8,
+                  "mean_confidence": 0.7225554847054281,
+                  "accuracy": 0.375
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 1,
+                  "mean_confidence": 0.8173322207615603,
+                  "accuracy": 1.0
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.436634096543678,
+              "balanced_accuracy": 0.36688775192697004,
+              "f1_macro": 0.3624864695892685,
+              "rows": 6857
+            }
+          },
+          "isotonic": {
+            "validation": {
+              "brier_score": 0.6029787008328901,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6275854988168206,
+              "brier_skill_uniform": 0.09553194875066495,
+              "brier_skill_climatology": 0.039208678387759766,
+              "reference_priors": [
+                0.40683652630555284,
+                0.17212875619955265,
+                0.42103471749489446
+              ],
+              "ece": 0.005205023560272654,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 380,
+                  "mean_confidence": 0.37703430552964473,
+                  "accuracy": 0.3447368421052632
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5385,
+                  "mean_confidence": 0.45308423743073833,
+                  "accuracy": 0.4501392757660167
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 982,
+                  "mean_confidence": 0.5239140037125471,
+                  "accuracy": 0.5224032586558045
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 91,
+                  "mean_confidence": 0.6223179683478441,
+                  "accuracy": 0.5604395604395604
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 16,
+                  "mean_confidence": 0.7231818718160825,
+                  "accuracy": 0.75
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.45681353953895537,
+              "balanced_accuracy": 0.36574131678963967,
+              "f1_macro": 0.3379491015577731,
+              "rows": 6854
+            },
+            "test": {
+              "brier_score": 0.6205195531074145,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6275854988168206,
+              "brier_skill_uniform": 0.06922067033887835,
+              "brier_skill_climatology": 0.011258937185016915,
+              "reference_priors": [
+                0.40683652630555284,
+                0.17212875619955265,
+                0.42103471749489446
+              ],
+              "ece": 0.01579571950438967,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 615,
+                  "mean_confidence": 0.37720370819085525,
+                  "accuracy": 0.37398373983739835
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5210,
+                  "mean_confidence": 0.44971286198286897,
+                  "accuracy": 0.44049904030710174
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 956,
+                  "mean_confidence": 0.527800349268912,
+                  "accuracy": 0.4811715481171548
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 67,
+                  "mean_confidence": 0.6292099399177601,
+                  "accuracy": 0.44776119402985076
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 9,
+                  "mean_confidence": 0.7325285886563262,
+                  "accuracy": 0.5555555555555556
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.44042584220504594,
+              "balanced_accuracy": 0.36434254671610944,
+              "f1_macro": 0.33775316066684197,
+              "rows": 6857
+            }
+          }
+        }
+      },
+      "validation_metrics": {
+        "probability": {
+          "brier_score": 0.6029787008328901,
+          "baseline_brier_uniform": 0.6666666666666667,
+          "baseline_brier_climatology": 0.6275854988168206,
+          "brier_skill_uniform": 0.09553194875066495,
+          "brier_skill_climatology": 0.039208678387759766,
+          "reference_priors": [
+            0.40683652630555284,
+            0.17212875619955265,
+            0.42103471749489446
+          ],
+          "ece": 0.005205023560272654,
+          "reliability_curve": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 380,
+              "mean_confidence": 0.37703430552964473,
+              "accuracy": 0.3447368421052632
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 5385,
+              "mean_confidence": 0.45308423743073833,
+              "accuracy": 0.4501392757660167
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 982,
+              "mean_confidence": 0.5239140037125471,
+              "accuracy": 0.5224032586558045
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 91,
+              "mean_confidence": 0.6223179683478441,
+              "accuracy": 0.5604395604395604
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 16,
+              "mean_confidence": 0.7231818718160825,
+              "accuracy": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            }
+          ],
+          "accuracy": 0.45681353953895537,
+          "balanced_accuracy": 0.36574131678963967,
+          "f1_macro": 0.3379491015577731,
+          "rows": 6854
+        },
+        "economic": {
+          "rows": 6854,
+          "signal_count": 6709,
+          "coverage": 0.9788444703822585,
+          "net_return_sum": -3.2630647850510863,
+          "mean_net_return": -0.0004760818186534996,
+          "sharpe_proxy": -4.814715918704521,
+          "directional_win_rate": 0.4707109852437025,
+          "cost_assumption_bps": 15.0
+        }
+      },
+      "test_metrics": {
+        "probability": {
+          "brier_score": 0.6205195531074145,
+          "baseline_brier_uniform": 0.6666666666666667,
+          "baseline_brier_climatology": 0.6275854988168206,
+          "brier_skill_uniform": 0.06922067033887835,
+          "brier_skill_climatology": 0.011258937185016915,
+          "reference_priors": [
+            0.40683652630555284,
+            0.17212875619955265,
+            0.42103471749489446
+          ],
+          "ece": 0.01579571950438967,
+          "reliability_curve": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 615,
+              "mean_confidence": 0.37720370819085525,
+              "accuracy": 0.37398373983739835
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 5210,
+              "mean_confidence": 0.44971286198286897,
+              "accuracy": 0.44049904030710174
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 956,
+              "mean_confidence": 0.527800349268912,
+              "accuracy": 0.4811715481171548
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 67,
+              "mean_confidence": 0.6292099399177601,
+              "accuracy": 0.44776119402985076
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 9,
+              "mean_confidence": 0.7325285886563262,
+              "accuracy": 0.5555555555555556
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            }
+          ],
+          "accuracy": 0.44042584220504594,
+          "balanced_accuracy": 0.36434254671610944,
+          "f1_macro": 0.33775316066684197,
+          "rows": 6857
+        },
+        "economic": {
+          "rows": 6857,
+          "signal_count": 6595,
+          "coverage": 0.9617908706431384,
+          "net_return_sum": -5.24993346427009,
+          "mean_net_return": -0.0007656312475237116,
+          "sharpe_proxy": -9.005645361899271,
+          "directional_win_rate": 0.46504927975739196,
+          "cost_assumption_bps": 15.0
+        }
+      },
+      "raw_test_metrics": {
+        "probability": {
+          "brier_score": 0.6253724378253777,
+          "baseline_brier_uniform": 0.6666666666666667,
+          "baseline_brier_climatology": 0.6275854988168206,
+          "brier_skill_uniform": 0.06194134326193357,
+          "brier_skill_climatology": 0.003526309953966744,
+          "reference_priors": [
+            0.40683652630555284,
+            0.17212875619955265,
+            0.42103471749489446
+          ],
+          "ece": 0.034750857824171436,
+          "reliability_curve": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 910,
+              "mean_confidence": 0.377662540946033,
+              "accuracy": 0.38571428571428573
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 3966,
+              "mean_confidence": 0.45192921607469105,
+              "accuracy": 0.4331820474029249
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 1799,
+              "mean_confidence": 0.5372233002214978,
+              "accuracy": 0.46192329071706506
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 172,
+              "mean_confidence": 0.6245287603382454,
+              "accuracy": 0.5174418604651163
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 9,
+              "mean_confidence": 0.7277218329906464,
+              "accuracy": 0.4444444444444444
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 1,
+              "mean_confidence": 0.8248869645595551,
+              "accuracy": 1.0
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            }
+          ],
+          "accuracy": 0.436634096543678,
+          "balanced_accuracy": 0.36688775192697004,
+          "f1_macro": 0.3624864695892685,
+          "rows": 6857
+        },
+        "economic": {
+          "rows": 6857,
+          "signal_count": 6499,
+          "coverage": 0.9477905789703952,
+          "net_return_sum": -6.421366320228905,
+          "mean_net_return": -0.0009364687647993152,
+          "sharpe_proxy": -11.022466312841082,
+          "directional_win_rate": 0.4489921526388675,
+          "cost_assumption_bps": 15.0
+        }
+      },
+      "qualification": {
+        "implementation": "sandbox_research",
+        "sandbox_qualified": false,
+        "production_eligible": false,
+        "production_qualified": false,
+        "reason": "calibração medida em pesquisa; sem soak, load test, VPS, monitoramento operacional ou autorização de produção"
+      },
+      "safety": {
+        "mainnet_used": false,
+        "orders_submitted": 0,
+        "live_trading_enabled": false,
+        "autonomous_trading_enabled": false,
+        "promotion": "none"
+      },
+      "note": "Candidato de pesquisa B12; Brier/ECE medem probabilidade, não lucro. Não promover sem nova qualificação operacional."
+    },
+    "ETHUSDT": {
+      "schema_version": "b12_model_card_v1",
+      "symbol": "ETHUSDT",
+      "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+      "created_at": "2026-12-14T20:06:31.880191+00:00",
+      "artifact_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models/b12_candidates/20261214T200534198483Z/ETHUSDT",
+      "artifact_sha256": "d6e031922c9795dfe00931b5c48dc27e073ea45b8ee5f340da383d72779e06bb",
+      "calibration_sha256": "fc917cfff99b204181f8fe40fb520932fba23733ec96ece6e08f86db4288fea4",
+      "dataset": {
+        "provider": "binance",
+        "dataset": "spot_monthly_klines",
+        "base_url": "https://data.binance.vision/data/spot/monthly/klines",
+        "symbol": "ETHUSDT",
+        "timeframe": "1h",
+        "path": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+        "manifest_path": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+        "manifest_sha256": "18461be8f1502d51e8c502ff26a04151769ebfa083e5f77ebfc0307b4b81730d",
+        "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+        "file_sha256": "be11411a6cae7e8597af867b8c40ab057ee5d6000637e74d070a7ecbe62b20e7",
+        "rows": 34319,
+        "expected_rows": 34320,
+        "gaps": 1,
+        "coverage": 0.9999708624708624,
+        "first_timestamp": "2022-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-11-30T23:00:00+00:00",
+        "min_coverage": 0.995,
+        "real_market_certified": true,
+        "certification": "binance_public_archive_b1"
+      },
+      "splits": {
+        "train": 20566,
+        "validation": 6854,
+        "test": 6857,
+        "indices": {
+          "train": [
+            0,
+            20566
+          ],
+          "validation": [
+            20569,
+            27423
+          ],
+          "test": [
+            27426,
+            34283
+          ]
+        },
+        "purge_gap_rows": 3,
+        "embargo_rows": 3,
+        "test_used_for_fit": false,
+        "selection_uses": "validation_only"
+      },
+      "calibration": {
+        "selected_method": "isotonic",
+        "selection_rule": "menor Brier na validação; ECE como desempate; teste não participa",
+        "selected_test_delta": {
+          "brier": -0.0046631918127455485,
+          "ece": -0.016767824535352638,
+          "f1_macro": -0.0006303852933489673
+        },
+        "methods": {
+          "none": {
+            "validation": {
+              "brier_score": 0.5982272247156022,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5953690074588339,
+              "brier_skill_uniform": 0.10265916292659683,
+              "brier_skill_climatology": -0.004800749150460026,
+              "reference_priors": [
+                0.4368252115552962,
+                0.1154070615698862,
+                0.44776772687481764
+              ],
+              "ece": 0.029064903064044734,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 189,
+                  "mean_confidence": 0.38224700498202485,
+                  "accuracy": 0.32275132275132273
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4268,
+                  "mean_confidence": 0.4603483973087389,
+                  "accuracy": 0.4484536082474227
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 2167,
+                  "mean_confidence": 0.5341517032988895,
+                  "accuracy": 0.4836179049377019
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 213,
+                  "mean_confidence": 0.6295233549758303,
+                  "accuracy": 0.5352112676056338
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 17,
+                  "mean_confidence": 0.7414109580657061,
+                  "accuracy": 0.29411764705882354
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4584184417858185,
+              "balanced_accuracy": 0.34499497528781903,
+              "f1_macro": 0.3232214241642326,
+              "rows": 6854
+            },
+            "test": {
+              "brier_score": 0.5795924056543903,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5763572507464039,
+              "brier_skill_uniform": 0.1306113915184146,
+              "brier_skill_climatology": -0.0056131069814715495,
+              "reference_priors": [
+                0.4459676243255068,
+                0.08823100481260027,
+                0.46580137086189294
+              ],
+              "ece": 0.02876861457202668,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 94,
+                  "mean_confidence": 0.38559846564176237,
+                  "accuracy": 0.3404255319148936
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 3923,
+                  "mean_confidence": 0.4633642200531171,
+                  "accuracy": 0.4738720367066021
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 2544,
+                  "mean_confidence": 0.5353863889217939,
+                  "accuracy": 0.4889937106918239
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 279,
+                  "mean_confidence": 0.6301624485433742,
+                  "accuracy": 0.5232974910394266
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 16,
+                  "mean_confidence": 0.735653480142355,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 1,
+                  "mean_confidence": 0.8107826244831084,
+                  "accuracy": 1.0
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.47980166253463613,
+              "balanced_accuracy": 0.35044978936353915,
+              "f1_macro": 0.33429765515371607,
+              "rows": 6857
+            }
+          },
+          "temperature": {
+            "validation": {
+              "brier_score": 0.5977551851999805,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5953690074588339,
+              "brier_skill_uniform": 0.10336722220002936,
+              "brier_skill_climatology": -0.004007897138165406,
+              "reference_priors": [
+                0.4368252115552962,
+                0.1154070615698862,
+                0.44776772687481764
+              ],
+              "ece": 0.02124775832139577,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 236,
+                  "mean_confidence": 0.3828907386704565,
+                  "accuracy": 0.3474576271186441
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4613,
+                  "mean_confidence": 0.4579926757339832,
+                  "accuracy": 0.4502492954693258
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 1851,
+                  "mean_confidence": 0.5328289211302841,
+                  "accuracy": 0.48730415991356024
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 142,
+                  "mean_confidence": 0.629823793961462,
+                  "accuracy": 0.5422535211267606
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 12,
+                  "mean_confidence": 0.7373663577558859,
+                  "accuracy": 0.3333333333333333
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4584184417858185,
+              "balanced_accuracy": 0.34499497528781903,
+              "f1_macro": 0.3232214241642326,
+              "rows": 6854
+            },
+            "test": {
+              "brier_score": 0.5795677586948845,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.5763572507464039,
+              "brier_skill_uniform": 0.13064836195767326,
+              "brier_skill_climatology": -0.005570343644194509,
+              "reference_priors": [
+                0.4459676243255068,
+                0.08823100481260027,
+                0.46580137086189294
+              ],
+              "ece": 0.026774561557346407,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 115,
+                  "mean_confidence": 0.3852214081192301,
+                  "accuracy": 0.33043478260869563
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 4319,
+                  "mean_confidence": 0.4609430535159545,
+                  "accuracy": 0.4753415142394073
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 2216,
+                  "mean_confidence": 0.5337425260132603,
+                  "accuracy": 0.4887184115523466
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 194,
+                  "mean_confidence": 0.6280626209898957,
+                  "accuracy": 0.5618556701030928
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 13,
+                  "mean_confidence": 0.729859129461196,
+                  "accuracy": 0.5384615384615384
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.47980166253463613,
+              "balanced_accuracy": 0.35044978936353915,
+              "f1_macro": 0.33429765515371607,
+              "rows": 6857
+            }
+          },
+          "isotonic": {
+            "validation": {
+              "brier_score": 0.5914186461097325,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6090478276408486,
+              "brier_skill_uniform": 0.11287203083540132,
+              "brier_skill_climatology": 0.028945479699686194,
+              "reference_priors": [
+                0.42239618788291355,
+                0.13760575707478362,
+                0.4399980550423028
+              ],
+              "ece": 0.005394088311493818,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 93,
+                  "mean_confidence": 0.38542120382568645,
+                  "accuracy": 0.44086021505376344
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5931,
+                  "mean_confidence": 0.45943931630581486,
+                  "accuracy": 0.4554038104872703
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 821,
+                  "mean_confidence": 0.5209166209073974,
+                  "accuracy": 0.5286236297198539
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 7,
+                  "mean_confidence": 0.6179069617900763,
+                  "accuracy": 0.42857142857142855
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 1,
+                  "mean_confidence": 0.7721347365776031,
+                  "accuracy": 1.0
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 1,
+                  "mean_confidence": 0.9999999980000001,
+                  "accuracy": 1.0
+                }
+              ],
+              "accuracy": 0.46410854975196963,
+              "balanced_accuracy": 0.3491737466461107,
+              "f1_macro": 0.3264844320167814,
+              "rows": 6854
+            },
+            "test": {
+              "brier_score": 0.5749292138416447,
+              "baseline_brier_uniform": 0.6666666666666667,
+              "baseline_brier_climatology": 0.6090478276408486,
+              "brier_skill_uniform": 0.13760617923753293,
+              "brier_skill_climatology": 0.05601959690319003,
+              "reference_priors": [
+                0.42239618788291355,
+                0.13760575707478362,
+                0.4399980550423028
+              ],
+              "ece": 0.012000790036674045,
+              "reliability_curve": [
+                {
+                  "lower": 0.0,
+                  "upper": 0.1,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.1,
+                  "upper": 0.2,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.2,
+                  "upper": 0.30000000000000004,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.30000000000000004,
+                  "upper": 0.4,
+                  "count": 32,
+                  "mean_confidence": 0.386960621814563,
+                  "accuracy": 0.25
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "count": 5773,
+                  "mean_confidence": 0.46264066378540986,
+                  "accuracy": 0.4753161267971592
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6000000000000001,
+                  "count": 1047,
+                  "mean_confidence": 0.5215452271285499,
+                  "accuracy": 0.5253104106972302
+                },
+                {
+                  "lower": 0.6000000000000001,
+                  "upper": 0.7000000000000001,
+                  "count": 5,
+                  "mean_confidence": 0.6421835559658355,
+                  "accuracy": 0.8
+                },
+                {
+                  "lower": 0.7000000000000001,
+                  "upper": 0.8,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.8,
+                  "upper": 0.9,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                },
+                {
+                  "lower": 0.9,
+                  "upper": 1.0,
+                  "count": 0,
+                  "mean_confidence": null,
+                  "accuracy": null
+                }
+              ],
+              "accuracy": 0.4821350444800933,
+              "balanced_accuracy": 0.35134808985509264,
+              "f1_macro": 0.3336672698603671,
+              "rows": 6857
+            }
+          }
+        }
+      },
+      "validation_metrics": {
+        "probability": {
+          "brier_score": 0.5914186461097325,
+          "baseline_brier_uniform": 0.6666666666666667,
+          "baseline_brier_climatology": 0.6090478276408486,
+          "brier_skill_uniform": 0.11287203083540132,
+          "brier_skill_climatology": 0.028945479699686194,
+          "reference_priors": [
+            0.42239618788291355,
+            0.13760575707478362,
+            0.4399980550423028
+          ],
+          "ece": 0.005394088311493818,
+          "reliability_curve": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 93,
+              "mean_confidence": 0.38542120382568645,
+              "accuracy": 0.44086021505376344
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 5931,
+              "mean_confidence": 0.45943931630581486,
+              "accuracy": 0.4554038104872703
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 821,
+              "mean_confidence": 0.5209166209073974,
+              "accuracy": 0.5286236297198539
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 7,
+              "mean_confidence": 0.6179069617900763,
+              "accuracy": 0.42857142857142855
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 1,
+              "mean_confidence": 0.7721347365776031,
+              "accuracy": 1.0
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 1,
+              "mean_confidence": 0.9999999980000001,
+              "accuracy": 1.0
+            }
+          ],
+          "accuracy": 0.46410854975196963,
+          "balanced_accuracy": 0.3491737466461107,
+          "f1_macro": 0.3264844320167814,
+          "rows": 6854
+        },
+        "economic": {
+          "rows": 6854,
+          "signal_count": 6854,
+          "coverage": 1.0,
+          "net_return_sum": -7.417759739365752,
+          "mean_net_return": -0.0010822526611271887,
+          "sharpe_proxy": -8.226175401214434,
+          "directional_win_rate": 0.45900204260285965,
+          "cost_assumption_bps": 15.0
+        }
+      },
+      "test_metrics": {
+        "probability": {
+          "brier_score": 0.5749292138416447,
+          "baseline_brier_uniform": 0.6666666666666667,
+          "baseline_brier_climatology": 0.6090478276408486,
+          "brier_skill_uniform": 0.13760617923753293,
+          "brier_skill_climatology": 0.05601959690319003,
+          "reference_priors": [
+            0.42239618788291355,
+            0.13760575707478362,
+            0.4399980550423028
+          ],
+          "ece": 0.012000790036674045,
+          "reliability_curve": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 32,
+              "mean_confidence": 0.386960621814563,
+              "accuracy": 0.25
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 5773,
+              "mean_confidence": 0.46264066378540986,
+              "accuracy": 0.4753161267971592
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 1047,
+              "mean_confidence": 0.5215452271285499,
+              "accuracy": 0.5253104106972302
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 5,
+              "mean_confidence": 0.6421835559658355,
+              "accuracy": 0.8
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            }
+          ],
+          "accuracy": 0.4821350444800933,
+          "balanced_accuracy": 0.35134808985509264,
+          "f1_macro": 0.3336672698603671,
+          "rows": 6857
+        },
+        "economic": {
+          "rows": 6857,
+          "signal_count": 6857,
+          "coverage": 1.0,
+          "net_return_sum": -6.8058050729041115,
+          "mean_net_return": -0.000992533917588466,
+          "sharpe_proxy": -6.914980848156582,
+          "directional_win_rate": 0.4741140440425842,
+          "cost_assumption_bps": 15.0
+        }
+      },
+      "raw_test_metrics": {
+        "probability": {
+          "brier_score": 0.5795924056543903,
+          "baseline_brier_uniform": 0.6666666666666667,
+          "baseline_brier_climatology": 0.6090478276408486,
+          "brier_skill_uniform": 0.1306113915184146,
+          "brier_skill_climatology": 0.048363068793060404,
+          "reference_priors": [
+            0.42239618788291355,
+            0.13760575707478362,
+            0.4399980550423028
+          ],
+          "ece": 0.02876861457202668,
+          "reliability_curve": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.30000000000000004,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            },
+            {
+              "lower": 0.30000000000000004,
+              "upper": 0.4,
+              "count": 94,
+              "mean_confidence": 0.38559846564176237,
+              "accuracy": 0.3404255319148936
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 3923,
+              "mean_confidence": 0.4633642200531171,
+              "accuracy": 0.4738720367066021
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6000000000000001,
+              "count": 2544,
+              "mean_confidence": 0.5353863889217939,
+              "accuracy": 0.4889937106918239
+            },
+            {
+              "lower": 0.6000000000000001,
+              "upper": 0.7000000000000001,
+              "count": 279,
+              "mean_confidence": 0.6301624485433742,
+              "accuracy": 0.5232974910394266
+            },
+            {
+              "lower": 0.7000000000000001,
+              "upper": 0.8,
+              "count": 16,
+              "mean_confidence": 0.735653480142355,
+              "accuracy": 0.5
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 1,
+              "mean_confidence": 0.8107826244831084,
+              "accuracy": 1.0
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_confidence": null,
+              "accuracy": null
+            }
+          ],
+          "accuracy": 0.47980166253463613,
+          "balanced_accuracy": 0.35044978936353915,
+          "f1_macro": 0.33429765515371607,
+          "rows": 6857
+        },
+        "economic": {
+          "rows": 6857,
+          "signal_count": 6855,
+          "coverage": 0.9997083272568178,
+          "net_return_sum": -7.481468483228635,
+          "mean_net_return": -0.0010910702177670461,
+          "sharpe_proxy": -7.602199877110933,
+          "directional_win_rate": 0.47162654996353026,
+          "cost_assumption_bps": 15.0
+        }
+      },
+      "qualification": {
+        "implementation": "sandbox_research",
+        "sandbox_qualified": false,
+        "production_eligible": false,
+        "production_qualified": false,
+        "reason": "calibração medida em pesquisa; sem soak, load test, VPS, monitoramento operacional ou autorização de produção"
+      },
+      "safety": {
+        "mainnet_used": false,
+        "orders_submitted": 0,
+        "live_trading_enabled": false,
+        "autonomous_trading_enabled": false,
+        "promotion": "none"
+      },
+      "note": "Candidato de pesquisa B12; Brier/ECE medem probabilidade, não lucro. Não promover sem nova qualificação operacional."
+    }
+  },
+  "safety": {
+    "production_eligible": false,
+    "mainnet_used": false,
+    "orders_submitted": 0,
+    "models_promoted": 0,
+    "active_runtime_modified": false
+  },
+  "note": "Calibração pós-treino em dados reais B1, sem promoção. Métricas de Brier/ECE não provam edge econômico."
+}

@@ -101,6 +101,8 @@ def test_initial_migration_adopts_legacy_create_all_schema(tmp_path, monkeypatch
             "audit_log",
             "market_candles",
             "equity_ledger_v1",
+            # B16 is fail-closed for a pre-existing provenance table too.
+            "market_candle_datasets_v1",
             # The client-scope revision is deliberately fail-closed for any
             # pre-existing table; remove these create_all-only tables so this
             # fixture continues to represent a legacy schema before c3f1e2a9b7d4.
@@ -108,6 +110,23 @@ def test_initial_migration_adopts_legacy_create_all_schema(tmp_path, monkeypatch
             "principal_v1",
             "tenant_membership_v1",
             "broker_account_v1",
+            # B4 tables are newer than the legacy fixture as well; the B4
+            # revision is fail-closed for pre-existing B4 tables.
+            "position_fill_v1",
+            "position_ledger_v1",
+            "live_execution_arm_v1",
+            "exchange_credential_ciphertext_v1",
+            "exchange_credential_v1",
+            "user_secret_ciphertext_v1",
+            "user_mfa_v1",
+            "password_reset_v1",
+            "auth_audit_event_v1",
+            "auth_login_attempt_v1",
+            "auth_refresh_token_v1",
+            "auth_session_v1",
+            "live_authorization_v1",
+            "execution_control_v1",
+            "app_user_v1",
         ):
             Base.metadata.tables[table_name].drop(connection, checkfirst=True)
         metadata_indexes = {
@@ -147,4 +166,19 @@ def test_initial_migration_upgrade_downgrade_upgrade_postgresql(monkeypatch):
     database_url = os.getenv("TEST_DATABASE_URL")
     if not database_url:
         pytest.skip("TEST_DATABASE_URL não configurada; PostgreSQL validado no serviço de CI")
-    _exercise_migrations(database_url, monkeypatch)
+    # Dedicated database: other PostgreSQL tests (backup, RLS, B4) write fixtures
+    # into zia_test and the downgrade guard legitimately blocks on their rows.
+    from sqlalchemy.engine import make_url
+
+    base = make_url(database_url)
+    dedicated = base.set(database="zia_b4_mig").render_as_string(hide_password=False)
+    admin = create_engine(base.set(database="postgres").render_as_string(hide_password=False), isolation_level="AUTOCOMMIT")
+    try:
+        with admin.connect() as connection:
+            connection.execute(text('DROP DATABASE IF EXISTS "zia_b4_mig" WITH (FORCE)'))
+            connection.execute(text('CREATE DATABASE "zia_b4_mig" OWNER postgres'))
+        _exercise_migrations(dedicated, monkeypatch)
+    finally:
+        with admin.connect() as connection:
+            connection.execute(text('DROP DATABASE IF EXISTS "zia_b4_mig" WITH (FORCE)'))
+        admin.dispose()

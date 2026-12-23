@@ -10,8 +10,10 @@ import pandas as pd
 
 from config.settings import Settings
 from ai.ensemble_model import EnsembleModel
+from ai.refined_features import build_refined_features
 from core.feature_pipeline import FeaturePipeline
 from core.decision_snapshot import build_decision_snapshot, stable_hash
+from core.decision_trace import build_decision_trace
 from core.market_signals import MarketSignal, MarketSignalCache
 from core.pullback_strategy import PullbackSignalCache
 from core.pattern_memory import PatternMemory, build_pattern_signature
@@ -153,6 +155,9 @@ class BacktestEngine:
         trades: List[Dict[str, Any]] = []
         equity_curve: List[float] = [capital]
         quality_counts = {"good": 0, "rejected": 0, "bad_data": 0}
+        decision_distribution = {"BUY": 0, "SELL": 0, "HOLD": 0, "BLOCKED": 0}
+        directional_candidates = 0
+        strategy_signal_counts_by_regime: Dict[str, Dict[str, int]] = {}
         blocked_event_bars = 0
         blocked_event_candidates = 0
         ensemble_rejections = 0
@@ -190,6 +195,13 @@ class BacktestEngine:
                 "trades_executed": 0,
             }
         model_features = self.feature_pipeline.build_features(data).dropna() if ensemble_model and ensemble_model.is_trained else None
+        refined_features = None
+        if bool(getattr(self.settings, "REFINED_DECISION_PERSISTENCE_ENABLED", True)):
+            try:
+                refined_features = build_refined_features(data)
+            except (TypeError, ValueError, OverflowError):
+                # Missing refinements remain explicit data_quality blockers.
+                refined_features = None
 
         start_index = max(35, int(self.settings.BACKTEST_WARMUP_BARS))
         for index in range(start_index, len(data)):
@@ -309,14 +321,66 @@ class BacktestEngine:
                     volatility=signal.volatility,
                     indicators=signal.indicators,
                     reasons=signal.reasons + ["entrada bloqueada por evento econômico"],
-                    pullback=signal.pullback,
-                )
+                        pullback=signal.pullback,
+                    )
             quality_counts[signal.status] = quality_counts.get(signal.status, 0) + 1
+            decision_distribution[signal.action.upper()] = decision_distribution.get(signal.action.upper(), 0) + 1
+            directional_candidates += int(signal.candidate_action in {"buy", "sell"})
+            regime_counts = strategy_signal_counts_by_regime.setdefault(signal.regime, {"evaluated": 0, "buy": 0, "sell": 0, "hold": 0})
+            regime_counts["evaluated"] += 1
+            if signal.action in {"buy", "sell", "hold"}:
+                regime_counts[signal.action] += 1
+            pattern_ok = not (pattern_memory is not None and pattern_memory.enabled)
+            pattern_match_value = {"matched": False, "reason": "memória de padrões não aplicada neste modo"}
+            if pattern_memory is not None and pattern_memory.enabled and signal.action in {"buy", "sell"}:
+                match = pattern_memory.find_match(symbol, build_pattern_signature(data.iloc[: decision_index + 1], signal))
+                pattern_ok = match.matched
+                pattern_match_value = match.to_dict()
             if self.db_manager is not None:
                 model_feature_context = {}
                 if model_features is not None and data.index[decision_index] in model_features.index:
                     model_feature_context = model_features.loc[data.index[decision_index]].to_dict()
+                closed_at = data.index[decision_index]
+                refined = refined_features.at(closed_at) if refined_features else None
+                risk_amount = capital * risk_per_trade
+                sizing_quantity = min(risk_amount / max(price * stop_loss_pct, 1e-9), capital * max_exposure / price)
+                risk_evidence = {"valid": bool(sizing_quantity > 0 and np.isfinite(sizing_quantity)),
+                                 "quantity": float(sizing_quantity), "capital": float(capital),
+                                 "max_risk_per_trade": risk_per_trade, "max_exposure": max_exposure,
+                                 "stop_loss_pct": stop_loss_pct, "take_profit_pct": take_profit_pct,
+                                 "reason": "sizing máximo de capital/exposição estimado; custo executado separadamente"}
+                not_applicable = {"not_applicable": True, "reason": "não aplicável ao backtest determinístico sem notícias/execução live"}
+                gates = {
+                    "data_quality": bool(refined is not None and refined.model_ready),
+                    "model_vote": not_applicable if ensemble_model is None else bool(model_vote["status"] == "ready" and model_vote["action"] == signal.action),
+                    "model_approval": not_applicable,
+                    "strategy_signal": signal.status == "good" and signal.action in {"buy", "sell"},
+                    "pullback": bool(pullback.valid) if pullback is not None else not_applicable,
+                    "pattern_memory": pattern_ok if pattern_memory is not None and pattern_memory.enabled else not_applicable,
+                    "event_guard": not bool(event_status.get("blocked")),
+                    "multi_timeframe": not_applicable,
+                    "news": not_applicable,
+                    "pre_market": not_applicable,
+                    "risk": risk_evidence["valid"],
+                    "trend_alignment": not_applicable,
+                    "microstructure": not_applicable,
+                    "circuit_breaker": not_applicable,
+                }
+                refined_decision = build_decision_trace(
+                    symbol=symbol, timeframe=str(getattr(self.settings, "TIMEFRAME", "1h")),
+                    observed_at=pd.Timestamp(closed_at).to_pydatetime(), mode="backtest",
+                    action=signal.action if signal.action in {"buy", "sell"} else signal.candidate_action,
+                    candidate_action=signal.candidate_action, confidence=signal.confidence,
+                    historical_data=data.iloc[:decision_index + 1].tail(250), refined_features=refined,
+                    market_signal=signal, model_outputs={"vote": model_vote, "model_rejections": ensemble_rejections} if ensemble_model else {"status": "not_applicable"},
+                    strategy_evidence={"price": price, "pullback_signal": signal.pullback, "pattern_match": pattern_match_value,
+                                       "event_guard": event_status, "position": position or {},
+                                       "execution_bar_index": index, "execution_at": pd.Timestamp(data.index[index]).isoformat()},
+                    risk_assessment=risk_evidence, gates=gates, justification=list(signal.reasons),
+                    dataset_sha256=dataset_hash, snapshot_id=stable_hash({"mode": "backtest", "symbol": symbol, "timeframe": getattr(self.settings, "TIMEFRAME", "1h"), "closed_at": pd.Timestamp(closed_at).isoformat(), "dataset": dataset_hash}),
+                )
                 self.db_manager.create_decision_snapshot(build_decision_snapshot(
+                    snapshot_id=refined_decision["snapshot_id"],
                     symbol=symbol,
                     timeframe=str(getattr(self.settings, "TIMEFRAME", "1h")),
                     mode="backtest",
@@ -335,6 +399,7 @@ class BacktestEngine:
                         "execution_at": pd.Timestamp(data.index[index]).isoformat(),
                         "model_rejections": ensemble_rejections,
                         "pattern_rejections": pattern_rejections,
+                        "refined_decision": refined_decision,
                     },
                     observed_at=pd.Timestamp(data.index[decision_index]).to_pydatetime(),
                     dataset_sha256=dataset_hash,
@@ -395,6 +460,8 @@ class BacktestEngine:
                         "breakeven_trigger": entry_price + breakeven_distance if signal.action == "buy" else entry_price - breakeven_distance,
                         "signal_confidence": float(signal.confidence),
                         "signal_score": float(signal.score),
+                        "market_regime": str(signal.regime),
+                        "decision_status": str(signal.status),
                     }
 
             mark_price = self._price(row, "close")
@@ -480,6 +547,13 @@ class BacktestEngine:
             "ensemble_rejections": ensemble_rejections,
             "pattern_memory_enabled": bool(pattern_memory and pattern_memory.enabled),
             "pattern_rejections": pattern_rejections,
+            "evaluation_audit": {"evaluated_decisions": sum(decision_distribution.values()),
+                                 "decision_distribution": decision_distribution,
+                                 "directional_candidates": directional_candidates,
+                                 "strategy_signal_counts_by_regime": strategy_signal_counts_by_regime,
+                                 "risk_gates_evaluated": False, "model_gates_evaluated": bool(ensemble_model),
+                                 "trace_persistence_enabled": self.db_manager is not None,
+                                 "source": "in_memory_causal_backtest_counters"},
             "trade_sharpe_feedback": trade_sharpe_feedback,
             "sharpe_feedback": feedback_engine.snapshot(),
             "trades": trades,

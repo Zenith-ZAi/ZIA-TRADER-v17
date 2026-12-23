@@ -1,0 +1,38 @@
+{
+  "schema": "b16_completion_evidence_v1",
+  "phase": "B16",
+  "timestamp": "2026-12-22T14:03:36Z",
+  "environment": "local_sandbox_development",
+  "full_regression": {
+    "passed": 858,
+    "failed": 0,
+    "skipped": 8,
+    "deselected": 2,
+    "duration_seconds": 151.0,
+    "postgresql_configured": true,
+    "external_opt_in_deselected": 5,
+    "log": "full_suite_final.log"
+  },
+  "postgresql_isolated": {"passed": 1, "failed": 0, "duration_seconds": 5.3, "log": "postgresql_isolated.log"},
+  "browser_acceptance": {
+    "passed": true,
+    "first_page_rows": 100,
+    "older_page_rows": 20,
+    "table_rows": 10,
+    "binance_status": "stale_data",
+    "binance_action": "HOLD",
+    "yahoo_status": "insufficient_coverage",
+    "yahoo_action": "HOLD",
+    "javascript_errors": 0,
+    "failed_http_responses": 0,
+    "orders_sent": 0,
+    "execution_authorized": false
+  },
+  "ingestion": {"datasets": 2, "closed_candles": 840, "binance": 120, "yahoo": 720},
+  "production_ready": false,
+  "real_models_promoted": 0,
+  "live_enabled": false,
+  "mainnet_used": false,
+  "commit_pushed": false,
+  "deployed": false
+}

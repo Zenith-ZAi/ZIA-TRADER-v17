@@ -1,0 +1,297 @@
+{
+  "schema_version": "b17_3_strategy_validation_final_v1",
+  "generated_at": "2026-12-22T15:59:47.385305+00:00",
+  "splits": [
+    {
+      "schema_version": "b17_3_chronological_splits_v1",
+      "symbol": "BTCUSDT",
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "source": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+      "boundaries": {
+        "ratio": [
+          0.6,
+          0.2,
+          0.2
+        ],
+        "gap_bars": 3,
+        "label_horizon": 3,
+        "total_rows": 34319,
+        "splits": {
+          "train": {
+            "rows": 20588,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2024-05-07T20:00:00+00:00",
+            "first_closed_at": "2022-01-01T01:00:00+00:00",
+            "last_closed_at": "2024-05-07T21:00:00+00:00"
+          },
+          "validation": {
+            "rows": 6861,
+            "first_bar": "2024-05-08T00:00:00+00:00",
+            "last_bar": "2025-02-17T20:00:00+00:00",
+            "first_closed_at": "2024-05-08T01:00:00+00:00",
+            "last_closed_at": "2025-02-17T21:00:00+00:00"
+          },
+          "test": {
+            "rows": 6864,
+            "first_bar": "2025-02-18T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "first_closed_at": "2025-02-18T01:00:00+00:00",
+            "last_closed_at": "2025-12-01T00:00:00+00:00"
+          }
+        }
+      },
+      "quality": {
+        "provider": "binance",
+        "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+        "dataset": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+        "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+        "rows": 34319,
+        "gaps": 1,
+        "archive_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+        "hash_algorithm": "canonical_csv_utc_sha256_v1",
+        "coverage": 0.999971,
+        "first_bar": "2022-01-01T00:00:00+00:00",
+        "last_bar": "2025-11-30T23:00:00+00:00",
+        "utc": true,
+        "source": "local_certified_archive",
+        "remote_calls": 0,
+        "split_phase": "before_training_or_parameter_selection",
+        "future_data_used_for_features": false,
+        "splits_are_chronological": true,
+        "test_isolated_from_training_and_validation": true
+      },
+      "split_hashes": {
+        "train": "647b8ff20e7e23cc9a7d57ccff44690534e6b3263ce455d67b5cb04ee689f2e2",
+        "validation": "a706bd2f194c784151c79f4df0d2c9a1c2f35ca246c754b8673158a668a1b9ab",
+        "test": "2479950d42c5b463cd9c56de8c8d8e115f2b86b9e950708b96adc0b97a8b2635"
+      },
+      "weights_updated": false,
+      "production_eligible": false,
+      "limitations": [
+        "Historical split/replay only; no future labels or model weight updates.",
+        "Spread/slippage are explicit simulation parameters, not measured historical books.",
+        "Missing candles remain missing; no synthetic gap fill."
+      ]
+    },
+    {
+      "schema_version": "b17_3_chronological_splits_v1",
+      "symbol": "ETHUSDT",
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "source": "data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+      "boundaries": {
+        "ratio": [
+          0.6,
+          0.2,
+          0.2
+        ],
+        "gap_bars": 3,
+        "label_horizon": 3,
+        "total_rows": 34319,
+        "splits": {
+          "train": {
+            "rows": 20588,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2024-05-07T20:00:00+00:00",
+            "first_closed_at": "2022-01-01T01:00:00+00:00",
+            "last_closed_at": "2024-05-07T21:00:00+00:00"
+          },
+          "validation": {
+            "rows": 6861,
+            "first_bar": "2024-05-08T00:00:00+00:00",
+            "last_bar": "2025-02-17T20:00:00+00:00",
+            "first_closed_at": "2024-05-08T01:00:00+00:00",
+            "last_closed_at": "2025-02-17T21:00:00+00:00"
+          },
+          "test": {
+            "rows": 6864,
+            "first_bar": "2025-02-18T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "first_closed_at": "2025-02-18T01:00:00+00:00",
+            "last_closed_at": "2025-12-01T00:00:00+00:00"
+          }
+        }
+      },
+      "quality": {
+        "provider": "binance",
+        "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+        "dataset": "data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+        "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+        "rows": 34319,
+        "gaps": 1,
+        "archive_sha256": "be11411a6cae7e8597af867b8c40ab057ee5d6000637e74d070a7ecbe62b20e7",
+        "hash_algorithm": "canonical_csv_utc_sha256_v1",
+        "coverage": 0.999971,
+        "first_bar": "2022-01-01T00:00:00+00:00",
+        "last_bar": "2025-11-30T23:00:00+00:00",
+        "utc": true,
+        "source": "local_certified_archive",
+        "remote_calls": 0,
+        "split_phase": "before_training_or_parameter_selection",
+        "future_data_used_for_features": false,
+        "splits_are_chronological": true,
+        "test_isolated_from_training_and_validation": true
+      },
+      "split_hashes": {
+        "train": "084f294dea7903267d8c379db1f39bfae473dc94dfc9e947aa4fba881f6008a2",
+        "validation": "a6d118f3eec5bacb037375a4ae1dbf5c30ee3caed7433204d3d13ee96132a479",
+        "test": "19b0d5de36adfd83695de85633f52ff9dfd811e0d5f8c935d535452ad73d77f2"
+      },
+      "weights_updated": false,
+      "production_eligible": false,
+      "limitations": [
+        "Historical split/replay only; no future labels or model weight updates.",
+        "Spread/slippage are explicit simulation parameters, not measured historical books.",
+        "Missing candles remain missing; no synthetic gap fill."
+      ]
+    }
+  ],
+  "replay_audits": [
+    {
+      "schema_version": "b17_3_real_market_replay_audit_v1",
+      "symbol": "BTCUSDT",
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "splits": {
+        "train": {
+          "result": "PASSED",
+          "quality": {
+            "rows_window": 120,
+            "rows_closed_visible": 120,
+            "feature_valid_rows": 120,
+            "duplicates": 0,
+            "chronological": true,
+            "utc_consistent": true,
+            "gap_count": 0,
+            "gap_open_timestamps": [],
+            "future_data_used": false,
+            "as_of": "2024-05-07T21:00:00+00:00",
+            "last_closed_candle": "2024-05-07T20:00:00+00:00"
+          },
+          "first_closed_at": "2024-05-02T22:00:00+00:00",
+          "last_closed_at": "2024-05-07T21:00:00+00:00",
+          "future_candles_used": false,
+          "spread_status": "unavailable_not_invented"
+        },
+        "validation": {
+          "result": "PASSED",
+          "quality": {
+            "rows_window": 120,
+            "rows_closed_visible": 120,
+            "feature_valid_rows": 120,
+            "duplicates": 0,
+            "chronological": true,
+            "utc_consistent": true,
+            "gap_count": 0,
+            "gap_open_timestamps": [],
+            "future_data_used": false,
+            "as_of": "2025-02-17T21:00:00+00:00",
+            "last_closed_candle": "2025-02-17T20:00:00+00:00"
+          },
+          "first_closed_at": "2025-02-12T22:00:00+00:00",
+          "last_closed_at": "2025-02-17T21:00:00+00:00",
+          "future_candles_used": false,
+          "spread_status": "unavailable_not_invented"
+        },
+        "test": {
+          "result": "PASSED",
+          "quality": {
+            "rows_window": 120,
+            "rows_closed_visible": 120,
+            "feature_valid_rows": 120,
+            "duplicates": 0,
+            "chronological": true,
+            "utc_consistent": true,
+            "gap_count": 0,
+            "gap_open_timestamps": [],
+            "future_data_used": false,
+            "as_of": "2025-12-01T00:00:00+00:00",
+            "last_closed_candle": "2025-11-30T23:00:00+00:00"
+          },
+          "first_closed_at": "2025-11-26T01:00:00+00:00",
+          "last_closed_at": "2025-12-01T00:00:00+00:00",
+          "future_candles_used": false,
+          "spread_status": "unavailable_not_invented"
+        }
+      },
+      "execution_authorized": false,
+      "orders_sent": 0
+    },
+    {
+      "schema_version": "b17_3_real_market_replay_audit_v1",
+      "symbol": "ETHUSDT",
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "splits": {
+        "train": {
+          "result": "PASSED",
+          "quality": {
+            "rows_window": 120,
+            "rows_closed_visible": 120,
+            "feature_valid_rows": 120,
+            "duplicates": 0,
+            "chronological": true,
+            "utc_consistent": true,
+            "gap_count": 0,
+            "gap_open_timestamps": [],
+            "future_data_used": false,
+            "as_of": "2024-05-07T21:00:00+00:00",
+            "last_closed_candle": "2024-05-07T20:00:00+00:00"
+          },
+          "first_closed_at": "2024-05-02T22:00:00+00:00",
+          "last_closed_at": "2024-05-07T21:00:00+00:00",
+          "future_candles_used": false,
+          "spread_status": "unavailable_not_invented"
+        },
+        "validation": {
+          "result": "PASSED",
+          "quality": {
+            "rows_window": 120,
+            "rows_closed_visible": 120,
+            "feature_valid_rows": 120,
+            "duplicates": 0,
+            "chronological": true,
+            "utc_consistent": true,
+            "gap_count": 0,
+            "gap_open_timestamps": [],
+            "future_data_used": false,
+            "as_of": "2025-02-17T21:00:00+00:00",
+            "last_closed_candle": "2025-02-17T20:00:00+00:00"
+          },
+          "first_closed_at": "2025-02-12T22:00:00+00:00",
+          "last_closed_at": "2025-02-17T21:00:00+00:00",
+          "future_candles_used": false,
+          "spread_status": "unavailable_not_invented"
+        },
+        "test": {
+          "result": "PASSED",
+          "quality": {
+            "rows_window": 120,
+            "rows_closed_visible": 120,
+            "feature_valid_rows": 120,
+            "duplicates": 0,
+            "chronological": true,
+            "utc_consistent": true,
+            "gap_count": 0,
+            "gap_open_timestamps": [],
+            "future_data_used": false,
+            "as_of": "2025-12-01T00:00:00+00:00",
+            "last_closed_candle": "2025-11-30T23:00:00+00:00"
+          },
+          "first_closed_at": "2025-11-26T01:00:00+00:00",
+          "last_closed_at": "2025-12-01T00:00:00+00:00",
+          "future_candles_used": false,
+          "spread_status": "unavailable_not_invented"
+        }
+      },
+      "execution_authorized": false,
+      "orders_sent": 0
+    }
+  ],
+  "weights_updated": false,
+  "model_fitting_or_promotion": false,
+  "remote_calls": 0,
+  "production_eligible": false,
+  "limitations": [
+    "Sandbox splits are certified but test data are not used to fit/promote weights.",
+    "A gap count is reported, not gap-filled.",
+    "Spread/slippage are simulated parameters."
+  ]
+}

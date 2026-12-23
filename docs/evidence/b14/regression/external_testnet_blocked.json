@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-12-18T03:44:56.547380+00:00",
+  "code_version": "working_tree",
+  "head": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "dataset_id": null,
+  "model_id": null,
+  "execution_mode": "external_testnet_connectivity_probe_only",
+  "scenario": "four_opt_in_external_testnet_integration_tests",
+  "expected": "Testnet accepted keys and user-data subscription",
+  "actual": {
+    "rest_http_status": 451,
+    "rest_error": "restricted_location",
+    "subscription_state": "failed",
+    "last_error": "InvalidStatus",
+    "passed": 0,
+    "failed": 4,
+    "credentials_included": false
+  },
+  "result": "BLOCKED_EXTERNAL_REGION",
+  "errors": [
+    "Binance Testnet returns HTTP451 to Sandbox",
+    "No authenticated Testnet acceptance or fills verified in this session"
+  ],
+  "limitations": [
+    "No proxy, Mainnet or bypass used",
+    "Public market replay and Binance archived data remain independent"
+  ]
+}

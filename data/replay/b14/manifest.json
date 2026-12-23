@@ -1,0 +1,26 @@
+{
+  "schema_version": "b14_api_replay_dataset_v1",
+  "provider": "YahooFinance",
+  "api_name": "YahooFinance/get_stock_chart",
+  "symbol": "BTC-USD",
+  "engine_symbol": "BTC/USDT",
+  "timeframe": "60m",
+  "quote": "USD_proxy_not_BTCUSDT",
+  "source_url": "https://finance.yahoo.com/quote/BTC-USD/",
+  "rows": 720,
+  "dropped_incomplete_rows": 2,
+  "first": "2026-11-17T02:00:00+00:00",
+  "last": "2026-12-17T02:30:00+00:00",
+  "sha256": "22b5b69c45fee2ca26f40cdc79c2e8e832e8fd187b4eefcd3281d5874bc381e6",
+  "raw_sha256": "93abff47876a69294a82c9020cb9ccc06fb123e2ab83c21c68ed76c2da1fff56",
+  "raw_response_path": "data/replay/b14/btc_usd_60m_api_raw.json",
+  "csv_path": "data/replay/b14/btc_usd_60m_api_raw.csv",
+  "execution_mode": "real_market_replay_only",
+  "certification": "api_observed_snapshot_not_binance_certified",
+  "api_attempts": 2,
+  "limitations": [
+    "USD proxy not BTCUSDT order book",
+    "No quote spread observed",
+    "Historical window retrieved now; not live trading"
+  ]
+}

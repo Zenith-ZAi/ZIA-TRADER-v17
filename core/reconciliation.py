@@ -213,7 +213,7 @@ class OrderReconciler:
                     if status == "success":
                         try:
                             filled = float(result.get("filled_quantity") or result.get("executed_qty") or 0.0)
-                            requested = float(order_data.get("quantity") or 0.0)
+                            requested = float(result.get("quantity") or order_data.get("quantity") or 0.0)
                         except (TypeError, ValueError):
                             filled = requested = 0.0
                         tolerance = max(abs(requested) * 1e-9, 1e-12)
@@ -226,7 +226,7 @@ class OrderReconciler:
                     elif status == "filled":
                         try:
                             filled = float(result.get("filled_quantity") or result.get("executed_qty") or 0.0)
-                            requested = float(order_data.get("quantity") or 0.0)
+                            requested = float(result.get("quantity") or order_data.get("quantity") or 0.0)
                         except (TypeError, ValueError):
                             filled = requested = 0.0
                         tolerance = max(abs(requested) * 1e-9, 1e-12)
@@ -351,23 +351,50 @@ class OrderReconciler:
             local_positions = self.db_manager.get_open_runtime_positions(self.account_id)
             remote_ids = {str(item.get("client_order_id")) for item in remote_orders if item.get("client_order_id")}
             local_ids = {str(item.get("client_order_id")) for item in local_intents if item.get("client_order_id")}
+            # B11: stop/alvo são ordens remotas legítimas, persistidas em
+            # protection_orders. Sem reconhecê-las, o reconciler as trataria
+            # como ordens não rastreadas e bloquearia saídas legítimas.
+            protection_orders = self.db_manager.list_active_protection_orders(self.account_id)
+            protection_ids = {
+                str(item.get("client_order_id"))
+                for item in protection_orders
+                if item.get("client_order_id")
+            }
+            local_ids.update(protection_ids)
             payload = {
                 "open_orders_count": len(remote_orders),
                 "positions_count": len(remote_positions),
                 "remote_orders": remote_orders,
                 "remote_positions": remote_positions,
+                "protection_client_order_ids": sorted(protection_ids),
                 "untracked_remote_client_order_ids": sorted(remote_ids - local_ids),
-                "local_intents_without_remote_order": sorted(local_ids - remote_ids),
+                # Proteções são ordens remotas legítimas, mas não são intents
+                # comuns: nem todo adapter as devolve em get_open_orders. Elas
+                # não podem gerar falso "intent local sem ordem remota".
+                "local_intents_without_remote_order": sorted((local_ids - protection_ids) - remote_ids),
                 "recovered_order_intents": recovered_intents,
                 "order_intents_recovery_pending": sorted(recovery_pending),
                 "unresolved_order_intents": unresolved_intents,
                 "local_positions": [self._position_dict(row) for row in local_positions],
             }
+            manager = getattr(self, "position_manager", None)
+            if manager is not None and callable(getattr(self.db_manager, "get_open_position_ledger", None)):
+                try:
+                    balances = await self._call_optional("get_account_balance", None)
+                    if not isinstance(balances, dict):
+                        payload["ledger_reconciliation"] = {"status": "unverified", "reason": "saldos de exchange indisponíveis"}
+                    else:
+                        payload["ledger_reconciliation"] = manager.reconcile_with_balances(balances)
+                except Exception as exc:
+                    payload["ledger_reconciliation"] = {"status": "unverified", "reason": str(exc)}
+                if payload["ledger_reconciliation"].get("status") != "ok":
+                    payload["ledger_blocking"] = True
             status = "ok" if not (
                 payload["untracked_remote_client_order_ids"]
                 or payload["local_intents_without_remote_order"]
                 or payload["order_intents_recovery_pending"]
                 or payload["unresolved_order_intents"]
+                or payload.get("ledger_blocking")
             ) else "attention"
             if status != "ok":
                 RECONCILIATION_DIVERGENCE.inc()

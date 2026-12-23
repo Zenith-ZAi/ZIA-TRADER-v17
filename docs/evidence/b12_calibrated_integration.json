@@ -1,0 +1,2065 @@
+{
+  "schema_version": "b12_calibrated_integration_v1",
+  "status": "COMPLETED_RESEARCH_ONLY",
+  "generated_at": "2026-12-14T20:09:07.593527+00:00",
+  "source_evidence": "/home/ubuntu/work/ZIA-TRADER-v17/docs/evidence/b12_calibration_study.json",
+  "symbols": {
+    "BTCUSDT": {
+      "symbol": "BTCUSDT",
+      "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+      "calibration_method": "isotonic",
+      "artifact_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models/b12_candidates/20261214T200534198483Z/BTCUSDT",
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "latest_test_bar": {
+        "timestamp": "2025-11-30 20:00:00+00:00",
+        "action": "buy",
+        "confidence": 0.42865305511718127
+      },
+      "max_confidence_test_bar": {
+        "timestamp": "2025-03-02 16:00:00+00:00",
+        "action": "buy",
+        "confidence": 0.7697126933794561,
+        "diagnostic_only": true,
+        "note": "não é regra de trading; usado apenas para exercitar G5 com confiança suficiente"
+      },
+      "scenarios": {
+        "latest_test_bar_low_confidence": {
+          "scenario": "latest_test_bar_low_confidence",
+          "description": "Última barra do teste: calibração reduz confiança e G5 deve bloquear.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "ensemble",
+                "action": "buy",
+                "confidence": 0.42865305511718127,
+                "version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.0,
+              "lstm": 0.0,
+              "ensemble": 1.0
+            },
+            "minimum_available_weight": 0.4,
+            "order": {
+              "symbol": "BTCUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:06.040701+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "hold",
+            "confidence": 0.42865305511718127,
+            "status": "low_confidence_hold",
+            "reason": "confiança abaixo do threshold operacional existente",
+            "scores": {
+              "buy": 0.42865305511718127,
+              "sell": 0.0,
+              "hold": 0.0
+            },
+            "available_weight": 1.0,
+            "minimum_action_confidence": 0.6,
+            "active_models": [
+              "ensemble"
+            ],
+            "model_versions": {
+              "ensemble": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT"
+            },
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": false,
+              "status": "vote_low_confidence_hold",
+              "reason": "confiança abaixo do threshold operacional existente",
+              "details": {
+                "vote": {
+                  "action": "hold",
+                  "confidence": 0.42865305511718127,
+                  "status": "low_confidence_hold",
+                  "reason": "confiança abaixo do threshold operacional existente",
+                  "scores": {
+                    "buy": 0.42865305511718127,
+                    "sell": 0.0,
+                    "hold": 0.0
+                  },
+                  "available_weight": 1.0,
+                  "minimum_action_confidence": 0.6,
+                  "active_models": [
+                    "ensemble"
+                  ],
+                  "model_versions": {
+                    "ensemble": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT"
+                  },
+                  "approved": false,
+                  "production_eligible": false,
+                  "approval": {
+                    "approved": false,
+                    "reason": "candidato B12 de pesquisa; production_eligible=False"
+                  }
+                }
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "BTCUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                "confiança abaixo do threshold operacional existente"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:06.040701+00:00",
+                    "age_seconds": 0.000155
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": false,
+                  "status": "vote_low_confidence_hold",
+                  "reason": "confiança abaixo do threshold operacional existente",
+                  "details": {
+                    "vote": {
+                      "action": "hold",
+                      "confidence": 0.42865305511718127,
+                      "status": "low_confidence_hold",
+                      "reason": "confiança abaixo do threshold operacional existente",
+                      "scores": {
+                        "buy": 0.42865305511718127,
+                        "sell": 0.0,
+                        "hold": 0.0
+                      },
+                      "available_weight": 1.0,
+                      "minimum_action_confidence": 0.6,
+                      "active_models": [
+                        "ensemble"
+                      ],
+                      "model_versions": {
+                        "ensemble": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT"
+                      },
+                      "approved": false,
+                      "production_eligible": false,
+                      "approval": {
+                        "approved": false,
+                        "reason": "candidato B12 de pesquisa; production_eligible=False"
+                      }
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:06.040969+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        },
+        "max_confidence_test_bar": {
+          "scenario": "max_confidence_test_bar",
+          "description": "Barra de maior confiança calibrada no teste: G5 pode aceitar, mas G4 bloqueia por falta de aprovação.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "ensemble",
+                "action": "buy",
+                "confidence": 0.7697126933794561,
+                "version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.0,
+              "lstm": 0.0,
+              "ensemble": 1.0
+            },
+            "minimum_available_weight": 0.4,
+            "order": {
+              "symbol": "BTCUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:06.041138+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "buy",
+            "confidence": 0.7697126933794561,
+            "status": "ready",
+            "reason": "voto ponderado normalizado sobre modelos ativos",
+            "scores": {
+              "buy": 0.7697126933794561,
+              "sell": 0.0,
+              "hold": 0.0
+            },
+            "available_weight": 1.0,
+            "active_models": [
+              "ensemble"
+            ],
+            "model_versions": {
+              "ensemble": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT"
+            },
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": true,
+              "status": "vote_ready",
+              "reason": "votação pronta e coerente",
+              "details": {
+                "action": "buy",
+                "confidence": 0.7697126933794561
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "BTCUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:06.041138+00:00",
+                    "age_seconds": 2.9e-05
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": true,
+                  "status": "vote_ready",
+                  "reason": "votação pronta e coerente",
+                  "details": {
+                    "action": "buy",
+                    "confidence": 0.7697126933794561
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:06.041226+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        },
+        "full_stack_missing_neural": {
+          "scenario": "full_stack_missing_neural",
+          "description": "Apenas o Ensemble calibrado está pronto; cobertura de 40% não pode ser redistribuída.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "ensemble",
+                "action": "buy",
+                "confidence": 0.7697126933794561,
+                "version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.3,
+              "lstm": 0.3,
+              "ensemble": 0.4
+            },
+            "minimum_available_weight": 1.0,
+            "order": {
+              "symbol": "BTCUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:06.041323+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "hold",
+            "confidence": 0.0,
+            "status": "insufficient_model_coverage",
+            "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+            "available_weight": 0.4,
+            "minimum_available_weight": 1.0,
+            "active_models": [
+              "ensemble"
+            ],
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": false,
+              "status": "vote_insufficient_model_coverage",
+              "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+              "details": {
+                "vote": {
+                  "action": "hold",
+                  "confidence": 0.0,
+                  "status": "insufficient_model_coverage",
+                  "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+                  "available_weight": 0.4,
+                  "minimum_available_weight": 1.0,
+                  "active_models": [
+                    "ensemble"
+                  ],
+                  "approved": false,
+                  "production_eligible": false,
+                  "approval": {
+                    "approved": false,
+                    "reason": "candidato B12 de pesquisa; production_eligible=False"
+                  }
+                }
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "BTCUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:06.041323+00:00",
+                    "age_seconds": 2.1e-05
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": false,
+                  "status": "vote_insufficient_model_coverage",
+                  "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+                  "details": {
+                    "vote": {
+                      "action": "hold",
+                      "confidence": 0.0,
+                      "status": "insufficient_model_coverage",
+                      "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+                      "available_weight": 0.4,
+                      "minimum_available_weight": 1.0,
+                      "active_models": [
+                        "ensemble"
+                      ],
+                      "approved": false,
+                      "production_eligible": false,
+                      "approval": {
+                        "approved": false,
+                        "reason": "candidato B12 de pesquisa; production_eligible=False"
+                      }
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:06.041391+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        },
+        "synthetic_disagreement": {
+          "scenario": "synthetic_disagreement",
+          "description": "Ensemble calibrado em HOLD com votos direcionais sintéticos opostos; G5 deve bloquear por desacordo.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "transformer",
+                "action": "buy",
+                "confidence": 0.8,
+                "version": "synthetic-b12-transformer-disagreement",
+                "status": "ready"
+              },
+              {
+                "model": "lstm",
+                "action": "sell",
+                "confidence": 0.8,
+                "version": "synthetic-b12-lstm-disagreement",
+                "status": "ready"
+              },
+              {
+                "model": "ensemble",
+                "action": "hold",
+                "confidence": 0.8,
+                "version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.3,
+              "lstm": 0.3,
+              "ensemble": 0.4
+            },
+            "minimum_available_weight": 1.0,
+            "order": {
+              "symbol": "BTCUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:06.041496+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "hold",
+            "confidence": 0.0,
+            "status": "model_disagreement",
+            "reason": "votos direcionais divergentes; entrada bloqueada",
+            "scores": {
+              "buy": 0.24,
+              "sell": 0.24,
+              "hold": 0.32000000000000006
+            },
+            "available_weight": 1.0,
+            "active_models": [
+              "ensemble",
+              "lstm",
+              "transformer"
+            ],
+            "model_versions": {
+              "transformer": "synthetic-b12-transformer-disagreement",
+              "lstm": "synthetic-b12-lstm-disagreement",
+              "ensemble": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT"
+            },
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": false,
+              "status": "vote_model_disagreement",
+              "reason": "votos direcionais divergentes; entrada bloqueada",
+              "details": {
+                "vote": {
+                  "action": "hold",
+                  "confidence": 0.0,
+                  "status": "model_disagreement",
+                  "reason": "votos direcionais divergentes; entrada bloqueada",
+                  "scores": {
+                    "buy": 0.24,
+                    "sell": 0.24,
+                    "hold": 0.32000000000000006
+                  },
+                  "available_weight": 1.0,
+                  "active_models": [
+                    "ensemble",
+                    "lstm",
+                    "transformer"
+                  ],
+                  "model_versions": {
+                    "transformer": "synthetic-b12-transformer-disagreement",
+                    "lstm": "synthetic-b12-lstm-disagreement",
+                    "ensemble": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT"
+                  },
+                  "approved": false,
+                  "production_eligible": false,
+                  "approval": {
+                    "approved": false,
+                    "reason": "candidato B12 de pesquisa; production_eligible=False"
+                  }
+                }
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "BTCUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                "votos direcionais divergentes; entrada bloqueada"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:06.041496+00:00",
+                    "age_seconds": 1.8e-05
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": false,
+                  "status": "vote_model_disagreement",
+                  "reason": "votos direcionais divergentes; entrada bloqueada",
+                  "details": {
+                    "vote": {
+                      "action": "hold",
+                      "confidence": 0.0,
+                      "status": "model_disagreement",
+                      "reason": "votos direcionais divergentes; entrada bloqueada",
+                      "scores": {
+                        "buy": 0.24,
+                        "sell": 0.24,
+                        "hold": 0.32000000000000006
+                      },
+                      "available_weight": 1.0,
+                      "active_models": [
+                        "ensemble",
+                        "lstm",
+                        "transformer"
+                      ],
+                      "model_versions": {
+                        "transformer": "synthetic-b12-transformer-disagreement",
+                        "lstm": "synthetic-b12-lstm-disagreement",
+                        "ensemble": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT"
+                      },
+                      "approved": false,
+                      "production_eligible": false,
+                      "approval": {
+                        "approved": false,
+                        "reason": "candidato B12 de pesquisa; production_eligible=False"
+                      }
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:06.041558+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        }
+      }
+    },
+    "ETHUSDT": {
+      "symbol": "ETHUSDT",
+      "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+      "calibration_method": "isotonic",
+      "artifact_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models/b12_candidates/20261214T200534198483Z/ETHUSDT",
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "latest_test_bar": {
+        "timestamp": "2025-11-30 20:00:00+00:00",
+        "action": "buy",
+        "confidence": 0.42374192014866474
+      },
+      "max_confidence_test_bar": {
+        "timestamp": "2025-05-11 02:00:00+00:00",
+        "action": "buy",
+        "confidence": 0.6964623374215196,
+        "diagnostic_only": true,
+        "note": "não é regra de trading; usado apenas para exercitar G5 com confiança suficiente"
+      },
+      "scenarios": {
+        "latest_test_bar_low_confidence": {
+          "scenario": "latest_test_bar_low_confidence",
+          "description": "Última barra do teste: calibração reduz confiança e G5 deve bloquear.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "ensemble",
+                "action": "buy",
+                "confidence": 0.42374192014866474,
+                "version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.0,
+              "lstm": 0.0,
+              "ensemble": 1.0
+            },
+            "minimum_available_weight": 0.4,
+            "order": {
+              "symbol": "ETHUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:07.592588+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "hold",
+            "confidence": 0.42374192014866474,
+            "status": "low_confidence_hold",
+            "reason": "confiança abaixo do threshold operacional existente",
+            "scores": {
+              "buy": 0.42374192014866474,
+              "sell": 0.0,
+              "hold": 0.0
+            },
+            "available_weight": 1.0,
+            "minimum_action_confidence": 0.6,
+            "active_models": [
+              "ensemble"
+            ],
+            "model_versions": {
+              "ensemble": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT"
+            },
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": false,
+              "status": "vote_low_confidence_hold",
+              "reason": "confiança abaixo do threshold operacional existente",
+              "details": {
+                "vote": {
+                  "action": "hold",
+                  "confidence": 0.42374192014866474,
+                  "status": "low_confidence_hold",
+                  "reason": "confiança abaixo do threshold operacional existente",
+                  "scores": {
+                    "buy": 0.42374192014866474,
+                    "sell": 0.0,
+                    "hold": 0.0
+                  },
+                  "available_weight": 1.0,
+                  "minimum_action_confidence": 0.6,
+                  "active_models": [
+                    "ensemble"
+                  ],
+                  "model_versions": {
+                    "ensemble": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT"
+                  },
+                  "approved": false,
+                  "production_eligible": false,
+                  "approval": {
+                    "approved": false,
+                    "reason": "candidato B12 de pesquisa; production_eligible=False"
+                  }
+                }
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "ETHUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                "confiança abaixo do threshold operacional existente"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:07.592588+00:00",
+                    "age_seconds": 7.1e-05
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": false,
+                  "status": "vote_low_confidence_hold",
+                  "reason": "confiança abaixo do threshold operacional existente",
+                  "details": {
+                    "vote": {
+                      "action": "hold",
+                      "confidence": 0.42374192014866474,
+                      "status": "low_confidence_hold",
+                      "reason": "confiança abaixo do threshold operacional existente",
+                      "scores": {
+                        "buy": 0.42374192014866474,
+                        "sell": 0.0,
+                        "hold": 0.0
+                      },
+                      "available_weight": 1.0,
+                      "minimum_action_confidence": 0.6,
+                      "active_models": [
+                        "ensemble"
+                      ],
+                      "model_versions": {
+                        "ensemble": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT"
+                      },
+                      "approved": false,
+                      "production_eligible": false,
+                      "approval": {
+                        "approved": false,
+                        "reason": "candidato B12 de pesquisa; production_eligible=False"
+                      }
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:07.592741+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        },
+        "max_confidence_test_bar": {
+          "scenario": "max_confidence_test_bar",
+          "description": "Barra de maior confiança calibrada no teste: G5 pode aceitar, mas G4 bloqueia por falta de aprovação.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "ensemble",
+                "action": "buy",
+                "confidence": 0.6964623374215196,
+                "version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.0,
+              "lstm": 0.0,
+              "ensemble": 1.0
+            },
+            "minimum_available_weight": 0.4,
+            "order": {
+              "symbol": "ETHUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:07.592915+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "buy",
+            "confidence": 0.6964623374215196,
+            "status": "ready",
+            "reason": "voto ponderado normalizado sobre modelos ativos",
+            "scores": {
+              "buy": 0.6964623374215196,
+              "sell": 0.0,
+              "hold": 0.0
+            },
+            "available_weight": 1.0,
+            "active_models": [
+              "ensemble"
+            ],
+            "model_versions": {
+              "ensemble": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT"
+            },
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": true,
+              "status": "vote_ready",
+              "reason": "votação pronta e coerente",
+              "details": {
+                "action": "buy",
+                "confidence": 0.6964623374215196
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "ETHUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:07.592915+00:00",
+                    "age_seconds": 2.3e-05
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": true,
+                  "status": "vote_ready",
+                  "reason": "votação pronta e coerente",
+                  "details": {
+                    "action": "buy",
+                    "confidence": 0.6964623374215196
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:07.592986+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        },
+        "full_stack_missing_neural": {
+          "scenario": "full_stack_missing_neural",
+          "description": "Apenas o Ensemble calibrado está pronto; cobertura de 40% não pode ser redistribuída.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "ensemble",
+                "action": "buy",
+                "confidence": 0.6964623374215196,
+                "version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.3,
+              "lstm": 0.3,
+              "ensemble": 0.4
+            },
+            "minimum_available_weight": 1.0,
+            "order": {
+              "symbol": "ETHUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:07.593102+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "hold",
+            "confidence": 0.0,
+            "status": "insufficient_model_coverage",
+            "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+            "available_weight": 0.4,
+            "minimum_available_weight": 1.0,
+            "active_models": [
+              "ensemble"
+            ],
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": false,
+              "status": "vote_insufficient_model_coverage",
+              "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+              "details": {
+                "vote": {
+                  "action": "hold",
+                  "confidence": 0.0,
+                  "status": "insufficient_model_coverage",
+                  "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+                  "available_weight": 0.4,
+                  "minimum_available_weight": 1.0,
+                  "active_models": [
+                    "ensemble"
+                  ],
+                  "approved": false,
+                  "production_eligible": false,
+                  "approval": {
+                    "approved": false,
+                    "reason": "candidato B12 de pesquisa; production_eligible=False"
+                  }
+                }
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "ETHUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:07.593102+00:00",
+                    "age_seconds": 2e-05
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": false,
+                  "status": "vote_insufficient_model_coverage",
+                  "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+                  "details": {
+                    "vote": {
+                      "action": "hold",
+                      "confidence": 0.0,
+                      "status": "insufficient_model_coverage",
+                      "reason": "peso disponível abaixo do mínimo; modelos ausentes não são neutralizados",
+                      "available_weight": 0.4,
+                      "minimum_available_weight": 1.0,
+                      "active_models": [
+                        "ensemble"
+                      ],
+                      "approved": false,
+                      "production_eligible": false,
+                      "approval": {
+                        "approved": false,
+                        "reason": "candidato B12 de pesquisa; production_eligible=False"
+                      }
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:07.593168+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        },
+        "synthetic_disagreement": {
+          "scenario": "synthetic_disagreement",
+          "description": "Ensemble calibrado em HOLD com votos direcionais sintéticos opostos; G5 deve bloquear por desacordo.",
+          "inputs": {
+            "predictions": [
+              {
+                "model": "transformer",
+                "action": "buy",
+                "confidence": 0.8,
+                "version": "synthetic-b12-transformer-disagreement",
+                "status": "ready"
+              },
+              {
+                "model": "lstm",
+                "action": "sell",
+                "confidence": 0.8,
+                "version": "synthetic-b12-lstm-disagreement",
+                "status": "ready"
+              },
+              {
+                "model": "ensemble",
+                "action": "hold",
+                "confidence": 0.8,
+                "version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+                "status": "ready"
+              }
+            ],
+            "weights": {
+              "transformer": 0.3,
+              "lstm": 0.3,
+              "ensemble": 0.4
+            },
+            "minimum_available_weight": 1.0,
+            "order": {
+              "symbol": "ETHUSDT",
+              "action": "buy",
+              "quantity": 0.01,
+              "price": 100.0,
+              "confidence": 0.95,
+              "signal_validated": true,
+              "source": "ai",
+              "quote_observed_at": "2026-12-14T20:09:07.593272+00:00"
+            }
+          },
+          "model_vote": {
+            "action": "hold",
+            "confidence": 0.0,
+            "status": "model_disagreement",
+            "reason": "votos direcionais divergentes; entrada bloqueada",
+            "scores": {
+              "buy": 0.24,
+              "sell": 0.24,
+              "hold": 0.32000000000000006
+            },
+            "available_weight": 1.0,
+            "active_models": [
+              "ensemble",
+              "lstm",
+              "transformer"
+            ],
+            "model_versions": {
+              "transformer": "synthetic-b12-transformer-disagreement",
+              "lstm": "synthetic-b12-lstm-disagreement",
+              "ensemble": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT"
+            },
+            "approved": false,
+            "production_eligible": false,
+            "approval": {
+              "approved": false,
+              "reason": "candidato B12 de pesquisa; production_eligible=False"
+            }
+          },
+          "gates": {
+            "G5_model_voting": {
+              "gate_id": "G5",
+              "name": "model_voting",
+              "passed": false,
+              "status": "vote_model_disagreement",
+              "reason": "votos direcionais divergentes; entrada bloqueada",
+              "details": {
+                "vote": {
+                  "action": "hold",
+                  "confidence": 0.0,
+                  "status": "model_disagreement",
+                  "reason": "votos direcionais divergentes; entrada bloqueada",
+                  "scores": {
+                    "buy": 0.24,
+                    "sell": 0.24,
+                    "hold": 0.32000000000000006
+                  },
+                  "available_weight": 1.0,
+                  "active_models": [
+                    "ensemble",
+                    "lstm",
+                    "transformer"
+                  ],
+                  "model_versions": {
+                    "transformer": "synthetic-b12-transformer-disagreement",
+                    "lstm": "synthetic-b12-lstm-disagreement",
+                    "ensemble": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT"
+                  },
+                  "approved": false,
+                  "production_eligible": false,
+                  "approval": {
+                    "approved": false,
+                    "reason": "candidato B12 de pesquisa; production_eligible=False"
+                  }
+                }
+              }
+            },
+            "full_entry": {
+              "phase": "entry",
+              "source": "ai",
+              "symbol": "ETHUSDT",
+              "requested_action": "buy",
+              "effective_action": "hold",
+              "account_id": "default_account",
+              "allowed": false,
+              "failed_gate": "G4",
+              "reasons": [
+                "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                "votos direcionais divergentes; entrada bloqueada"
+              ],
+              "gates": [
+                {
+                  "gate_id": "G1",
+                  "name": "startup",
+                  "passed": true,
+                  "status": "startup_ready",
+                  "reason": "runtime/conexão inicializados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G2",
+                  "name": "market_data_integrity",
+                  "passed": true,
+                  "status": "valid_data_quality",
+                  "reason": "dados de mercado validados",
+                  "details": {
+                    "observed_at": "2026-12-14T20:09:07.593272+00:00",
+                    "age_seconds": 1.8e-05
+                  }
+                },
+                {
+                  "gate_id": "G3",
+                  "name": "signal_validation",
+                  "passed": true,
+                  "status": "signal_valid",
+                  "reason": "sinal e campos da ordem validados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G4",
+                  "name": "model_approval",
+                  "passed": false,
+                  "status": "model_not_approved",
+                  "reason": "nenhum conjunto de modelos aprovado para autorizar execução autônoma",
+                  "details": {
+                    "approval": {
+                      "approved": false,
+                      "reason": "candidato B12 de pesquisa; production_eligible=False"
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G5",
+                  "name": "model_voting",
+                  "passed": false,
+                  "status": "vote_model_disagreement",
+                  "reason": "votos direcionais divergentes; entrada bloqueada",
+                  "details": {
+                    "vote": {
+                      "action": "hold",
+                      "confidence": 0.0,
+                      "status": "model_disagreement",
+                      "reason": "votos direcionais divergentes; entrada bloqueada",
+                      "scores": {
+                        "buy": 0.24,
+                        "sell": 0.24,
+                        "hold": 0.32000000000000006
+                      },
+                      "available_weight": 1.0,
+                      "active_models": [
+                        "ensemble",
+                        "lstm",
+                        "transformer"
+                      ],
+                      "model_versions": {
+                        "transformer": "synthetic-b12-transformer-disagreement",
+                        "lstm": "synthetic-b12-lstm-disagreement",
+                        "ensemble": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT"
+                      },
+                      "approved": false,
+                      "production_eligible": false,
+                      "approval": {
+                        "approved": false,
+                        "reason": "candidato B12 de pesquisa; production_eligible=False"
+                      }
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G6",
+                  "name": "decision_authorization",
+                  "passed": true,
+                  "status": "model_vote_decision",
+                  "reason": "decisão sustentada pelo relatório de votação",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G7",
+                  "name": "risk_management",
+                  "passed": true,
+                  "status": "risk_approved",
+                  "reason": "risco aprovado",
+                  "details": {
+                    "risk": {
+                      "valid": true,
+                      "quantity": 0.01,
+                      "stop_loss": 95.0,
+                      "take_profit": 105.0
+                    }
+                  }
+                },
+                {
+                  "gate_id": "G8",
+                  "name": "account_and_balance",
+                  "passed": true,
+                  "status": "account_verified",
+                  "reason": "conta e saldo verificáveis",
+                  "details": {
+                    "account_id": "default_account",
+                    "tenant_mode": "single",
+                    "user_context": true,
+                    "balance": 10000.0
+                  }
+                },
+                {
+                  "gate_id": "G9",
+                  "name": "order_authorization",
+                  "passed": true,
+                  "status": "authorization_approved",
+                  "reason": "modo, fonte e flags de execução autorizados",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G10",
+                  "name": "position_consistency",
+                  "passed": true,
+                  "status": "no_position_buy",
+                  "reason": "entrada BUY sem posição prévia",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G11",
+                  "name": "kill_switch",
+                  "passed": true,
+                  "status": "clear",
+                  "reason": "kill switch livre",
+                  "details": {}
+                },
+                {
+                  "gate_id": "G12",
+                  "name": "ledger_reconciliation",
+                  "passed": true,
+                  "status": "reconciled",
+                  "reason": "reconciliação e ledger verificáveis",
+                  "details": {}
+                }
+              ],
+              "risk_validation": {
+                "valid": true,
+                "quantity": 0.01,
+                "stop_loss": 95.0,
+                "take_profit": 105.0
+              },
+              "evaluated_at": "2026-12-14T20:09:07.593334+00:00",
+              "audit_error": null
+            }
+          },
+          "outcome": "blocked_fail_closed",
+          "failed_gate": "G4",
+          "execution_authorized": false,
+          "production_eligible": false,
+          "orders_submitted": 0
+        }
+      }
+    }
+  },
+  "safety": {
+    "production_eligible": false,
+    "mainnet_used": false,
+    "orders_submitted": 0,
+    "models_promoted": 0,
+    "live_trading_enabled": false,
+    "autonomous_trading_enabled": false
+  },
+  "note": "G5 pode aceitar um sinal calibrado; G4 permanece bloqueando porque o candidato não é produção. Nenhum cenário envia ordem."
+}

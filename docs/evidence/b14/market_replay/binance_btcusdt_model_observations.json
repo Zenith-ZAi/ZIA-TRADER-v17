@@ -1,0 +1,1180 @@
+{
+  "schema_version": "b14_real_feature_inference_v1",
+  "timestamp_utc": "2026-12-18T03:48:02.256170+00:00",
+  "code_version": "working_tree",
+  "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+  "model_id": "candidate_enabled_research_only",
+  "execution_mode": "research_inference_only",
+  "scenario": "causal_real_features_no_execution",
+  "expected": "calibrated_probability_distribution",
+  "actual": {
+    "observations": [
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506023+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T04:00:00+00:00",
+          "candle_closed_at": "2025-11-30T05:00:00+00:00",
+          "probabilities": {
+            "sell": 0.3286848930931876,
+            "hold": 0.3412883237036646,
+            "buy": 0.3300267832031478
+          },
+          "raw_probabilities": [
+            0.3006770831346512,
+            0.3884389436244965,
+            0.31088398814201357
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506086+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T05:00:00+00:00",
+          "candle_closed_at": "2025-11-30T06:00:00+00:00",
+          "probabilities": {
+            "sell": 0.3749227040472033,
+            "hold": 0.23510317758850996,
+            "buy": 0.3899741183642868
+          },
+          "raw_probabilities": [
+            0.3676936620473862,
+            0.27948132157325745,
+            0.35282501637935637
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506109+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T06:00:00+00:00",
+          "candle_closed_at": "2025-11-30T07:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4211221966248088,
+            "hold": 0.15679675292474946,
+            "buy": 0.42208105045044175
+          },
+          "raw_probabilities": [
+            0.4215425306558609,
+            0.22875729382038118,
+            0.3497002053260803
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506128+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T07:00:00+00:00",
+          "candle_closed_at": "2025-11-30T08:00:00+00:00",
+          "probabilities": {
+            "sell": 0.37976829612885,
+            "hold": 0.4662333992653292,
+            "buy": 0.15399830460582084
+          },
+          "raw_probabilities": [
+            0.3724170231819153,
+            0.4039668548107147,
+            0.22361615180969238
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506147+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T08:00:00+00:00",
+          "candle_closed_at": "2025-11-30T09:00:00+00:00",
+          "probabilities": {
+            "sell": 0.42643077010710856,
+            "hold": 0.14616751886041268,
+            "buy": 0.4274017110324787
+          },
+          "raw_probabilities": [
+            0.4477822858095169,
+            0.18736448377370835,
+            0.36485322296619416
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506165+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T09:00:00+00:00",
+          "candle_closed_at": "2025-11-30T10:00:00+00:00",
+          "probabilities": {
+            "sell": 0.41210879121086363,
+            "hold": 0.1592381536719551,
+            "buy": 0.42865305511718127
+          },
+          "raw_probabilities": [
+            0.3815809488296509,
+            0.22819905310869215,
+            0.39022000551223757
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506197+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T10:00:00+00:00",
+          "candle_closed_at": "2025-11-30T11:00:00+00:00",
+          "probabilities": {
+            "sell": 0.40163453523680887,
+            "hold": 0.24268419033484886,
+            "buy": 0.35568127442834235
+          },
+          "raw_probabilities": [
+            0.430924751162529,
+            0.27610937774181366,
+            0.29296590089797975
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506217+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T11:00:00+00:00",
+          "candle_closed_at": "2025-11-30T12:00:00+00:00",
+          "probabilities": {
+            "sell": 0.19793559319539264,
+            "hold": 0.4586886665282289,
+            "buy": 0.34337574027637835
+          },
+          "raw_probabilities": [
+            0.2499489849805832,
+            0.4055497997999191,
+            0.34450123012065886
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506234+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T12:00:00+00:00",
+          "candle_closed_at": "2025-11-30T13:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4173856673334967,
+            "hold": 0.1484725592310462,
+            "buy": 0.43414177343545707
+          },
+          "raw_probabilities": [
+            0.38875613391399383,
+            0.1852550321817398,
+            0.42598881900310515
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506252+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T13:00:00+00:00",
+          "candle_closed_at": "2025-11-30T14:00:00+00:00",
+          "probabilities": {
+            "sell": 0.36727586123177275,
+            "hold": 0.2153557064470516,
+            "buy": 0.4173684323211756
+          },
+          "raw_probabilities": [
+            0.3456228685379028,
+            0.2566450545191765,
+            0.3977320694923401
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506270+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T14:00:00+00:00",
+          "candle_closed_at": "2025-11-30T15:00:00+00:00",
+          "probabilities": {
+            "sell": 0.36824226362903245,
+            "hold": 0.1431118060302261,
+            "buy": 0.48864593034074133
+          },
+          "raw_probabilities": [
+            0.31570480167865755,
+            0.16119309216737748,
+            0.5231020987033844
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506288+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T15:00:00+00:00",
+          "candle_closed_at": "2025-11-30T16:00:00+00:00",
+          "probabilities": {
+            "sell": 0.42643077010710856,
+            "hold": 0.14616751886041268,
+            "buy": 0.4274017110324787
+          },
+          "raw_probabilities": [
+            0.428836595416069,
+            0.18756730020046236,
+            0.38359607458114625
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506307+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T16:00:00+00:00",
+          "candle_closed_at": "2025-11-30T17:00:00+00:00",
+          "probabilities": {
+            "sell": 0.43185331254363096,
+            "hold": 0.11009706714173581,
+            "buy": 0.45804962031463325
+          },
+          "raw_probabilities": [
+            0.43188240230083463,
+            0.1265418466925621,
+            0.44157574355602264
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506324+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T17:00:00+00:00",
+          "candle_closed_at": "2025-11-30T18:00:00+00:00",
+          "probabilities": {
+            "sell": 0.40206938956033517,
+            "hold": 0.15535894551892315,
+            "buy": 0.4425716649207417
+          },
+          "raw_probabilities": [
+            0.35321504771709444,
+            0.18975604176521302,
+            0.45702889561653137
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506341+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T18:00:00+00:00",
+          "candle_closed_at": "2025-11-30T19:00:00+00:00",
+          "probabilities": {
+            "sell": 0.42643077010710856,
+            "hold": 0.14616751886041268,
+            "buy": 0.4274017110324787
+          },
+          "raw_probabilities": [
+            0.4301279455423355,
+            0.17670272499322892,
+            0.3931693071126938
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506360+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T19:00:00+00:00",
+          "candle_closed_at": "2025-11-30T20:00:00+00:00",
+          "probabilities": {
+            "sell": 0.41210879121086363,
+            "hold": 0.1592381536719551,
+            "buy": 0.42865305511718127
+          },
+          "raw_probabilities": [
+            0.4048012137413025,
+            0.2445046705007553,
+            0.35069414556026457
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506379+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T20:00:00+00:00",
+          "candle_closed_at": "2025-11-30T21:00:00+00:00",
+          "probabilities": {
+            "sell": 0.41210879121086363,
+            "hold": 0.1592381536719551,
+            "buy": 0.42865305511718127
+          },
+          "raw_probabilities": [
+            0.38950318574905396,
+            0.22831982105970383,
+            0.3821769708395004
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506397+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T21:00:00+00:00",
+          "candle_closed_at": "2025-11-30T22:00:00+00:00",
+          "probabilities": {
+            "sell": 0.41210879121086363,
+            "hold": 0.1592381536719551,
+            "buy": 0.42865305511718127
+          },
+          "raw_probabilities": [
+            0.35242854595184325,
+            0.23474289685487748,
+            0.4128285348415375
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506416+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T22:00:00+00:00",
+          "candle_closed_at": "2025-11-30T23:00:00+00:00",
+          "probabilities": {
+            "sell": 0.37298913889042234,
+            "hold": 0.1574579554789847,
+            "buy": 0.469552905630593
+          },
+          "raw_probabilities": [
+            0.30321425914764405,
+            0.2241480752825737,
+            0.47263764321804047
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.506435+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/BTCUSDT",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T23:00:00+00:00",
+          "candle_closed_at": "2025-12-01T00:00:00+00:00",
+          "probabilities": {
+            "sell": 0.37832968982591286,
+            "hold": 0.1041366062971791,
+            "buy": 0.5175337038769081
+          },
+          "raw_probabilities": [
+            0.30855803847312924,
+            0.10624034494161605,
+            0.5852016389369965
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840019+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T04:00:00+00:00",
+          "candle_closed_at": "2025-11-30T05:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4246955096297561,
+            "hold": 0.15408205416511117,
+            "buy": 0.4212224362051327
+          },
+          "raw_probabilities": [
+            0.39384442687034604,
+            0.20848395347595217,
+            0.3976716196537018
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840073+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T05:00:00+00:00",
+          "candle_closed_at": "2025-11-30T06:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4167066199401408,
+            "hold": 0.18844505929360528,
+            "buy": 0.39484832076625404
+          },
+          "raw_probabilities": [
+            0.39949592053890226,
+            0.2577971941232681,
+            0.34270685553550717
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840093+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T06:00:00+00:00",
+          "candle_closed_at": "2025-11-30T07:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4167066199401408,
+            "hold": 0.18844505929360528,
+            "buy": 0.39484832076625404
+          },
+          "raw_probabilities": [
+            0.4295775330066681,
+            0.26035720884799957,
+            0.31006528794765476
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840112+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T07:00:00+00:00",
+          "candle_closed_at": "2025-11-30T08:00:00+00:00",
+          "probabilities": {
+            "sell": 0.39831653839959097,
+            "hold": 0.25202204466355277,
+            "buy": 0.34966141693685615
+          },
+          "raw_probabilities": [
+            0.42735580980777743,
+            0.3143163359165192,
+            0.25832783937454223
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840129+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T08:00:00+00:00",
+          "candle_closed_at": "2025-11-30T09:00:00+00:00",
+          "probabilities": {
+            "sell": 0.46610620192511754,
+            "hold": 0.15612720012510897,
+            "buy": 0.3777665979497735
+          },
+          "raw_probabilities": [
+            0.5091011548042297,
+            0.217215376496315,
+            0.27368348360061645
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840147+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T09:00:00+00:00",
+          "candle_closed_at": "2025-11-30T10:00:00+00:00",
+          "probabilities": {
+            "sell": 0.49771968766311486,
+            "hold": 0.14688243078658914,
+            "buy": 0.3553978815502961
+          },
+          "raw_probabilities": [
+            0.6040099322795868,
+            0.17428252756595614,
+            0.2217075401544571
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840165+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T10:00:00+00:00",
+          "candle_closed_at": "2025-11-30T11:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4328346545616481,
+            "hold": 0.15703498430404006,
+            "buy": 0.4101303611343119
+          },
+          "raw_probabilities": [
+            0.41540395379066464,
+            0.2460746270418167,
+            0.33852141916751866
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840196+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T11:00:00+00:00",
+          "candle_closed_at": "2025-11-30T12:00:00+00:00",
+          "probabilities": {
+            "sell": 0.42284676222775486,
+            "hold": 0.1534113176235803,
+            "buy": 0.42374192014866474
+          },
+          "raw_probabilities": [
+            0.3471445298194885,
+            0.2430882951617241,
+            0.40976716756820675
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840215+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T12:00:00+00:00",
+          "candle_closed_at": "2025-11-30T13:00:00+00:00",
+          "probabilities": {
+            "sell": 0.45154143820251785,
+            "hold": 0.1518555079854497,
+            "buy": 0.39660305381203237
+          },
+          "raw_probabilities": [
+            0.471180973649025,
+            0.19931427240371705,
+            0.3295047390460968
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840232+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T13:00:00+00:00",
+          "candle_closed_at": "2025-11-30T14:00:00+00:00",
+          "probabilities": {
+            "sell": 0.46610620192511754,
+            "hold": 0.15612720012510897,
+            "buy": 0.3777665979497735
+          },
+          "raw_probabilities": [
+            0.5111146759986878,
+            0.22213607788085937,
+            0.26674926102161406
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840250+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T14:00:00+00:00",
+          "candle_closed_at": "2025-11-30T15:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4623919982440361,
+            "hold": 0.13309777600079223,
+            "buy": 0.4045102257551716
+          },
+          "raw_probabilities": [
+            0.48762195706367495,
+            0.1392013755440712,
+            0.37317667484283445
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840267+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T15:00:00+00:00",
+          "candle_closed_at": "2025-11-30T16:00:00+00:00",
+          "probabilities": {
+            "sell": 0.45154143820251785,
+            "hold": 0.1518555079854497,
+            "buy": 0.39660305381203237
+          },
+          "raw_probabilities": [
+            0.4503746736049652,
+            0.23348943650722503,
+            0.3161358898878097
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840284+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T16:00:00+00:00",
+          "candle_closed_at": "2025-11-30T17:00:00+00:00",
+          "probabilities": {
+            "sell": 0.45253341642569517,
+            "hold": 0.15158085212722516,
+            "buy": 0.3958857314470797
+          },
+          "raw_probabilities": [
+            0.48018538653850557,
+            0.17980988740921022,
+            0.34000474095344546
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840302+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T17:00:00+00:00",
+          "candle_closed_at": "2025-11-30T18:00:00+00:00",
+          "probabilities": {
+            "sell": 0.42284676222775486,
+            "hold": 0.1534113176235803,
+            "buy": 0.42374192014866474
+          },
+          "raw_probabilities": [
+            0.40824553072452546,
+            0.18315495163202286,
+            0.4085994952917099
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840320+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T18:00:00+00:00",
+          "candle_closed_at": "2025-11-30T19:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4167066199401408,
+            "hold": 0.18844505929360528,
+            "buy": 0.39484832076625404
+          },
+          "raw_probabilities": [
+            0.4201287049055099,
+            0.2715543252229691,
+            0.308316969871521
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840337+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T19:00:00+00:00",
+          "candle_closed_at": "2025-11-30T20:00:00+00:00",
+          "probabilities": {
+            "sell": 0.4167066199401408,
+            "hold": 0.18844505929360528,
+            "buy": 0.39484832076625404
+          },
+          "raw_probabilities": [
+            0.4195387178659439,
+            0.2557295089960098,
+            0.32473178803920744
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840355+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T20:00:00+00:00",
+          "candle_closed_at": "2025-11-30T21:00:00+00:00",
+          "probabilities": {
+            "sell": 0.38755737519498845,
+            "hold": 0.24521452840879818,
+            "buy": 0.36722809639621334
+          },
+          "raw_probabilities": [
+            0.3510354274511337,
+            0.3047820445895195,
+            0.3441825503110886
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840372+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T21:00:00+00:00",
+          "candle_closed_at": "2025-11-30T22:00:00+00:00",
+          "probabilities": {
+            "sell": 0.3951783087628467,
+            "hold": 0.14964023184330574,
+            "buy": 0.45518145939384763
+          },
+          "raw_probabilities": [
+            0.338231036067009,
+            0.17996640890836715,
+            0.48180257737636567
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840390+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T22:00:00+00:00",
+          "candle_closed_at": "2025-11-30T23:00:00+00:00",
+          "probabilities": {
+            "sell": 0.38755737519498845,
+            "hold": 0.24521452840879818,
+            "buy": 0.36722809639621334
+          },
+          "raw_probabilities": [
+            0.3546640515327454,
+            0.28641009658575056,
+            0.35892584443092346
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      },
+      {
+        "timestamp_utc": "2026-12-18T03:48:02.840407+00:00",
+        "dataset_id": "binance:BTCUSDT:derived_last120:sha256:2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+        "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "execution_mode": "real_market_features_research_inference_only",
+        "scenario": "causal_closed_candle_features_20_rows",
+        "expected": "finite_three_class_probability_distribution",
+        "actual": {
+          "observed_at": "2025-11-30T23:00:00+00:00",
+          "candle_closed_at": "2025-12-01T00:00:00+00:00",
+          "probabilities": {
+            "sell": 0.399814882041702,
+            "hold": 0.15139594030457848,
+            "buy": 0.44878917765371945
+          },
+          "raw_probabilities": [
+            0.31164189815521237,
+            0.2311705020070076,
+            0.4571876072883606
+          ]
+        },
+        "result": "PASSED",
+        "errors": [],
+        "limitations": [
+          "Research-only model; no prediction-to-order mapping",
+          "No future labels or economic edge claim"
+        ]
+      }
+    ]
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "No model promoted",
+    "Inference evidence independent from virtual execution"
+  ]
+}

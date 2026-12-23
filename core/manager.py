@@ -57,7 +57,10 @@ class TradingManager:
         self.market_connector = MarketConnector(settings, base_exchange_connector, http_client=self.http_client)
         self.exchange_connector = self.market_connector
         
-        self.redis_cache = RedisCache(settings.REDIS_URL)
+        self.redis_cache = RedisCache(
+            settings.REDIS_URL,
+            required_persistent=bool(getattr(settings, "REQUIRE_PERSISTENT_REDIS", False)),
+        )
         self.pullback_registry = PullbackCacheRegistry()
         self.whale_detector = WhaleDetector(settings, db_manager)
         self.execution_engine = ExecutionEngine(

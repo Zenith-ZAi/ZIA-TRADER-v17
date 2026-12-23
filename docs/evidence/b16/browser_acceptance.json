@@ -1,0 +1,17 @@
+{
+  "schema": "b16_local_browser_acceptance_v1",
+  "timestamp": "2026-12-22T13:57:32.602555+00:00",
+  "target": "local_development_only",
+  "first_page_rows": 100,
+  "older_page_rows": 20,
+  "table_rows": 10,
+  "binance_action": "HOLD",
+  "yahoo_action": "HOLD",
+  "binance_status": "stale_data",
+  "yahoo_status": "insufficient_coverage",
+  "stale_history_context_is_not_directional": true,
+  "javascript_errors": [],
+  "failed_http_responses": [],
+  "execution_authorized": false,
+  "orders_sent": 0
+}

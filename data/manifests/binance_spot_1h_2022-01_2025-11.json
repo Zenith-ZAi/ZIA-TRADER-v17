@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at": "2026-11-30T22:13:52+00:00",
+  "generated_at": "2026-12-10T17:07:03+00:00",
   "source": {
     "provider": "binance",
     "dataset": "spot_monthly_klines",
@@ -1467,5 +1467,5 @@
     "cobertura mensal >= 0.995 da grade esperada",
     "dataset_sha256 canônico (independente do formato de armazenamento)"
   ],
-  "elapsed_seconds": 176.7
+  "elapsed_seconds": 351.7
 }

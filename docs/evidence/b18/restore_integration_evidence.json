@@ -1,0 +1,12 @@
+{
+  "source": "zia_b18_src_78652d2991",
+  "target": "zia_b18_rt_78652d2991",
+  "backup_sha256_file": "zia-20261223T183435Z.dump.sha256",
+  "tables_compared": 55,
+  "rows_total": 1805,
+  "alembic_version": "b16f4a9c8e21",
+  "status": "ok",
+  "nonempty_refused": true,
+  "remote_unapproved_refused": true,
+  "password_leak": false
+}

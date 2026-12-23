@@ -1,0 +1,77 @@
+{
+  "schema_version": "b17_5_backtest_runs_v1",
+  "category": "historical_market_replay",
+  "runs": [
+    {
+      "symbol": "BTCUSDT",
+      "split": "train",
+      "status": "PASSED",
+      "seconds": 8.719105526004569,
+      "trades": 1322,
+      "pnl": -2231.110774879284,
+      "fees": 3485.1062205191292,
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "weights_updated": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "split": "validation",
+      "status": "PASSED",
+      "seconds": 2.8209721759994864,
+      "trades": 426,
+      "pnl": -1265.5181140451205,
+      "fees": 1213.987149213359,
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "weights_updated": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "split": "test",
+      "status": "PASSED",
+      "seconds": 2.785867952006811,
+      "trades": 382,
+      "pnl": -830.2736660475421,
+      "fees": 1110.6101380533096,
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "weights_updated": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "split": "train",
+      "status": "PASSED",
+      "seconds": 9.048854284003028,
+      "trades": 1548,
+      "pnl": -1276.7905311672585,
+      "fees": 4575.793335691414,
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "weights_updated": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "split": "validation",
+      "status": "PASSED",
+      "seconds": 3.1820699959935155,
+      "trades": 492,
+      "pnl": -1240.4159198763937,
+      "fees": 1430.658579593691,
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "weights_updated": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "split": "test",
+      "status": "PASSED",
+      "seconds": 3.2251034150031046,
+      "trades": 551,
+      "pnl": -510.427658799219,
+      "fees": 1662.81838960317,
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "weights_updated": false
+    }
+  ],
+  "complete": false,
+  "limitations": [
+    "Progress evidence; final_status not written until all symbols complete.",
+    "Technical structural replay, not B15/B16 full-model historical evidence."
+  ]
+}

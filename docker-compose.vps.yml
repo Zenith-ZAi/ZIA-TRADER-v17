@@ -1,368 +1,278 @@
-name: ${DOCKER_COMPOSE_PROJECT_NAME:-zia-trader-vps}
+name: ${DOCKER_COMPOSE_PROJECT_NAME:?set project name}
+# B18: staging/production share this file; use distinct projects, env files,
+# TLS directories, volumes and never-overlapping localhost ports.
+x-app-build: &app-build
+  context: .
+  dockerfile: Dockerfile
+x-app-env: &app-env
+  ENVIRONMENT: ${ENVIRONMENT:?set staging or production}
+  AUTO_START_ENGINES: "false"
+  DEMO_AUTH_ENABLED: "false"
+  AUTH_MODE: env
+  AUTH_USERNAME: ${AUTH_USERNAME:?set AUTH_USERNAME}
+  AUTH_PASSWORD: ${AUTH_PASSWORD:?set AUTH_PASSWORD}
+  SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+  DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:?set POSTGRES_DB}
+  REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD}@redis:6379/0
+  REDIS_REQUIRED_FOR_AUTONOMOUS: "true"
+  REQUIRE_PERSISTENT_DATABASE: "true"
+  REQUIRE_PERSISTENT_REDIS: "true"
+  REQUIRE_ALEMBIC_HEAD: "true"
+  RATE_LIMIT_BACKEND: redis
+  RATE_LIMIT_REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD}@redis:6379/1
+  RATE_LIMIT_TRUST_PROXY: "true"
+  CREDENTIAL_VAULT_BACKEND: ${CREDENTIAL_VAULT_BACKEND:-aws-kms}
+  EXCHANGE_CREDENTIAL_SOURCE: vault
+  CREDENTIAL_VAULT_KMS_KEY_ID: ${CREDENTIAL_VAULT_KMS_KEY_ID:-}
+  CREDENTIAL_VAULT_KMS_REGION: ${CREDENTIAL_VAULT_KMS_REGION:-}
+  API_RATE_LIMIT_INTERVAL: ${API_RATE_LIMIT_INTERVAL:-60}
+  API_RATE_LIMIT_BY_IP: ${API_RATE_LIMIT_BY_IP:-100}
+  API_RATE_LIMIT_BY_USER: ${API_RATE_LIMIT_BY_USER:-100}
+  BINANCE_MODE: ${BINANCE_MODE:-simulated}
+  BINANCE_BASE_URL: ${BINANCE_BASE_URL:-}
+  BINANCE_BASE_URL_DEMO: ${BINANCE_BASE_URL_DEMO:-https://demo-api.binance.com/api}
+  BINANCE_BASE_URL_TESTNET: ${BINANCE_BASE_URL_TESTNET:-https://testnet.binance.vision/api}
+  BINANCE_PUBLIC_BASE_URL: ${BINANCE_PUBLIC_BASE_URL:-https://data-api.binance.vision}
+  BINANCE_API_KEY: ""
+  BINANCE_SECRET_KEY: ""
+  BINANCE_DEMO_API_KEY: ""
+  BINANCE_DEMO_SECRET_KEY: ""
+  SHADOW_MODE_ENABLED: "true"
+  AUTONOMOUS_TRADING_ENABLED: "false"
+  MANUAL_TRADING_ENABLED: "false"
+  LIVE_TRADING_ENABLED: "false"
+  LIVE_MODE: "false"
+  LIVE_KILL_SWITCH: "true"
+  NEURAL_MODELS_ENABLED: "false"
+  BACKTEST_USE_ENSEMBLE: "false"
+  DECISION_LOCK_TTL_SECONDS: ${DECISION_LOCK_TTL_SECONDS:-30}
+  DECISION_LOCK_RENEW_SECONDS: ${DECISION_LOCK_RENEW_SECONDS:-10}
+  HTTP_CONNECT_TIMEOUT_SECONDS: ${HTTP_CONNECT_TIMEOUT_SECONDS:-5}
+  HTTP_READ_TIMEOUT_SECONDS: ${HTTP_READ_TIMEOUT_SECONDS:-15}
+  HTTP_MAX_RETRIES: ${HTTP_MAX_RETRIES:-2}
+  HTTP_MAX_CONNECTIONS: ${HTTP_MAX_CONNECTIONS:-50}
+  HTTP_MAX_KEEPALIVE_CONNECTIONS: ${HTTP_MAX_KEEPALIVE_CONNECTIONS:-20}
+  HTTP_PROVIDER_CONCURRENCY: ${HTTP_PROVIDER_CONCURRENCY:-10}
+  PROVIDER_FAILURE_THRESHOLD: ${PROVIDER_FAILURE_THRESHOLD:-3}
+  PROVIDER_CIRCUIT_COOLDOWN_SECONDS: ${PROVIDER_CIRCUIT_COOLDOWN_SECONDS:-60}
+  QUOTE_CACHE_TTL_SECONDS: ${QUOTE_CACHE_TTL_SECONDS:-30}
+  QUOTE_MAX_AGE_SECONDS: ${QUOTE_MAX_AGE_SECONDS:-60}
+  FEED_STALENESS_MULTIPLIER: ${FEED_STALENESS_MULTIPLIER:-3.0}
+  NEWS_CACHE_TTL_SECONDS: ${NEWS_CACHE_TTL_SECONDS:-300}
+  API_PORT: "8000"
+  CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://127.0.0.1}
+  CORS_ALLOW_CREDENTIALS: "false"
+  METRICS_TOKEN: ${METRICS_TOKEN:?set METRICS_TOKEN (>=32 bytes, scrape Prometheus)}
+  REQUIRE_TLS_PROXY: ${REQUIRE_TLS_PROXY:-true}
+  TLS_PREFLIGHT_URL: ${TLS_PREFLIGHT_URL:-}
+  TLS_PREFLIGHT_CONNECT_HOST: nginx
+  OTEL_ENABLED: ${OTEL_ENABLED:-false}
+  OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-zia-trader-api}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://127.0.0.1:4317}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-10}
+  DB_POOL_TIMEOUT_SECONDS: ${DB_POOL_TIMEOUT_SECONDS:-30}
+  DB_POOL_RECYCLE_SECONDS: ${DB_POOL_RECYCLE_SECONDS:-1800}
+  WORKER_HEARTBEAT_PATH: /app/data/zia_worker_heartbeat.json
+x-hardening: &hardening
+  read_only: true
+  tmpfs:
+      - "/tmp:size=64m,mode=1777"
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+x-app-volumes: &app-volumes
+  - app_data:/app/data
+  - app_models:/app/models
+  - app_logs:/app/logs
+x-app-depends: &app-depends
+  db-init: {condition: service_completed_successfully}
+  redis: {condition: service_healthy}
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env.vps}
-      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env.vps}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.vps}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    networks: [backend]
+    pids_limit: 256
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 20
-    security_opt:
-      - no-new-privileges:true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
 
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
-    command: ["sh", "-c", "redis-server --appendonly yes --requirepass \"$${REDIS_PASSWORD}\""]
+    command: ["sh", "-ec", "redis-server --appendonly yes --appendfsync everysec --requirepass \"$${REDIS_PASSWORD}\""]
     environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env.vps}
-    volumes:
-      - redis_data:/data
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD}
+    volumes: [redis_data:/data]
+    networks: [backend]
+    pids_limit: 128
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep PONG"]
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli --no-auth-warning ping | grep -q PONG"]
       interval: 5s
       timeout: 5s
       retries: 20
-    security_opt:
-      - no-new-privileges:true
+    security_opt: [no-new-privileges:true]
+    # B19: entrypoint oficial faz chown /data + setpriv para o usuário redis.
+    # DAC_OVERRIDE: no restart o AOF (appendonlydir 0700 do uid redis) precisa ser
+    # percorrido pelo entrypoint root para o chown; sem ele o redis não reinicia.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]
 
   db-init:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-zia-trader:local}
+    build: *app-build
     restart: "no"
     command: ["alembic", "upgrade", "head"]
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    networks: [backend]
     depends_on:
-      db:
-        condition: service_healthy
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+      db: {condition: service_healthy}
+    <<: *hardening
 
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-zia-trader:local}
+    build: *app-build
     restart: unless-stopped
     command: ["python", "main.py"]
-    environment:
-      ENVIRONMENT: production
-      AUTO_START_ENGINES: "false"
-      DEMO_AUTH_ENABLED: "false"
-      AUTH_MODE: env
-      AUTH_USERNAME: ${AUTH_USERNAME:?set AUTH_USERNAME in .env.vps}
-      AUTH_PASSWORD: ${AUTH_PASSWORD:?set AUTH_PASSWORD in .env.vps}
-      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env.vps}
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
-      REDIS_REQUIRED_FOR_AUTONOMOUS: "true"
-      REQUIRE_PERSISTENT_DATABASE: "true"
-      REQUIRE_PERSISTENT_REDIS: "true"
-      BINANCE_MODE: ${BINANCE_MODE:-simulated}
-      BINANCE_BASE_URL: ${BINANCE_BASE_URL:-}
-      BINANCE_BASE_URL_DEMO: ${BINANCE_BASE_URL_DEMO:-https://demo-api.binance.com/api}
-      BINANCE_BASE_URL_TESTNET: ${BINANCE_BASE_URL_TESTNET:-https://testnet.binance.vision/api}
-      BINANCE_PUBLIC_BASE_URL: ${BINANCE_PUBLIC_BASE_URL:-https://data-api.binance.vision}
-      BINANCE_API_KEY: ${BINANCE_API_KEY:-}
-      BINANCE_SECRET_KEY: ${BINANCE_SECRET_KEY:-}
-      BINANCE_DEMO_API_KEY: ${BINANCE_DEMO_API_KEY:-}
-      BINANCE_DEMO_SECRET_KEY: ${BINANCE_DEMO_SECRET_KEY:-}
-      SHADOW_MODE_ENABLED: ${SHADOW_MODE_ENABLED:-true}
-      AUTONOMOUS_TRADING_ENABLED: ${AUTONOMOUS_TRADING_ENABLED:-false}
-      MANUAL_TRADING_ENABLED: ${MANUAL_TRADING_ENABLED:-false}
-      LIVE_TRADING_ENABLED: "false"
-      LIVE_MODE: "false"
-      LIVE_KILL_SWITCH: "true"
-      OCO_ENABLED: ${OCO_ENABLED:-true}
-      DECISION_LOCK_TTL_SECONDS: ${DECISION_LOCK_TTL_SECONDS:-30}
-      DECISION_LOCK_RENEW_SECONDS: ${DECISION_LOCK_RENEW_SECONDS:-10}
-      HTTP_CONNECT_TIMEOUT_SECONDS: ${HTTP_CONNECT_TIMEOUT_SECONDS:-5}
-      HTTP_READ_TIMEOUT_SECONDS: ${HTTP_READ_TIMEOUT_SECONDS:-15}
-      HTTP_MAX_CONNECTIONS: ${HTTP_MAX_CONNECTIONS:-50}
-      HTTP_MAX_KEEPALIVE_CONNECTIONS: ${HTTP_MAX_KEEPALIVE_CONNECTIONS:-20}
-      HTTP_PROVIDER_CONCURRENCY: ${HTTP_PROVIDER_CONCURRENCY:-10}
-      PROVIDER_FAILURE_THRESHOLD: ${PROVIDER_FAILURE_THRESHOLD:-3}
-      PROVIDER_CIRCUIT_COOLDOWN_SECONDS: ${PROVIDER_CIRCUIT_COOLDOWN_SECONDS:-60}
-      QUOTE_CACHE_TTL_SECONDS: ${QUOTE_CACHE_TTL_SECONDS:-30}
-      NEWS_CACHE_TTL_SECONDS: ${NEWS_CACHE_TTL_SECONDS:-300}
-      API_PORT: "8000"
-      NEURAL_MODELS_ENABLED: "false"
-      BACKTEST_USE_ENSEMBLE: "false"
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://127.0.0.1}
-      CORS_ALLOW_CREDENTIALS: "false"
-      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-zia-trader-api}
-      REQUIRE_ALEMBIC_HEAD: "true"
-      REQUIRE_TLS_PROXY: ${REQUIRE_TLS_PROXY:-false}
-      TLS_PREFLIGHT_URL: ${TLS_PREFLIGHT_URL:-}
-      TLS_PREFLIGHT_CONNECT_HOST: ${TLS_PREFLIGHT_CONNECT_HOST:-nginx}
-      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://localhost:4317}
-    ports:
-      - "127.0.0.1:${API_PORT:-8000}:8000"
-    volumes:
-      - app_data:/app/data
-      - app_models:/app/models
-      - app_logs:/app/logs
-    depends_on:
-      db-init:
-        condition: service_completed_successfully
-      redis:
-        condition: service_healthy
+    environment: *app-env
+    # B18: porta local obrigatória e distinta por ambiente (staging != produção no mesmo host).
+    ports: ["127.0.0.1:${API_HOST_PORT:?set a distinct API_HOST_PORT per environment}:8000"]
+    volumes: *app-volumes
+    depends_on: *app-depends
+    networks: [backend, edge]
+    <<: *hardening
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=3)"]
       interval: 15s
       timeout: 5s
-      retries: 10
-      start_period: 20s
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+      retries: 5
+      start_period: 30s
 
   worker:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-zia-trader:local}
+    build: *app-build
     restart: unless-stopped
     command: ["python", "worker.py"]
     environment:
-      ENVIRONMENT: production
-      AUTO_START_ENGINES: "false"
-      DEMO_AUTH_ENABLED: "false"
-      AUTH_MODE: env
-      AUTH_USERNAME: ${AUTH_USERNAME:?set AUTH_USERNAME in .env.vps}
-      AUTH_PASSWORD: ${AUTH_PASSWORD:?set AUTH_PASSWORD in .env.vps}
-      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env.vps}
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
-      REDIS_REQUIRED_FOR_AUTONOMOUS: "true"
-      REQUIRE_PERSISTENT_DATABASE: "true"
-      REQUIRE_PERSISTENT_REDIS: "true"
-      BINANCE_MODE: ${BINANCE_MODE:-simulated}
-      BINANCE_BASE_URL: ${BINANCE_BASE_URL:-}
-      BINANCE_BASE_URL_DEMO: ${BINANCE_BASE_URL_DEMO:-https://demo-api.binance.com/api}
-      BINANCE_BASE_URL_TESTNET: ${BINANCE_BASE_URL_TESTNET:-https://testnet.binance.vision/api}
-      BINANCE_PUBLIC_BASE_URL: ${BINANCE_PUBLIC_BASE_URL:-https://data-api.binance.vision}
-      BINANCE_API_KEY: ${BINANCE_API_KEY:-}
-      BINANCE_SECRET_KEY: ${BINANCE_SECRET_KEY:-}
-      BINANCE_DEMO_API_KEY: ${BINANCE_DEMO_API_KEY:-}
-      BINANCE_DEMO_SECRET_KEY: ${BINANCE_DEMO_SECRET_KEY:-}
-      SHADOW_MODE_ENABLED: ${SHADOW_MODE_ENABLED:-true}
-      AUTONOMOUS_TRADING_ENABLED: ${AUTONOMOUS_TRADING_ENABLED:-false}
-      MANUAL_TRADING_ENABLED: ${MANUAL_TRADING_ENABLED:-false}
-      LIVE_TRADING_ENABLED: "false"
-      LIVE_MODE: "false"
-      LIVE_KILL_SWITCH: "true"
-      OCO_ENABLED: ${OCO_ENABLED:-true}
-      DECISION_LOCK_TTL_SECONDS: ${DECISION_LOCK_TTL_SECONDS:-30}
-      DECISION_LOCK_RENEW_SECONDS: ${DECISION_LOCK_RENEW_SECONDS:-10}
-      HTTP_CONNECT_TIMEOUT_SECONDS: ${HTTP_CONNECT_TIMEOUT_SECONDS:-5}
-      HTTP_READ_TIMEOUT_SECONDS: ${HTTP_READ_TIMEOUT_SECONDS:-15}
-      HTTP_MAX_CONNECTIONS: ${HTTP_MAX_CONNECTIONS:-50}
-      HTTP_MAX_KEEPALIVE_CONNECTIONS: ${HTTP_MAX_KEEPALIVE_CONNECTIONS:-20}
-      HTTP_PROVIDER_CONCURRENCY: ${HTTP_PROVIDER_CONCURRENCY:-10}
-      PROVIDER_FAILURE_THRESHOLD: ${PROVIDER_FAILURE_THRESHOLD:-3}
-      PROVIDER_CIRCUIT_COOLDOWN_SECONDS: ${PROVIDER_CIRCUIT_COOLDOWN_SECONDS:-60}
-      QUOTE_CACHE_TTL_SECONDS: ${QUOTE_CACHE_TTL_SECONDS:-30}
-      NEWS_CACHE_TTL_SECONDS: ${NEWS_CACHE_TTL_SECONDS:-300}
+      <<: *app-env
+      WORKER_IDLE_SECONDS: ${WORKER_IDLE_SECONDS:-60}
       OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-zia-trader-worker}
-      REQUIRE_ALEMBIC_HEAD: "true"
-      NEURAL_MODELS_ENABLED: "false"
-      BACKTEST_USE_ENSEMBLE: "false"
-      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://localhost:4317}
-    volumes:
-      - app_data:/app/data
-      - app_models:/app/models
-      - app_logs:/app/logs
-    depends_on:
-      db-init:
-        condition: service_completed_successfully
-      redis:
-        condition: service_healthy
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+    volumes: *app-volumes
+    depends_on: *app-depends
+    networks: [backend]
+    <<: *hardening
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,time,pathlib; d=json.loads(pathlib.Path('/app/data/zia_worker_heartbeat.json').read_text()); assert d['healthy'] and time.time()-d['timestamp']<180"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
-  market-snapshot-collector:
-    profiles: ["collector"]
-    build:
-      context: .
-      dockerfile: Dockerfile
+  frontend:
+    image: ${FRONTEND_IMAGE:-zia-trader-frontend:local}
+    build: {context: ., dockerfile: Dockerfile.frontend}
     restart: unless-stopped
-    command: ["python", "scripts/collect_market_snapshots.py", "--symbols", "${SNAPSHOT_SYMBOLS:-BTCUSDT,ETHUSDT}", "--intervals", "${SNAPSHOT_INTERVALS:-1h,4h}", "--limit", "${SNAPSHOT_LIMIT:-250}", "--concurrency", "${SNAPSHOT_CONCURRENCY:-4}", "--interval-seconds", "60", "--output-dir", "/app/data/market_snapshots"]
-    environment:
-      ENVIRONMENT: production
-      BINANCE_MODE: simulated
-      BINANCE_PUBLIC_BASE_URL: ${BINANCE_PUBLIC_BASE_URL:-https://data-api.binance.vision}
-      LIVE_TRADING_ENABLED: "false"
-      LIVE_MODE: "false"
-      LIVE_KILL_SWITCH: "true"
-      AUTONOMOUS_TRADING_ENABLED: "false"
-      MANUAL_TRADING_ENABLED: "false"
-      SHADOW_MODE_ENABLED: "true"
-    volumes:
-      - app_data:/app/data
     read_only: true
     tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-
-  model-drift-monitor:
-    profiles: ["model-monitor"]
-    build:
-      context: .
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    command:
-      - python
-      - -m
-      - learning.model_drift_scheduler
-      - --dataset
-      - ${MODEL_DRIFT_DATASET_PATH:-/app/data/model_drift_latest.csv}
-      - --model-dir
-      - /app/models
-      - --interval-seconds
-      - ${MODEL_DRIFT_INTERVAL_SECONDS:-3600}
-      - --min-rows
-      - ${MODEL_DRIFT_MIN_ROWS:-30}
-      - --window-rows
-      - ${MODEL_DRIFT_WINDOW_ROWS:-256}
-      - --report-path
-      - /app/data/model_drift_reports/latest.json
-    environment:
-      ENVIRONMENT: production
-      AUTO_START_ENGINES: "false"
-      AUTONOMOUS_TRADING_ENABLED: "false"
-      MANUAL_TRADING_ENABLED: "false"
-      NEURAL_MODELS_ENABLED: "false"
-      LIVE_TRADING_ENABLED: "false"
-      LIVE_MODE: "false"
-      LIVE_KILL_SWITCH: "true"
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-    volumes:
-      - app_data:/app/data
-      - app_models:/app/models
+      - "/tmp:size=32m,mode=1777"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [edge]
     depends_on:
-      db-init:
-        condition: service_completed_successfully
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-
-  monthly-backtest:
-    profiles: ["jobs"]
-    build:
-      context: .
-      dockerfile: Dockerfile
-    command: ["python", "-m", "scripts.run_monthly_backtest", "--symbols", "${BACKTEST_SYMBOLS:-BTCUSDT,ETHUSDT,SOLUSDT}", "--interval", "${BACKTEST_INTERVAL:-1h}", "--days", "${BACKTEST_DAYS:-31}", "--data-dir", "/app/data/monthly_backtest", "--output", "/app/data/monthly_backtest_result.json"]
-    environment:
-      ENVIRONMENT: production
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
-      BINANCE_MODE: simulated
-      BINANCE_PUBLIC_BASE_URL: ${BINANCE_PUBLIC_BASE_URL:-https://data-api.binance.vision}
-      LIVE_TRADING_ENABLED: "false"
-      LIVE_MODE: "false"
-      LIVE_KILL_SWITCH: "true"
-      AUTONOMOUS_TRADING_ENABLED: "false"
-      MANUAL_TRADING_ENABLED: "false"
-      SHADOW_MODE_ENABLED: "true"
-      FRICTION_ENABLED: "true"
-      FRICTION_SLEEP_ENABLED: "false"
-    volumes:
-      - app_data:/app/data
-      - app_models:/app/models
-      - app_logs:/app/logs
-    depends_on:
-      db-init:
-        condition: service_completed_successfully
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/livez"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
 
   nginx:
     profiles: ["proxy"]
-    image: nginx:1.27-alpine
+    image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
     restart: unless-stopped
     depends_on:
-      api:
-        condition: service_healthy
+      api: {condition: service_healthy}
+      frontend: {condition: service_healthy}
     ports:
       - "${HTTPS_BIND_ADDRESS:-127.0.0.1}:${HTTPS_PORT:-8443}:443"
+      - "${HTTPS_BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:80"
     volumes:
       - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./deploy/tls:/etc/nginx/certs:ro
-    read_only: true
+      - ./${TLS_DIR:?set TLS_DIR to a restricted host directory}:/etc/nginx/certs:ro
+    networks: [edge, edge_public]
     tmpfs:
-      - /var/cache/nginx
-      - /var/run
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+      - "/var/cache/nginx:size=16m"
+      - "/var/run:size=1m"
+    # B19: entrypoint oficial (root master) faz chown/setuid dos workers nginx.
+    cap_add: [CHOWN, SETUID, SETGID]
+    <<: *hardening
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1/livez"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
-  prometheus:
-    profiles: ["observability"]
-    image: prom/prometheus:v2.54.1
+  market-snapshot-collector:
+    profiles: ["collector"]
+    image: ${APP_IMAGE:-zia-trader:local}
+    build: *app-build
     restart: unless-stopped
-    command:
-      - --config.file=/etc/prometheus/prometheus.yml
-      - --storage.tsdb.path=/prometheus
-      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}
-    volumes:
-      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./deploy/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
-      - prometheus_data:/prometheus
-    depends_on:
-      api:
-        condition: service_healthy
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+    command: ["python", "scripts/collect_market_snapshots.py", "--symbols", "${SNAPSHOT_SYMBOLS:-BTCUSDT,ETHUSDT}", "--intervals", "${SNAPSHOT_INTERVALS:-1h,4h}", "--limit", "${SNAPSHOT_LIMIT:-250}", "--concurrency", "${SNAPSHOT_CONCURRENCY:-4}", "--interval-seconds", "60", "--output-dir", "/app/data/market_snapshots"]
+    environment:
+      <<: *app-env
+      OTEL_ENABLED: "false"
+    volumes: [app_data:/app/data]
+    networks: [backend, market_public]
+    <<: *hardening
+
+  model-drift-monitor:
+    profiles: ["model-monitor"]
+    image: ${APP_IMAGE:-zia-trader:local}
+    build: *app-build
+    restart: unless-stopped
+    command: ["python", "-m", "learning.model_drift_scheduler", "--dataset", "${MODEL_DRIFT_DATASET_PATH:-/app/data/model_drift_latest.csv}", "--model-dir", "/app/models", "--interval-seconds", "${MODEL_DRIFT_INTERVAL_SECONDS:-3600}", "--min-rows", "${MODEL_DRIFT_MIN_ROWS:-30}", "--window-rows", "${MODEL_DRIFT_WINDOW_ROWS:-256}", "--report-path", "/app/data/model_drift_reports/latest.json"]
+    environment: *app-env
+    volumes: [app_data:/app/data, app_models:/app/models]
+    networks: [backend]
+    depends_on: *app-depends
+    <<: *hardening
+
+  monthly-backtest:
+    profiles: ["jobs"]
+    image: ${APP_IMAGE:-zia-trader:local}
+    build: *app-build
+    restart: "no"
+    command: ["python", "-m", "scripts.run_monthly_backtest", "--symbols", "${BACKTEST_SYMBOLS:-BTCUSDT,ETHUSDT,SOLUSDT}", "--interval", "${BACKTEST_INTERVAL:-1h}", "--days", "${BACKTEST_DAYS:-31}", "--data-dir", "/app/data/monthly_backtest", "--output", "/app/data/monthly_backtest_result.json"]
+    environment:
+      <<: *app-env
+      FRICTION_ENABLED: "true"
+      FRICTION_SLEEP_ENABLED: "false"
+    volumes: *app-volumes
+    networks: [backend, market_public]
+    depends_on: *app-depends
+    <<: *hardening
 
   news-ingest:
     profiles: ["jobs"]
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-zia-trader:local}
+    build: *app-build
+    restart: "no"
     command: ["python", "scripts/ingest_news.py", "--symbols", "${BACKTEST_SYMBOLS:-BTCUSDT,ETHUSDT,SOLUSDT}", "--database-url", "postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}"]
     environment:
-      ENVIRONMENT: production
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      BINANCE_MODE: simulated
-      LIVE_TRADING_ENABLED: "false"
-      LIVE_MODE: "false"
-      LIVE_KILL_SWITCH: "true"
-      AUTONOMOUS_TRADING_ENABLED: "false"
-      SHADOW_MODE_ENABLED: "true"
+      <<: *app-env
       ALPHA_VANTAGE_API_KEY: ${ALPHA_VANTAGE_API_KEY:-}
       BENZINGA_API_KEY: ${BENZINGA_API_KEY:-}
       MARKETAUX_API_KEY: ${MARKETAUX_API_KEY:-}
@@ -371,15 +281,33 @@ services:
       NEWSAPI_API_KEY: ${NEWSAPI_API_KEY:-}
       COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
       CRYPTOPANIC_API_KEY: ${CRYPTOPANIC_API_KEY:-}
+    volumes: [app_data:/app/data]
+    networks: [backend, market_public]
+    depends_on: *app-depends
+    <<: *hardening
+
+  prometheus:
+    profiles: ["observability"]
+    image: prom/prometheus:v2.54.1@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}", "--web.listen-address=127.0.0.1:9090"]
     volumes:
-      - app_data:/app/data
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus_data:/prometheus
+      - ${METRICS_TOKEN_FILE:-./deploy/secrets/metrics_token}:/etc/prometheus/metrics_token:ro
+    networks: [backend]
     depends_on:
-      db-init:
-        condition: service_completed_successfully
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
+      api: {condition: service_started}
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 256
+
+networks:
+  backend: {internal: true}
+  edge: {internal: true}
+  edge_public: {}
+  market_public: {}
 
 volumes:
   postgres_data:

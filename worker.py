@@ -3,16 +3,43 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import os
+import time
+from pathlib import Path
 
 from config.settings import settings
 from core.manager import TradingManager
 from database_manager import DatabaseManager
 from monitoring.structured_logging import configure_json_logging
 from config.startup_validation import validate_startup_configuration
+from monitoring.metrics import WORKER_HEALTHY, WORKER_HEARTBEAT_TIMESTAMP, WORKER_RESTARTS
 
 configure_json_logging()
 logger = logging.getLogger(__name__)
+
+
+def _heartbeat(path: Path, healthy: bool) -> None:
+    """Atomic, non-sensitive heartbeat; no exchange or account data."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    temporary.write_text(json.dumps({"timestamp": time.time(), "pid": os.getpid(), "healthy": healthy, "trading_started": False}), encoding="utf-8")
+    os.replace(temporary, path)
+    WORKER_HEARTBEAT_TIMESTAMP.set(time.time())
+    WORKER_HEALTHY.set(int(healthy))
+
+
+async def _infrastructure_probe(manager: TradingManager) -> bool:
+    def probe() -> bool:
+        with manager.db_manager.engine.connect() as connection:
+            connection.exec_driver_sql("SELECT 1")
+        health = manager.redis_cache.health()
+        if bool(getattr(settings, "REQUIRE_PERSISTENT_REDIS", False)) and not health.get("persistent"):
+            return False
+        return bool(health.get("reachable", False)) if health.get("persistent") else True
+
+    return await asyncio.wait_for(asyncio.to_thread(probe), timeout=5.0)
 
 
 async def run_worker() -> None:
@@ -36,7 +63,17 @@ async def run_worker() -> None:
             logger.info("AUTO_START_ENGINES=false; serviços de infraestrutura verificados, nenhum motor de negociação será iniciado.")
             if reconciliation_status != "ok":
                 logger.warning("Reconciliação exige intervenção; engines permanecem bloqueadas: %s", reconciliation)
-            return
+            idle_seconds = int(getattr(settings, "WORKER_IDLE_SECONDS", 0))
+            if idle_seconds <= 0:
+                return
+            WORKER_RESTARTS.inc()
+            heartbeat_path = Path(str(getattr(settings, "WORKER_HEARTBEAT_PATH", "/tmp/zia_worker_heartbeat.json")))
+            while True:
+                _heartbeat(heartbeat_path, reconciliation_status == "ok")
+                await asyncio.sleep(idle_seconds)
+                if not await _infrastructure_probe(manager):
+                    _heartbeat(heartbeat_path, False)
+                    raise RuntimeError("worker idle: dependência persistente indisponível; aguardar supervisão")
 
         if reconciliation_status != "ok":
             logger.error("Reconciliação não saudável/completa; motores permanecem bloqueados: %s", reconciliation)

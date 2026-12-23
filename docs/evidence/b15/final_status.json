@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-12-21T23:40:29.939924+00:00",
+  "code_version": "working_tree",
+  "dataset_id": null,
+  "model_id": null,
+  "execution_mode": "local_engineering_tests_only",
+  "scenario": "B15_preflight_candles_and_full_regression",
+  "expected": "local contracts pass; external Testnet restriction explicit",
+  "actual": {
+    "preflight": {
+      "passed": 10,
+      "failed": 0
+    },
+    "b15_focused": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "consolidated_focused": {
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_local": {
+      "passed": 832,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 2
+    },
+    "full_including_optin": {
+      "passed": 830,
+      "failed": 4,
+      "skipped": 0,
+      "local_failures_resolved": 2,
+      "external_failures": 2
+    },
+    "testnet_http_status": "200 preflight; 451 in two later opt-in account GETs",
+    "orders_sent": 0,
+    "production_eligible": false
+  },
+  "result": "PASSED_LOCAL_EXTERNAL_BLOCKED",
+  "errors": [
+    "Testnet intermittent restricted_location; no bypass"
+  ],
+  "limitations": [
+    "No real model promotion, production, soak, browser E2E, remote fills or VPS qualification",
+    "Candle analysis is not PnL/backtest evidence"
+  ]
+}

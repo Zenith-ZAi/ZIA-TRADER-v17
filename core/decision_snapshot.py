@@ -45,10 +45,11 @@ def build_decision_snapshot(
     dataset_path: str | None = None,
     dataset_sha256: str | None = None,
     feature_context: Any = None,
+    snapshot_id: str | None = None,
 ) -> dict[str, Any]:
     observed = observed_at or datetime.now(timezone.utc)
     return {
-        "snapshot_id": f"snap_{uuid.uuid4().hex}",
+        "snapshot_id": str(snapshot_id or f"snap_{uuid.uuid4().hex}"),
         "symbol": str(symbol),
         "timeframe": str(timeframe),
         "mode": str(mode),
@@ -61,4 +62,48 @@ def build_decision_snapshot(
         "confidence": float(confidence or 0.0),
         "gate_status": str(gate_status or "blocked"),
         "before_context": _stable(before_context),
+    }
+
+
+def build_feed_hold_observation(
+    *,
+    symbol: str,
+    reason: str,
+    observed_at: datetime | None = None,
+    timeframe: str = "",
+) -> dict[str, Any]:
+    """HOLD explícito quando o feed falha; nunca inventa preço ou confiança.
+
+    O registro é uma observação de shadow com ``risk_valid=False`` e
+    ``feed_gate=blocked``; o motor não tenta compensar dados ausentes com
+    candle sintético.
+    """
+    observed = observed_at or datetime.now(timezone.utc)
+    detail = str(reason or "feed indisponível")[:500]
+    return {
+        "symbol": str(symbol or "unknown"),
+        "observed_at": observed,
+        "mode": "shadow",
+        "action": "hold",
+        "candidate_action": "hold",
+        "confidence": 0.0,
+        "model_action": "hold",
+        "model_confidence": 0.0,
+        "market_signal_action": "hold",
+        "market_signal_confidence": 0.0,
+        "price": 0.0,
+        "news_sentiment": 0.0,
+        "trend_score": 0.0,
+        "event_blocked": False,
+        "risk_valid": False,
+        "decision_latency_ms": 0.0,
+        "news_latency_ms": 0.0,
+        "metadata_json": {
+            "feed_gate": "blocked",
+            "feed_reason": detail,
+            "timeframe": str(timeframe or ""),
+            "source": "feed_unavailable",
+            "data_valid": False,
+            "data_fresh": False,
+        },
     }

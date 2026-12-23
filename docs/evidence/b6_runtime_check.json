@@ -1,0 +1,31 @@
+{
+  "status": "PASSED",
+  "ready": true,
+  "neural_ready": true,
+  "ensemble_ready": true,
+  "ensemble_version": "ensemble-25609ee80003-s42-20261210T011826013369Z",
+  "ensemble_load_status": "loaded_active",
+  "versions": {
+    "transformer": "transformer-25609ee80003-s42-20261210T011759337797Z",
+    "lstm": "lstm-25609ee80003-s42-20261210T011825968827Z"
+  },
+  "scaler_dimensions": {
+    "transformer": {
+      "feature_mean": 10,
+      "feature_std": 10,
+      "target_scale": 0.011546111665666103
+    },
+    "lstm": {
+      "feature_mean": 10,
+      "feature_std": 10,
+      "target_scale": 0.011546111665666103
+    }
+  },
+  "weights": {
+    "transformer": 0.3,
+    "lstm": 0.3,
+    "ensemble": 0.4
+  },
+  "artifact_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models",
+  "note": "artefatos sintéticos de validação de runtime; produção exige dataset autorizado"
+}

@@ -1,92 +1,183 @@
+name: ${DOCKER_COMPOSE_PROJECT_NAME:-zia-trader-sandbox}
+# Development/Sandbox only: fixed local passwords, no real trading credentials.
+# PostgreSQL/Redis have no published ports; only 127.0.0.1 API is reachable.
+x-sandbox-env: &sandbox-env
+  ENVIRONMENT: development
+  AUTO_START_ENGINES: "false"
+  DEMO_AUTH_ENABLED: "false"
+  AUTH_MODE: env
+  AUTH_USERNAME: sandbox
+  AUTH_PASSWORD: sandbox-local-only-not-for-staging
+  SECRET_KEY: sandbox-local-only-not-for-staging-secret
+  DATABASE_URL: postgresql+psycopg2://zia:sandbox-local-only@db:5432/zia_trader
+  REDIS_URL: redis://redis:6379/0
+  REQUIRE_PERSISTENT_DATABASE: "true"
+  REQUIRE_PERSISTENT_REDIS: "true"
+  REQUIRE_ALEMBIC_HEAD: "true"
+  BINANCE_MODE: simulated
+  BINANCE_API_KEY: ""
+  BINANCE_SECRET_KEY: ""
+  LIVE_TRADING_ENABLED: "false"
+  LIVE_MODE: "false"
+  LIVE_KILL_SWITCH: "true"
+  AUTONOMOUS_TRADING_ENABLED: "false"
+  MANUAL_TRADING_ENABLED: "false"
+  NEURAL_MODELS_ENABLED: "false"
+  SHADOW_MODE_ENABLED: "true"
+  API_PORT: "8000"
+  CORS_ALLOWED_ORIGINS: http://127.0.0.1
+  OTEL_ENABLED: "false"
+x-app-hardening: &app-hardening
+  read_only: true
+  tmpfs:
+      - "/tmp:size=64m,mode=1777"
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    restart: unless-stopped  # B19.1: restart simultâneo não pode deixar serviço parado
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-zia_trader}
-      POSTGRES_USER: ${POSTGRES_USER:-zia}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the environment}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+      POSTGRES_DB: zia_trader
+      POSTGRES_USER: zia
+      POSTGRES_PASSWORD: sandbox-local-only
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    networks: [backend]
+    security_opt: [no-new-privileges:true]
+    # B18: entrypoint oficial faz chown/gosu para o usuário postgres.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U zia -d zia_trader"]
       interval: 5s
       timeout: 5s
-      retries: 10
-
+      retries: 20
   redis:
-    image: redis:7-alpine
-    command: ["redis-server", "--appendonly", "yes"]
-    volumes:
-      - redis_data:/data
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    volumes: [redis_data:/data]
+    networks: [backend]
+    security_opt: [no-new-privileges:true]
+    # B19: entrypoint oficial faz chown /data + setpriv para o usuário redis.
+    # DAC_OVERRIDE: no restart o AOF (appendonlydir 0700 do uid redis) precisa ser
+    # percorrido pelo entrypoint root para o chown; sem ele o redis não reinicia.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
-      retries: 10
-
-  api:
-    build: .
-    command: ["python", "main.py"]
+      retries: 20
+  db-init:
+    build: {context: ., dockerfile: Dockerfile}
+    image: zia-trader:b18-sandbox
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
     environment:
-      ENVIRONMENT: production
-      AUTO_START_ENGINES: "false"
-      DEMO_AUTH_ENABLED: "false"
-      BINANCE_MODE: ${BINANCE_MODE:-simulated}
-      BINANCE_BASE_URL: ${BINANCE_BASE_URL-}
-      BINANCE_BASE_URL_DEMO: ${BINANCE_BASE_URL_DEMO:-https://demo-api.binance.com/api}
-      BINANCE_BASE_URL_TESTNET: ${BINANCE_BASE_URL_TESTNET:-https://testnet.binance.vision/api}
-      BINANCE_DEMO_BASE_URL: ${BINANCE_DEMO_BASE_URL:-}
-      BINANCE_SPOT_BASE_URL: ${BINANCE_SPOT_BASE_URL:-}
-      BINANCE_DEMO_API_KEY: ${BINANCE_DEMO_API_KEY:-}
-      BINANCE_DEMO_SECRET_KEY: ${BINANCE_DEMO_SECRET_KEY:-}
-      BINANCE_API_KEY: ${BINANCE_API_KEY:-}
-      BINANCE_SECRET_KEY: ${BINANCE_SECRET_KEY:-}
-      BINANCE_PRELOAD_EXCHANGE_INFO: ${BINANCE_PRELOAD_EXCHANGE_INFO:-false}
-      AUTH_MODE: env
-      AUTH_USERNAME: ${AUTH_USERNAME:?set AUTH_USERNAME in the environment}
-      AUTH_PASSWORD: ${AUTH_PASSWORD:?set AUTH_PASSWORD in the environment}
-      DATABASE_URL: postgresql+psycopg2://zia:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-zia_trader}
-      REDIS_URL: redis://redis:6379/0
-      API_PORT: "8000"
-      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in the environment}
-    ports:
-      - "8000:8000"
+      DATABASE_URL: postgresql+psycopg2://zia:sandbox-local-only@db:5432/zia_trader
+    networks: [backend]
     depends_on:
-      db:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs:
+      - "/tmp:size=32m,mode=1777"
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  api:
+    build: {context: ., dockerfile: Dockerfile}
+    image: zia-trader:b18-sandbox
+    # B19.1: se o PostgreSQL ainda estiver subindo após restart em lote, uvicorn sai
+    # com STARTUP_FAILURE (3); a política religa o serviço (mesma regra do VPS).
+    restart: unless-stopped
+    command: ["python", "main.py"]
+    environment: *sandbox-env
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [app_data:/app/data, app_models:/app/models, app_logs:/app/logs]
+    networks: [backend, edge]
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    <<: *app-hardening
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
   worker:
-    build: .
+    image: zia-trader:b18-sandbox
+    build: {context: ., dockerfile: Dockerfile}
+    restart: unless-stopped
     command: ["python", "worker.py"]
     environment:
-      ENVIRONMENT: production
-      AUTO_START_ENGINES: "false"
-      DEMO_AUTH_ENABLED: "false"
-      BINANCE_MODE: ${BINANCE_MODE:-simulated}
-      BINANCE_BASE_URL: ${BINANCE_BASE_URL-}
-      BINANCE_BASE_URL_DEMO: ${BINANCE_BASE_URL_DEMO:-https://demo-api.binance.com/api}
-      BINANCE_BASE_URL_TESTNET: ${BINANCE_BASE_URL_TESTNET:-https://testnet.binance.vision/api}
-      BINANCE_DEMO_BASE_URL: ${BINANCE_DEMO_BASE_URL:-}
-      BINANCE_SPOT_BASE_URL: ${BINANCE_SPOT_BASE_URL:-}
-      BINANCE_DEMO_API_KEY: ${BINANCE_DEMO_API_KEY:-}
-      BINANCE_DEMO_SECRET_KEY: ${BINANCE_DEMO_SECRET_KEY:-}
-      BINANCE_API_KEY: ${BINANCE_API_KEY:-}
-      BINANCE_SECRET_KEY: ${BINANCE_SECRET_KEY:-}
-      BINANCE_PRELOAD_EXCHANGE_INFO: ${BINANCE_PRELOAD_EXCHANGE_INFO:-false}
-      AUTH_MODE: env
-      AUTH_USERNAME: ${AUTH_USERNAME:?set AUTH_USERNAME in the environment}
-      AUTH_PASSWORD: ${AUTH_PASSWORD:?set AUTH_PASSWORD in the environment}
-      DATABASE_URL: postgresql+psycopg2://zia:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-zia_trader}
-      REDIS_URL: redis://redis:6379/0
-      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in the environment}
+      <<: *sandbox-env
+      WORKER_IDLE_SECONDS: "60"
+      WORKER_HEARTBEAT_PATH: /app/data/zia_worker_heartbeat.json
+    volumes: [app_data:/app/data, app_models:/app/models, app_logs:/app/logs]
+    networks: [backend]
     depends_on:
-      db:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-
+      db-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    <<: *app-hardening
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,time,pathlib; d=json.loads(pathlib.Path('/app/data/zia_worker_heartbeat.json').read_text()); assert d['healthy'] and time.time()-d['timestamp']<180"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+  frontend:
+    build: {context: ., dockerfile: Dockerfile.frontend}
+    image: zia-trader-frontend:b18-sandbox
+    restart: unless-stopped
+    networks: [edge]
+    depends_on:
+      api: {condition: service_healthy}
+    read_only: true
+    tmpfs:
+      - "/tmp:size=32m,mode=1777"
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/livez"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+  nginx:
+    # B19: mesma imagem e config do VPS; TLS de teste em deploy/tls (nunca produção).
+    profiles: ["proxy"]
+    image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+      frontend: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${HTTPS_PORT:-8443}:443"
+      - "127.0.0.1:${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./${TLS_DIR:-deploy/tls}:/etc/nginx/certs:ro
+    networks: [edge, edge_public]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - "/tmp:size=32m,mode=1777,uid=101,gid=101"
+      - "/var/cache/nginx:size=16m"
+      - "/var/run:size=1m"
+    cap_add: [CHOWN, SETUID, SETGID]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1/livez"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  backend: {internal: true}
+  edge: {internal: true}
+  edge_public: {}
 volumes:
   postgres_data:
   redis_data:
+  app_data:
+  app_models:
+  app_logs:

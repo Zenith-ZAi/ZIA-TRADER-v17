@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 !.env.vps.example
+!.env.staging.example
+!.env.production.example
+!deploy/secrets/.gitkeep
 *.pem
 *.key
 secrets/
@@ -53,3 +56,5 @@ checkpoints/
 .engineering/logs/
 .engineering/temporary/
 .engineering/experiments/
+deploy/secrets/*
+deploy/tls/

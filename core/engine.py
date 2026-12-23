@@ -1,5 +1,6 @@
 import asyncio
 import json
+import uuid
 import pandas as pd
 import numpy as np
 import logging
@@ -16,6 +17,7 @@ from ai.price_transformer_model import PriceTransformerModel
 from ai.price_lstm_model import PriceLSTMModel
 from ai.ensemble_model import EnsembleModel
 from ai.feature_pipeline import FEATURE_SCHEMA_VERSION
+from ai.refined_features import build_refined_features
 from core.feature_pipeline import FeaturePipeline
 import torch
 from risk.risk_ai import RiskAI
@@ -26,7 +28,8 @@ from core.market_signals import calculate_market_signal, detect_reversal_signal
 from core.event_guard import EconomicEventGuard
 from core.pullback_strategy import PullbackSignalCache
 from core.pullback_registry import PullbackCacheRegistry
-from core.decision_snapshot import build_decision_snapshot
+from core.decision_snapshot import build_decision_snapshot, build_feed_hold_observation
+from core.decision_trace import build_decision_trace, build_feed_blocked_trace
 from core.pattern_memory import PatternMemory, build_pattern_signature
 from core.position_policy import evaluate_position_exit
 from core.multi_timeframe import combine_timeframe_signals, parse_timeframes
@@ -39,7 +42,9 @@ from core.data_feeds import FeedUnavailable, MultiTimeframeFeed
 from core.regime_detector import MarketRegimeDetector
 from core.trend_alignment import TrendAlignmentFilter
 from core.model_voting import aggregate_model_votes
+from execution.trading_gates import MODEL_NAMES
 from learning.model_registry import ModelRegistryStore
+from learning.neural_training import predict_neural_return
 from core.dataset_integrity import sha256_file
 from execution.live_authorization import autonomous_submission_block_reason
 
@@ -65,7 +70,7 @@ class RoboTraderUnified:
         self.exchange_connector = exchange_connector
         self.order_manager = None
 
-        self.risk_ai = RiskAI(self.settings, self.db_manager)
+        self.risk_ai = RiskAI(self.settings, self.db_manager, self.account_id)
         self.redis_cache = redis_cache or RedisCache(self.settings.REDIS_URL)
         self.pullback_registry = pullback_registry or PullbackCacheRegistry()
         self.event_guard = EconomicEventGuard(
@@ -99,6 +104,8 @@ class RoboTraderUnified:
             lstm_output_size = self.settings.LSTM_OUTPUT_DIM
             self.lstm_model = PriceLSTMModel(input_dim, lstm_hidden_size, lstm_num_layers, lstm_output_size)
             self.neural_model_versions: Dict[str, str] = {}
+            self.neural_preprocessing: Dict[str, Dict[str, Any]] = {}
+            self.neural_production_eligible: Dict[str, bool] = {}
             self.neural_models_ready = self._load_neural_weights()
             self.ensemble_model = EnsembleModel(
                 self.settings.ENSEMBLE_MODEL_DIR,
@@ -126,6 +133,8 @@ class RoboTraderUnified:
 
     def _load_neural_weights(self) -> bool:
         self.neural_model_versions = {}
+        self.neural_preprocessing = {}
+        self.neural_production_eligible = {}
         if not self.settings.NEURAL_MODELS_ENABLED:
             logger.info("Redes neurais desativadas por NEURAL_MODELS_ENABLED=false.")
             return False
@@ -163,19 +172,97 @@ class RoboTraderUnified:
                 )
                 if not required:
                     raise ValueError(f"manifesto incompatível/incompleto: {manifest_path}")
+                if metadata.get("production_eligible") is True:
+                    provenance = metadata.get("dataset_provenance") or {}
+                    if (
+                        provenance.get("real_market_certified") is not True
+                        or len(str(metadata.get("dataset_manifest_sha256") or "")) != 64
+                        or not str(metadata.get("scaler_version") or "").startswith("scaler-")
+                        or len(str(metadata.get("scaler_sha256") or "")) != 64
+                    ):
+                        raise ValueError(
+                            f"artefato {name} marcado para produção sem proveniência/scaler versionado"
+                        )
                 if not registry.verify_active_artifact(name, str(metadata["model_version"]), artifact_hash):
                     raise ValueError(f"artefato {name} não está ativo com o hash atual no registry")
-                verified[name] = metadata
+                feature_mean = metadata.get("feature_mean")
+                feature_std = metadata.get("feature_std")
+                target_mean = metadata.get("target_mean", 0.0)
+                target_scale = metadata.get("target_scale", 1.0)
+                if (
+                    not isinstance(feature_mean, list)
+                    or not isinstance(feature_std, list)
+                    or len(feature_mean) != int(self.settings.TRANSFORMER_INPUT_DIM)
+                    or len(feature_std) != len(feature_mean)
+                    or not all(np.isfinite(float(v)) for v in feature_mean + feature_std)
+                    or any(float(v) <= 0.0 for v in feature_std)
+                    or not np.isfinite([float(target_mean), float(target_scale)]).all()
+                    or float(target_scale) <= 0.0
+                ):
+                    raise ValueError(f"scaler ausente/inválido no manifesto {name}")
+                verified[name] = {
+                    **metadata,
+                    "_feature_mean": np.asarray(feature_mean, dtype=np.float32),
+                    "_feature_std": np.asarray(feature_std, dtype=np.float32),
+                    "_target_mean": float(target_mean),
+                    "_target_scale": float(target_scale),
+                }
 
             self.transformer_model.load_state_dict(torch.load(transformer_path, map_location="cpu", weights_only=True))
             self.lstm_model.load_state_dict(torch.load(lstm_path, map_location="cpu", weights_only=True))
             self.neural_model_versions = {name: str(meta["model_version"]) for name, meta in verified.items()}
+            self.neural_production_eligible = {
+                name: meta.get("production_eligible") is True for name, meta in verified.items()
+            }
+            self.neural_preprocessing = {
+                name: {
+                    "feature_mean": meta["_feature_mean"],
+                    "feature_std": meta["_feature_std"],
+                    "target_mean": meta["_target_mean"],
+                    "target_scale": meta["_target_scale"],
+                }
+                for name, meta in verified.items()
+            }
             logger.info("Redes neurais carregadas com manifestos ativos verificados: %s", self.neural_model_versions)
             return True
         except Exception as exc:
             self.neural_model_versions = {}
+            self.neural_production_eligible = {}
             logger.error("Pesos neurais rejeitados: %s", exc)
             return False
+
+    def _model_approval_report(self) -> Dict[str, Any]:
+        """Aprovação explícita usada pelo gate G4 do OrderManager.
+
+        Um artefato sintético, um modelo apenas carregado ou um Ensemble sem
+        versão ativa nunca é promovido implicitamente para produção.
+        """
+        versions = dict(self.neural_model_versions)
+        ensemble_version = str(getattr(self.ensemble_model, "metadata", {}).get("model_version") or "")
+        if ensemble_version:
+            versions["ensemble"] = ensemble_version
+        eligibility = {
+            "transformer": bool(self.neural_production_eligible.get("transformer")),
+            "lstm": bool(self.neural_production_eligible.get("lstm")),
+            "ensemble": bool(getattr(self.ensemble_model, "metadata", {}).get("production_eligible") is True),
+        }
+        complete_versions = set(versions) == MODEL_NAMES and all(str(value or "") for value in versions.values())
+        approved = bool(self.neural_models_ready and self.ensemble_model.is_trained and complete_versions and all(eligibility.values()))
+        reasons = []
+        if not self.neural_models_ready:
+            reasons.append("Transformer/LSTM não carregados com manifesto ativo")
+        if not self.ensemble_model.is_trained:
+            reasons.append("Ensemble sem artefato treinado/ativo")
+        if not complete_versions:
+            reasons.append("versões dos três modelos incompletas")
+        if not all(eligibility.values()):
+            reasons.append("um ou mais modelos não são production_eligible")
+        return {
+            "approved": approved,
+            "model_versions": versions,
+            "production_eligible": eligibility,
+            "reasons": reasons,
+        }
 
     @staticmethod
     def _price_change_to_signal(value: float) -> tuple[str, float]:
@@ -192,6 +279,22 @@ class RoboTraderUnified:
 
     async def reconcile_runtime_positions(self) -> int:
         restored = 0
+        ledger_positions = self.db_manager.get_open_position_ledger(self.account_id)
+        for position in ledger_positions:
+            key = f"position_{position.symbol}"
+            if await self.redis_cache.get_state(key) is None:
+                await self.redis_cache.set_state(key, {
+                    "symbol": position.symbol,
+                    "action": position.action,
+                    "quantity": position.quantity,
+                    "entry_price": position.average_entry_price,
+                    "stop_loss": position.stop_loss,
+                    "take_profit": position.take_profit,
+                    "breakeven_trigger": position.breakeven_trigger,
+                    "status": "open",
+                    "order_id": position.last_order_id,
+                })
+                restored += 1
         for position in self.db_manager.get_open_runtime_positions(self.account_id):
             key = f"position_{position.symbol}"
             if await self.redis_cache.get_state(key) is None:
@@ -210,6 +313,44 @@ class RoboTraderUnified:
         if restored:
             logger.warning("%s posição(ões) restaurada(s) do estado persistente.", restored)
         return restored
+
+    def _record_feed_hold(self, symbol: str, exc: Exception) -> None:
+        """Persiste HOLD quando o feed é inválido/obsoleto; não cria candle falso."""
+        if not bool(getattr(self.settings, "SHADOW_MODE_ENABLED", True)):
+            return
+        try:
+            observed_at = datetime.now(timezone.utc)
+            observation = build_feed_hold_observation(
+                symbol=symbol,
+                reason=f"{type(exc).__name__}: {exc}",
+                timeframe=str(self.timeframe),
+                observed_at=observed_at,
+            )
+            trace = None
+            if bool(getattr(self.settings, "REFINED_DECISION_PERSISTENCE_ENABLED", True)):
+                trace = build_feed_blocked_trace(symbol, str(self.timeframe), observation["metadata_json"]["feed_reason"], observed_at)
+                observation["metadata_json"]["refined_decision"] = trace
+            self.db_manager.create_ai_observation(observation)
+            self.db_manager.create_decision_snapshot(build_decision_snapshot(
+                snapshot_id=str(trace["snapshot_id"]) if trace else None,
+                symbol=symbol,
+                timeframe=self.timeframe,
+                mode="shadow",
+                action="hold",
+                candidate_action="hold",
+                confidence=0.0,
+                gate_status="blocked",
+                before_context={
+                    "feed_gate": "blocked",
+                    "feed_reason": observation["metadata_json"]["feed_reason"],
+                    "data_valid": False,
+                    "data_fresh": False,
+                    **({"refined_decision": trace} if trace else {}),
+                },
+                observed_at=observation["observed_at"],
+            ))
+        except Exception as record_error:
+            logger.error("[%s] Falha ao persistir HOLD de feed: %s", symbol, record_error)
 
     async def start(self):
         """Inicia o motor de trading com resiliência a falhas de rede/API."""
@@ -235,9 +376,11 @@ class RoboTraderUnified:
                         current_price = current_market_data.get("last") if current_market_data else None
                     except FeedUnavailable as exc:
                         logger.error("Dados obrigatórios indisponíveis para %s: %s", symbol, exc)
+                        self._record_feed_hold(symbol, exc)
                         continue
                     except Exception as exc:
                         logger.error("Erro de conexão/API para %s: %s", symbol, exc)
+                        self._record_feed_hold(symbol, exc)
                         continue
 
                     if current_price is None:
@@ -273,6 +416,14 @@ class RoboTraderUnified:
                         model_features = self.feature_pipeline.build_features(historical_data).dropna()
                     except (TypeError, ValueError) as exc:
                         logger.warning("[%s] Features de modelo indisponíveis: %s", symbol, exc)
+                    refined_features = None
+                    refined_feature_error = ""
+                    if bool(getattr(self.settings, "REFINED_DECISION_PERSISTENCE_ENABLED", True)):
+                        try:
+                            refined_features = build_refined_features(historical_data)
+                        except (TypeError, ValueError, OverflowError) as exc:
+                            refined_feature_error = str(exc)
+                            logger.warning("[%s] Contexto refinado indisponível; decisão não autorizada: %s", symbol, exc)
 
                     prediction_action = "hold"
                     confidence = 0.0
@@ -293,15 +444,14 @@ class RoboTraderUnified:
                                 predictions.append({"model": name, "status": "invalid_schema"})
                         else:
                             try:
-                                input_tensor = torch.tensor(sequence, dtype=torch.float32).unsqueeze(1)
-                                input_tensor_lstm = input_tensor.transpose(0, 1)
-                                self.transformer_model.eval()
-                                self.lstm_model.eval()
-                                with torch.no_grad():
-                                    prediction_output = self.transformer_model(input_tensor)
-                                    prediction_output_lstm = self.lstm_model(input_tensor_lstm)
-                                predicted_price_change = float(prediction_output[-1, 0, 0].item())
-                                predicted_price_change_lstm = float(prediction_output_lstm[0, 0].item())
+                                transformer_scaler = self.neural_preprocessing.get("transformer") or {}
+                                lstm_scaler = self.neural_preprocessing.get("lstm") or {}
+                                predicted_price_change = predict_neural_return(
+                                    self.transformer_model, "transformer", sequence, transformer_scaler
+                                )
+                                predicted_price_change_lstm = predict_neural_return(
+                                    self.lstm_model, "lstm", sequence, lstm_scaler
+                                )
                                 if not np.isfinite([predicted_price_change, predicted_price_change_lstm]).all():
                                     raise ValueError("predição neural não finita")
                                 prediction_action, confidence = self._price_change_to_signal(predicted_price_change)
@@ -337,9 +487,17 @@ class RoboTraderUnified:
                     model_vote_report = aggregate_model_votes(
                         predictions,
                         self.settings.ENSEMBLE_WEIGHTS,
+                        # B5: ausência de qualquer artefato aprovado (incluindo o
+                        # Ensemble) é condição obrigatória de HOLD; pesos ausentes
+                        # não podem ser neutralizados nem redistribuídos.
+                        minimum_available_weight=1.0,
                         minimum_action_confidence=float(self.settings.MIN_CONFIDENCE_THRESHOLD),
                     )
                     model_vote_report["model_states"] = model_states
+                    approval = self._model_approval_report()
+                    model_vote_report["approval"] = approval
+                    model_vote_report["approved"] = approval["approved"]
+                    model_vote_report["model_versions"] = approval["model_versions"]
                     if self.ensemble_model.is_trained and self.ensemble_model._drift_hold_active():
                         model_vote_report.update({
                             "action": "hold",
@@ -580,6 +738,7 @@ class RoboTraderUnified:
                         "volume_analysis": volume_analysis,
                         "pre_market_gate": pre_market,
                         "order_flow": snapshot.order_flow,
+                        "model_vote": model_vote_report,
                     }
                     shadow_order_data = {
                         "symbol": symbol,
@@ -590,10 +749,64 @@ class RoboTraderUnified:
                     shadow_risk = {"valid": False, "reason": "sinal HOLD"}
                     if analysis["prediction"] in {"buy", "sell"}:
                         shadow_risk = self.risk_ai.validate_order(shadow_order_data, account_balance, market_context)
+                    feature_snapshot = {}
+                    if not model_features.empty:
+                        feature_snapshot = {key: float(value) for key, value in model_features.tail(1).iloc[0].to_dict().items() if np.isfinite(float(value))}
+                    refined_decision = None
+                    snapshot_id = f"snap_{uuid.uuid4().hex}"
+                    if bool(getattr(self.settings, "REFINED_DECISION_PERSISTENCE_ENABLED", True)):
+                        quality = (getattr(snapshot, "data_quality", {}) or {}).get(self.timeframe, {})
+                        gate_values = {
+                            "data_quality": bool(quality.get("valid") is True and not refined_feature_error and refined_features is not None and refined_features.model_ready),
+                            "model_vote": bool(model_vote_report.get("status") == "ready" and model_vote_report.get("action") == model_action),
+                            "model_approval": approval["approved"],
+                            "strategy_signal": market_signal.status == "good" and market_signal.action == model_action,
+                            "pullback": pullback_ok,
+                            "pattern_memory": pattern_ok,
+                            "event_guard": event_ok,
+                            "multi_timeframe": multi_timeframe_ok,
+                            "news": bool(news_gate.get("entry_allowed")),
+                            "pre_market": bool(pre_market.get("allowed")),
+                            "risk": shadow_risk.get("valid") is True,
+                            "trend_alignment": trend_alignment.get("passed") is True,
+                            "microstructure": microstructure.get("allowed") is True,
+                            "circuit_breaker": not circuit_breaker.get("tripped", True),
+                        }
+                        # Blocking gate reasons are recorded, not converted to True.
+                        gate_reasons = {
+                            "data_quality": refined_feature_error or quality.get("reason", "qualidade de feed não aprovada"),
+                            "model_vote": model_vote_report.get("reason", "votos incompletos/desacordo"),
+                            "model_approval": "; ".join(approval.get("reasons", [])),
+                            "strategy_signal": "; ".join(market_signal.reasons),
+                            "pullback": f"pullback={pullback_action}",
+                            "pattern_memory": pattern_match.reason if hasattr(pattern_match, "reason") else "padrão de mercado não confirmado",
+                            "event_guard": event_status.get("reason", "evento econômico bloqueante"),
+                            "multi_timeframe": "; ".join(multi_timeframe.get("reasons", [])),
+                            "news": news_gate.get("reason", "gate de notícias fechado"),
+                            "pre_market": pre_market.get("reason", "gate pré-mercado fechado"),
+                            "risk": shadow_risk.get("reason", "risco não validado"),
+                            "trend_alignment": "; ".join(trend_alignment.get("reasons", [])),
+                            "microstructure": "; ".join(microstructure.get("reasons", [])),
+                            "circuit_breaker": circuit_breaker.get("reason", "circuit breaker não aprovado"),
+                        }
+                        gates = {name: {"passed": passed, "reason": str(gate_reasons.get(name) or ("aprovado" if passed else "gate não aprovado"))} for name, passed in gate_values.items()}
+                        trace_action = model_action if model_action in {"buy", "sell"} else market_signal.candidate_action if market_signal.candidate_action in {"buy", "sell"} else "hold"
+                        refined_decision = build_decision_trace(
+                            symbol=symbol, timeframe=self.timeframe, mode="shadow", action=trace_action,
+                            candidate_action=market_signal.candidate_action, confidence=final_confidence,
+                            market_regime=regime_info.get("regime"), historical_data=historical_data,
+                            refined_features=refined_features, market_signal=market_signal,
+                            regime_info=regime_info, model_outputs=model_vote_report,
+                            strategy_evidence={"price": current_price, "pullback_signal": market_signal.pullback,
+                                               "reversal_signal": reversal_signal, "pattern_match": pattern_match.to_dict(),
+                                               "multi_timeframe": multi_timeframe, "volume_analysis": volume_analysis,
+                                               "trend_alignment": trend_alignment, "pre_market": pre_market,
+                                               "components": market_signal.indicators.get("components", {})},
+                            risk_assessment=shadow_risk, gates=gates,
+                            justification=list(market_signal.reasons) + trend_alignment.get("reasons", []),
+                            data_quality=quality, snapshot_id=snapshot_id,
+                        )
                     if self.settings.SHADOW_MODE_ENABLED:
-                        feature_snapshot = {}
-                        if not model_features.empty:
-                            feature_snapshot = {key: float(value) for key, value in model_features.tail(1).iloc[0].to_dict().items() if np.isfinite(float(value))}
                         self.db_manager.create_ai_observation({
                             "symbol": symbol,
                             "mode": "shadow",
@@ -636,6 +849,7 @@ class RoboTraderUnified:
                                 "features": feature_snapshot,
                                 "model_vote": model_vote_report,
                                 "risk_reason": shadow_risk.get("reason", ""),
+                                **({"refined_decision": refined_decision} if refined_decision else {}),
                             },
                         })
                         snapshot_context = {
@@ -659,8 +873,10 @@ class RoboTraderUnified:
                             "order_flow": snapshot.order_flow,
                             "risk_valid": bool(shadow_risk.get("valid", False)),
                             "risk_reason": shadow_risk.get("reason", ""),
+                            **({"refined_decision": refined_decision} if refined_decision else {}),
                         }
                         self.db_manager.create_decision_snapshot(build_decision_snapshot(
+                            snapshot_id=snapshot_id,
                             symbol=symbol,
                             timeframe=self.timeframe,
                             mode="shadow",
@@ -670,8 +886,24 @@ class RoboTraderUnified:
                             gate_status="allowed" if shadow_risk.get("valid") else "blocked",
                             before_context=snapshot_context,
                             feature_context=feature_snapshot,
+                            dataset_sha256=refined_decision["data_provenance"]["dataset_sha256"] if refined_decision else None,
                         ))
-                    
+                    elif refined_decision:
+                        # Persist evidence independently of observation logging.
+                        self.db_manager.create_decision_snapshot(build_decision_snapshot(
+                            snapshot_id=snapshot_id,
+                            symbol=symbol,
+                            timeframe=self.timeframe,
+                            mode="shadow",
+                            action=analysis["prediction"],
+                            candidate_action=market_signal.candidate_action,
+                            confidence=analysis["confidence"],
+                            gate_status="allowed" if shadow_risk.get("valid") else "blocked",
+                            before_context={"price": current_price, "refined_decision": refined_decision},
+                            feature_context=feature_snapshot,
+                            dataset_sha256=refined_decision["data_provenance"]["dataset_sha256"],
+                        ))
+
                     # 4. Risco e Execução: primeiro fecha; somente depois pode avaliar nova entrada.
                     exit_executed = False
                     if live_position and exit_decision.get("should_exit") and self.settings.AUTONOMOUS_TRADING_ENABLED:

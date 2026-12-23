@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-12-21T23:31:44.303163+00:00",
+  "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "dataset_id": null,
+  "model_id": null,
+  "execution_mode": "classification_only",
+  "scenario": "b15_lightweight_connectivity_preflight",
+  "expected": "distinct data/execution classes",
+  "actual": {
+    "classes": {
+      "synthetic": "Deterministic fixtures; never real-market evidence",
+      "historical_real_market": "Certified Binance archive and downloaded public OHLCV",
+      "live_public_market": "Public REST snapshot and WS trade; not executed trades",
+      "simulated_orders": "Virtual broker fills and local ledger only",
+      "testnet_orders": "None submitted in B15 preflight; Testnet account GET only",
+      "production_execution": "Disabled; no live/Mainnet connectivity used"
+    },
+    "orders_sent": 0,
+    "mainnet_used": false
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "No financial order, training or production execution"
+  ]
+}

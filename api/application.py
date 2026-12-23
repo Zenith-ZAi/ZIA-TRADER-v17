@@ -11,7 +11,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.routers.auth import router as auth_router
+from api.routers.identity import router as identity_router
+from api.routers.exchange_credentials import router as credentials_router
+from api.routers.live_admin import router as live_admin_router
 from api.routers.engines import router as engines_router
+from api.frontend import router as frontend_router
 from api.routers.health import router as health_router
 from api.routers.market import router as market_router
 from api.routers.operations import router as operations_router
@@ -22,6 +26,36 @@ from config.startup_validation import validate_startup_configuration
 
 logger = logging.getLogger(__name__)
 RuntimeBuilder = Callable[[Settings], Awaitable[Any]]
+
+
+def _build_b4_services(application: FastAPI, config: Settings, runtime: Any) -> None:
+    """Build B4 identity/credential services when a real DB session factory exists."""
+    session_factory = getattr(getattr(runtime, "db_manager", None), "SessionLocal", None)
+    if session_factory is None:
+        logger.warning("B4: runtime sem SessionLocal; serviços de identidade desativados.")
+        return
+    from core.execution_identity import ExecutionConnectorFactory
+    from execution.live_gate import LiveGate
+    from security.live_arm_store import LiveArmStore
+    from security.exchange_connection_manager import ExchangeConnectionManager
+    from security.exchange_credential_service import ExchangeCredentialService
+    from security.identity import AuthService
+    from security.user_credential_vault import build_exchange_credential_vault
+
+    application.state.auth_service = AuthService(session_factory, config)
+    vault = build_exchange_credential_vault(config, session_factory)
+    application.state.credential_service = ExchangeCredentialService(
+        config, session_factory, vault
+    )
+    application.state.live_gate = LiveGate(config, session_factory)
+    application.state.live_arm_store = LiveArmStore(session_factory, config)
+    application.state.execution_factory = ExecutionConnectorFactory(
+        config,
+        application.state.credential_service,
+        application.state.live_gate,
+        arms=application.state.live_arm_store,
+    )
+    application.state.connection_manager = ExchangeConnectionManager(config)
 
 
 def create_app(
@@ -56,6 +90,7 @@ def create_app(
                 builder = build_application_runtime
             runtime = await builder(config)
             application.state.runtime = runtime
+            _build_b4_services(application, config, runtime)
             if config.AUTO_START_ENGINES:
                 try:
                     from api.runtime_services import ensure_reconciliation_ok
@@ -102,12 +137,22 @@ def create_app(
     application.state.runtime = None
     application.state.engine_tasks = {}
     application.state.engine_start_lock = None
+    application.state.auth_service = None
+    application.state.credential_service = None
+    application.state.live_gate = None
+    application.state.connection_manager = None
+    application.state.live_arm_store = None
+    application.state.execution_factory = None
 
     application.include_router(health_router)
     application.include_router(auth_router)
+    application.include_router(identity_router)
+    application.include_router(credentials_router)
+    application.include_router(live_admin_router)
     application.include_router(operations_router)
     application.include_router(market_router)
     application.include_router(engines_router)
+    application.include_router(frontend_router)
 
     allowed_origins = [
         origin.strip()

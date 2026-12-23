@@ -13,6 +13,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    text as _text,
     UniqueConstraint,
     create_engine,
 )
@@ -445,6 +446,28 @@ class MarketCandle(Base):
     created_at = Column(DateTime, nullable=False, default=utc_now)
 
 
+class MarketCandleDataset(Base):
+    """B16 provenance metadata; no prices, credentials or execution authority."""
+    __tablename__ = "market_candle_datasets_v1"
+    symbol = Column(String(64), primary_key=True, nullable=False)
+    timeframe = Column(String(16), primary_key=True, nullable=False)
+    source = Column(String(64), primary_key=True, nullable=False)
+    asset_class = Column(String(16), primary_key=True, nullable=False)
+    provider = Column(String(128), nullable=False)
+    provider_symbol = Column(String(64), nullable=False)
+    dataset_sha256 = Column(String(64), nullable=False)
+    manifest_path = Column(String(256), nullable=False)
+    source_url = Column(String(512), nullable=False)
+    price_unit = Column(String(24), nullable=False)
+    quote_status = Column(String(96), nullable=False)
+    volume_unit = Column(String(128), nullable=False)
+    row_count = Column(Integer, nullable=False)
+    first_timestamp = Column(DateTime, nullable=False)
+    last_timestamp = Column(DateTime, nullable=False)
+    certification = Column(String(256), nullable=False)
+    ingested_at = Column(DateTime, nullable=False, default=utc_now)
+
+
 class ModelRegistry(Base):
     """Metadados auditáveis de artefatos; não promove modelos nem altera o gate hold."""
     __tablename__ = "model_registry"
@@ -677,3 +700,507 @@ class CredentialCiphertextV1(Base):
     kms_key_id = Column(String(256), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
     updated_at = Column(DateTime(timezone=True), nullable=False, default=utc_now, onupdate=utc_now)
+
+# ---------------------------------------------------------------------------
+# B4 — Multi-user identity, sessions and per-user exchange credentials.
+#
+# Invariantes de schema desta seção:
+#   * Nenhuma tabela abaixo possui coluna de plaintext de senha ou segredo.
+#     `password_hash` é um PHC string Argon2id; segredos de exchange/MFA vivem
+#     apenas em colunas `ciphertext` (blobs do KMS).
+#   * Identidades são UUID canônicos em texto para funcionar igual em SQLite e
+#     PostgreSQL, seguindo a convenção de `tenant_v1`/`principal_v1`.
+#   * Credenciais são propriedade de exatamente um usuário; a unicidade de
+#     rótulo ativo é um índice parcial (um usuário não pode ter duas contas
+#     ativas com o mesmo rótulo no mesmo exchange/ambiente).
+# ---------------------------------------------------------------------------
+
+_CANONICAL_UUID_CHECK = (
+    "length(id) = 36 AND lower(id) = id "
+    "AND substr(id, 9, 1) = '-' AND substr(id, 14, 1) = '-' "
+    "AND substr(id, 19, 1) = '-' AND substr(id, 24, 1) = '-'"
+)
+_CREDENTIAL_UUID_CHECK = _CANONICAL_UUID_CHECK.replace("id", "credential_id")
+_ACTIVE_CREDENTIAL_STATUSES = "status IN ('pending_validation', 'active', 'invalid')"
+
+
+class AppUserV1(Base):
+    """Usuário autenticável do produto (multi-user dentro de um tenant)."""
+
+    __tablename__ = "app_user_v1"
+    __table_args__ = (
+        CheckConstraint(_CANONICAL_UUID_CHECK, name="ck_app_user_v1_id_canonical_uuid"),
+        CheckConstraint(
+            "username = lower(username) AND length(username) BETWEEN 3 AND 64",
+            name="ck_app_user_v1_username_canonical",
+        ),
+        CheckConstraint(
+            "role IN ('admin', 'trader', 'viewer')", name="ck_app_user_v1_role"
+        ),
+        CheckConstraint(
+            "status IN ('active', 'disabled', 'pending')", name="ck_app_user_v1_status"
+        ),
+        CheckConstraint("token_version >= 1", name="ck_app_user_v1_token_version_positive"),
+        CheckConstraint("failed_login_count >= 0", name="ck_app_user_v1_failed_login_nonnegative"),
+    )
+
+    id = Column(String(36), primary_key=True, nullable=False, default=lambda: str(uuid4()))
+    username = Column(String(64), nullable=False, unique=True)
+    email = Column(String(255), nullable=True, unique=True)
+    password_hash = Column(String(255), nullable=False)
+    role = Column(String(16), nullable=False, default="trader", server_default="trader")
+    status = Column(String(16), nullable=False, default="active", server_default="active")
+    token_version = Column(Integer, nullable=False, default=1, server_default="1")
+    failed_login_count = Column(Integer, nullable=False, default=0, server_default="0")
+    locked_until = Column(DateTime, nullable=True)
+    last_login_at = Column(DateTime, nullable=True)
+    password_changed_at = Column(DateTime, nullable=False, default=utc_now)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    updated_at = Column(DateTime, nullable=False, default=utc_now, onupdate=utc_now)
+
+
+class AuthSessionV1(Base):
+    """Sessão server-side; o JWT de acesso só é aceito enquanto ela for ativa."""
+
+    __tablename__ = "auth_session_v1"
+    __table_args__ = (
+        CheckConstraint(_CANONICAL_UUID_CHECK, name="ck_auth_session_v1_id_canonical_uuid"),
+        CheckConstraint(
+            "status IN ('active', 'revoked', 'expired')", name="ck_auth_session_v1_status"
+        ),
+        Index("ix_auth_session_v1_user_status", "user_id", "status"),
+        Index("ix_auth_session_v1_expires_at", "expires_at"),
+    )
+
+    id = Column(String(36), primary_key=True, nullable=False, default=lambda: str(uuid4()))
+    user_id = Column(
+        String(36),
+        ForeignKey("app_user_v1.id", name="fk_auth_session_v1_user", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    status = Column(String(16), nullable=False, default="active", server_default="active")
+    mfa_verified = Column(Boolean, nullable=False, default=False, server_default="false")
+    csrf_token_hash = Column(String(64), nullable=False)
+    ip_hash = Column(String(64), nullable=True)
+    user_agent_hash = Column(String(64), nullable=True)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    last_used_at = Column(DateTime, nullable=False, default=utc_now)
+    expires_at = Column(DateTime, nullable=False)
+    absolute_expires_at = Column(DateTime, nullable=False)
+    revoked_at = Column(DateTime, nullable=True)
+    revoked_reason = Column(String(64), nullable=True)
+
+
+class AuthRefreshTokenV1(Base):
+    """Refresh opaco rotativo; só o SHA-256 é persistido (nunca o token)."""
+
+    __tablename__ = "auth_refresh_token_v1"
+    __table_args__ = (
+        CheckConstraint(_CANONICAL_UUID_CHECK, name="ck_auth_refresh_token_v1_id_canonical_uuid"),
+        CheckConstraint(
+            "status IN ('active', 'used', 'revoked')", name="ck_auth_refresh_token_v1_status"
+        ),
+        Index("ix_auth_refresh_token_v1_session", "session_id", "status"),
+    )
+
+    id = Column(String(36), primary_key=True, nullable=False, default=lambda: str(uuid4()))
+    session_id = Column(
+        String(36),
+        ForeignKey("auth_session_v1.id", name="fk_auth_refresh_token_v1_session", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    token_hash = Column(String(64), nullable=False, unique=True)
+    status = Column(String(16), nullable=False, default="active", server_default="active")
+    issued_at = Column(DateTime, nullable=False, default=utc_now)
+    expires_at = Column(DateTime, nullable=False)
+    used_at = Column(DateTime, nullable=True)
+    replaced_by_hash = Column(String(64), nullable=True)
+
+
+class AuthLoginAttemptV1(Base):
+    """Tentativas de login para bloqueio progressivo; nunca guarda a senha."""
+
+    __tablename__ = "auth_login_attempt_v1"
+    __table_args__ = (
+        CheckConstraint(
+            "length(trim(username)) > 0", name="ck_auth_login_attempt_v1_username_nonempty"
+        ),
+        Index("ix_auth_login_attempt_v1_username_time", "username", "attempted_at"),
+        Index("ix_auth_login_attempt_v1_ip_time", "ip_hash", "attempted_at"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    username = Column(String(64), nullable=False)
+    ip_hash = Column(String(64), nullable=True)
+    success = Column(Boolean, nullable=False, default=False)
+    failure_code = Column(String(64), nullable=True)
+    attempted_at = Column(DateTime, nullable=False, default=utc_now)
+
+
+class AuthAuditEventV1(Base):
+    """Trilha de auditoria de autenticação; `detail_json` não contém segredo."""
+
+    __tablename__ = "auth_audit_event_v1"
+    __table_args__ = (
+        Index("ix_auth_audit_event_v1_type_time", "event_type", "created_at"),
+        Index("ix_auth_audit_event_v1_user_time", "user_id", "created_at"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    event_type = Column(String(64), nullable=False)
+    user_id = Column(String(36), nullable=True)
+    username = Column(String(64), nullable=True)
+    success = Column(Boolean, nullable=False, default=False)
+    ip_hash = Column(String(64), nullable=True)
+    user_agent_hash = Column(String(64), nullable=True)
+    correlation_id = Column(String(128), nullable=True)
+    detail_json = Column(JSON, nullable=False, default=dict)
+    created_at = Column(DateTime, nullable=False, default=utc_now, index=True)
+
+
+class PasswordResetV1(Base):
+    """Token de redefinição de senha, somente hash, uso único e TTL curto."""
+
+    __tablename__ = "password_reset_v1"
+    __table_args__ = (
+        CheckConstraint(_CANONICAL_UUID_CHECK, name="ck_password_reset_v1_id_canonical_uuid"),
+        Index("ix_password_reset_v1_user", "user_id", "used_at"),
+    )
+
+    id = Column(String(36), primary_key=True, nullable=False, default=lambda: str(uuid4()))
+    user_id = Column(
+        String(36),
+        ForeignKey("app_user_v1.id", name="fk_password_reset_v1_user", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    token_hash = Column(String(64), nullable=False, unique=True)
+    requested_ip_hash = Column(String(64), nullable=True)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    expires_at = Column(DateTime, nullable=False)
+    used_at = Column(DateTime, nullable=True)
+
+
+class UserMfaV1(Base):
+    """Configuração MFA do usuário; o segredo TOTP fica em `user_secret_ciphertext_v1`."""
+
+    __tablename__ = "user_mfa_v1"
+    __table_args__ = (
+        CheckConstraint("method IN ('totp')", name="ck_user_mfa_v1_method"),
+        CheckConstraint(
+            "status IN ('pending', 'active', 'disabled')", name="ck_user_mfa_v1_status"
+        ),
+    )
+
+    user_id = Column(
+        String(36),
+        ForeignKey("app_user_v1.id", name="fk_user_mfa_v1_user", ondelete="CASCADE"),
+        primary_key=True,
+        nullable=False,
+    )
+    method = Column(String(16), nullable=False, default="totp", server_default="totp")
+    status = Column(String(16), nullable=False, default="pending", server_default="pending")
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    confirmed_at = Column(DateTime, nullable=True)
+    last_used_at = Column(DateTime, nullable=True)
+
+
+class UserSecretCiphertextV1(Base):
+    """Ciphertext de segredo do usuário (ex.: TOTP); sem coluna de plaintext."""
+
+    __tablename__ = "user_secret_ciphertext_v1"
+    __table_args__ = (
+        UniqueConstraint("user_id", "secret_type", name="uq_user_secret_ciphertext_v1_identity"),
+        CheckConstraint(
+            "secret_type IN ('mfa_totp')", name="ck_user_secret_ciphertext_v1_type"
+        ),
+        CheckConstraint("version >= 1", name="ck_user_secret_ciphertext_v1_version_positive"),
+        CheckConstraint(
+            "length(ciphertext) > 0", name="ck_user_secret_ciphertext_v1_ciphertext_nonempty"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(
+        String(36),
+        ForeignKey("app_user_v1.id", name="fk_user_secret_ciphertext_v1_user", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    secret_type = Column(String(32), nullable=False)
+    version = Column(Integer, nullable=False, default=1, server_default="1")
+    ciphertext = Column(LargeBinary, nullable=False)
+    kms_key_id = Column(String(256), nullable=True)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    updated_at = Column(DateTime, nullable=False, default=utc_now, onupdate=utc_now)
+
+
+class ExchangeCredentialV1(Base):
+    """Metadados de uma credencial de exchange pertencente a um único usuário.
+
+    O valor da API key/secret **não** está aqui: `encrypted_key_reference` e
+    `encrypted_secret_reference` são referências opacas à linha de ciphertext.
+    """
+
+    __tablename__ = "exchange_credential_v1"
+    __table_args__ = (
+        CheckConstraint(_CREDENTIAL_UUID_CHECK, name="ck_exchange_credential_v1_id_canonical_uuid"),
+        CheckConstraint(
+            "environment IN ('testnet', 'demo', 'live')",
+            name="ck_exchange_credential_v1_environment",
+        ),
+        CheckConstraint(
+            "status IN ('pending_validation', 'active', 'invalid', 'revoked')",
+            name="ck_exchange_credential_v1_status",
+        ),
+        CheckConstraint(
+            "validation_status IN ('unverified', 'passed', 'failed', 'permissions_unverified')",
+            name="ck_exchange_credential_v1_validation_status",
+        ),
+        CheckConstraint("version >= 1", name="ck_exchange_credential_v1_version_positive"),
+        CheckConstraint("key_version >= 0 AND secret_version >= 0",
+                        name="ck_exchange_credential_v1_secret_versions"),
+        CheckConstraint(
+            "length(trim(exchange)) > 0 AND length(trim(account_label)) > 0",
+            name="ck_exchange_credential_v1_identity_nonempty",
+        ),
+        Index("ix_exchange_credential_v1_user_status", "user_id", "status"),
+        Index(
+            "uq_exchange_credential_v1_active_label",
+            "user_id",
+            "exchange",
+            "environment",
+            "account_label",
+            unique=True,
+            postgresql_where=_text(_ACTIVE_CREDENTIAL_STATUSES),
+            sqlite_where=_text(_ACTIVE_CREDENTIAL_STATUSES),
+        ),
+    )
+
+    credential_id = Column(
+        String(36), primary_key=True, nullable=False, default=lambda: str(uuid4())
+    )
+    user_id = Column(
+        String(36),
+        ForeignKey("app_user_v1.id", name="fk_exchange_credential_v1_user", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
+    exchange = Column(String(32), nullable=False)
+    environment = Column(String(16), nullable=False)
+    account_label = Column(String(64), nullable=False)
+    status = Column(
+        String(24), nullable=False, default="pending_validation", server_default="pending_validation"
+    )
+    encrypted_key_reference = Column(String(128), nullable=True)
+    encrypted_secret_reference = Column(String(128), nullable=True)
+    key_version = Column(Integer, nullable=False, default=0, server_default="0")
+    secret_version = Column(Integer, nullable=False, default=0, server_default="0")
+    version = Column(Integer, nullable=False, default=1, server_default="1")
+    validation_status = Column(
+        String(32), nullable=False, default="unverified", server_default="unverified"
+    )
+    permissions_json = Column(JSON, nullable=False, default=dict)
+    account_identity = Column(String(128), nullable=True)
+    validated_at = Column(DateTime, nullable=True)
+    last_error_code = Column(String(64), nullable=True)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    updated_at = Column(DateTime, nullable=False, default=utc_now, onupdate=utc_now)
+    revoked_at = Column(DateTime, nullable=True)
+
+
+class ExchangeCredentialCiphertextV1(Base):
+    """Ciphertext por campo (key/secret) amarrado ao contexto completo do KMS."""
+
+    __tablename__ = "exchange_credential_ciphertext_v1"
+    __table_args__ = (
+        UniqueConstraint(
+            "credential_id", "secret_type", name="uq_exchange_credential_ciphertext_v1_field"
+        ),
+        CheckConstraint(
+            "secret_type IN ('api_key', 'api_secret')",
+            name="ck_exchange_credential_ciphertext_v1_type",
+        ),
+        CheckConstraint("version >= 1", name="ck_exchange_credential_ciphertext_v1_version"),
+        CheckConstraint(
+            "length(ciphertext) > 0", name="ck_exchange_credential_ciphertext_v1_nonempty"
+        ),
+        CheckConstraint(
+            "environment IN ('testnet', 'demo', 'live')",
+            name="ck_exchange_credential_ciphertext_v1_environment",
+        ),
+        Index("ix_exchange_credential_ciphertext_v1_user", "user_id", "credential_id"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    credential_id = Column(
+        String(36),
+        ForeignKey(
+            "exchange_credential_v1.credential_id",
+            name="fk_exchange_credential_ciphertext_v1_credential",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+        index=True,
+    )
+    user_id = Column(String(36), nullable=False)
+    exchange = Column(String(32), nullable=False)
+    environment = Column(String(16), nullable=False)
+    secret_type = Column(String(16), nullable=False)
+    version = Column(Integer, nullable=False, default=1, server_default="1")
+    ciphertext = Column(LargeBinary, nullable=False)
+    kms_key_id = Column(String(256), nullable=True)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    updated_at = Column(DateTime, nullable=False, default=utc_now, onupdate=utc_now)
+
+
+class LiveAuthorizationV1(Base):
+    """Autorização explícita de live por usuário; só admin aprova."""
+
+    __tablename__ = "live_authorization_v1"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('pending', 'approved', 'revoked', 'expired')",
+            name="ck_live_authorization_v1_status",
+        ),
+        Index("uq_live_authorization_v1_user", "user_id", unique=True),
+    )
+
+    id = Column(String(36), primary_key=True, nullable=False, default=lambda: str(uuid4()))
+    user_id = Column(
+        String(36),
+        ForeignKey("app_user_v1.id", name="fk_live_authorization_v1_user", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    status = Column(String(16), nullable=False, default="pending", server_default="pending")
+    reason = Column(String(255), nullable=True)
+    requested_at = Column(DateTime, nullable=False, default=utc_now)
+    approved_by = Column(String(36), nullable=True)
+    approved_at = Column(DateTime, nullable=True)
+    expires_at = Column(DateTime, nullable=True)
+    revoked_at = Column(DateTime, nullable=True)
+
+
+class LiveExecutionArmV1(Base):
+    """Armadura durável de execução live por usuário (B4-LIVE).
+
+    Sem uma linha válida (não revogada, não expirada, credential correspondente),
+    a fábrica de conectores recusa construir o adapter mainnet. O padrão é
+    desarmado; reinício não rearma nada.
+    """
+
+    __tablename__ = "live_execution_arm_v1"
+    __table_args__ = (
+        CheckConstraint(
+            "environment = 'live'", name="ck_live_execution_arm_v1_environment"
+        ),
+        Index("ix_live_execution_arm_v1_expires_at", "expires_at"),
+    )
+
+    user_id = Column(
+        String(36),
+        ForeignKey("app_user_v1.id", name="fk_live_execution_arm_v1_user", ondelete="RESTRICT"),
+        primary_key=True,
+        nullable=False,
+    )
+    credential_id = Column(
+        String(36),
+        ForeignKey(
+            "exchange_credential_v1.credential_id",
+            name="fk_live_execution_arm_v1_credential",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    environment = Column(String(16), nullable=False, default="live", server_default="live")
+    armed_at = Column(DateTime, nullable=False, default=utc_now)
+    expires_at = Column(DateTime, nullable=False)
+    armed_by = Column(String(36), nullable=False)
+    reason = Column(String(255), nullable=True)
+    revoked_at = Column(DateTime, nullable=True)
+
+
+class ExecutionControlV1(Base):
+    """Desligamento emergencial de execução (global ou por usuário)."""
+
+    __tablename__ = "execution_control_v1"
+    __table_args__ = (
+        CheckConstraint(
+            "scope_key = 'global' OR scope_key LIKE 'user:%'",
+            name="ck_execution_control_v1_scope",
+        ),
+    )
+
+    scope_key = Column(String(64), primary_key=True, nullable=False)
+    user_id = Column(String(36), nullable=True)
+    emergency_disabled = Column(Boolean, nullable=False, default=False, server_default="false")
+    reason = Column(String(255), nullable=True)
+    updated_by = Column(String(36), nullable=True)
+    updated_at = Column(DateTime, nullable=False, default=utc_now, onupdate=utc_now)
+
+
+class PositionLedgerV1(Base):
+    """Fonte única de verdade para posições abertas e realizadas (B5).
+
+    ``quantity`` é o saldo remanescente; ``average_entry_price`` incorpora
+    apenas entradas, e ``fees_paid`` acumula taxas de entrada e saída. O status
+    é ``open`` ou ``closed``; nunca há mais de uma linha aberta por
+    (account_id, symbol) no fluxo spot.
+    """
+
+    __tablename__ = "position_ledger_v1"
+    __table_args__ = (
+        Index("ix_position_ledger_v1_account_symbol_status", "account_id", "symbol", "status"),
+        Index("ix_position_ledger_v1_status_updated", "status", "updated_at"),
+        CheckConstraint("quantity >= 0", name="ck_position_ledger_v1_quantity"),
+        CheckConstraint("fees_paid >= 0", name="ck_position_ledger_v1_fees"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    account_id = Column(String(64), nullable=False)
+    symbol = Column(String(64), nullable=False)
+    action = Column(String(8), nullable=False)
+    quantity = Column(Float, nullable=False, default=0.0)
+    average_entry_price = Column(Float, nullable=False, default=0.0)
+    fees_paid = Column(Float, nullable=False, default=0.0)
+    entry_fees_paid = Column(Float, nullable=False, default=0.0)
+    realized_pnl = Column(Float, nullable=False, default=0.0)
+    stop_loss = Column(Float, nullable=True)
+    take_profit = Column(Float, nullable=True)
+    breakeven_trigger = Column(Float, nullable=True)
+    status = Column(String(16), nullable=False, default="open")
+    last_order_id = Column(String(128), nullable=True)
+    opened_at = Column(DateTime, nullable=False, default=utc_now)
+    updated_at = Column(DateTime, nullable=False, default=utc_now, onupdate=utc_now)
+    closed_at = Column(DateTime, nullable=True)
+
+
+class PositionFillV1(Base):
+    """Registro imutável de cada fill aplicado ao ledger.
+
+    ``fill_key`` é o idempotency key derivado de ordem/quantidade/preço/ação;
+    repetir a mesma execução não altera o ledger.
+    """
+
+    __tablename__ = "position_fill_v1"
+    __table_args__ = (
+        UniqueConstraint("fill_key", name="uq_position_fill_v1_fill_key"),
+        Index("ix_position_fill_v1_account_symbol_time", "account_id", "symbol", "filled_at"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    fill_key = Column(String(160), nullable=False)
+    position_id = Column(Integer, ForeignKey("position_ledger_v1.id", ondelete="CASCADE"), nullable=False)
+    account_id = Column(String(64), nullable=False)
+    symbol = Column(String(64), nullable=False)
+    action = Column(String(8), nullable=False)
+    quantity = Column(Float, nullable=False)
+    price = Column(Float, nullable=False)
+    fee = Column(Float, nullable=False, default=0.0)
+    realized_pnl = Column(Float, nullable=False, default=0.0)
+    order_id = Column(String(128), nullable=True)
+    client_order_id = Column(String(128), nullable=True)
+    source = Column(String(32), nullable=False, default="exchange")
+    filled_at = Column(DateTime, nullable=False, default=utc_now)

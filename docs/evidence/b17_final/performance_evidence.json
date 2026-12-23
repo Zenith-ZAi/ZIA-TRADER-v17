@@ -1,0 +1,1249 @@
+{
+  "schema_version": "b17_5_performance_final_v1",
+  "generated_at": "2026-12-22T15:59:47.386397+00:00",
+  "categories": {
+    "synthetic_controlled": {
+      "reports": []
+    },
+    "historical_market_replay": {
+      "reports": [
+        {
+          "schema_version": "b17_5_performance_evidence_v1",
+          "category": "historical_market_replay",
+          "production_eligible": false,
+          "profitability_claim": false,
+          "evaluated_signals": 20553,
+          "buy_sell_hold_distribution": {
+            "BUY": 5981,
+            "SELL": 5851,
+            "HOLD": 8721,
+            "BLOCKED": 0
+          },
+          "closed_directional_trades": 1322,
+          "winning_trades": 416,
+          "losing_trades": 906,
+          "win_rate": 0.3146747352496218,
+          "false_signal_rate": 0.6853252647503782,
+          "net_expectancy": -1.687678347109894,
+          "profit_factor": 0.8207386484817746,
+          "profit_factor_unbounded": false,
+          "gross_profit": 10215.023073734728,
+          "gross_loss": 12446.133848614008,
+          "maximum_drawdown": -0.22408820220248973,
+          "net_simulated_return": -0.22311107748792836,
+          "net_simulated_pnl": -2231.1107748792797,
+          "total_fees": 3485.1062205191292,
+          "strategy_by_regime": {
+            "alta": {
+              "trades": 190,
+              "wins": 70,
+              "net_pnl": -31.948634401226094,
+              "win_rate": 0.3684210526315789,
+              "net_expectancy": -0.16815070737487417,
+              "signal_counts": {
+                "evaluated": 2395,
+                "buy": 2210,
+                "sell": 110,
+                "hold": 75
+              }
+            },
+            "baixa": {
+              "trades": 212,
+              "wins": 75,
+              "net_pnl": -88.63241764920842,
+              "win_rate": 0.35377358490566035,
+              "net_expectancy": -0.41807744174154915,
+              "signal_counts": {
+                "evaluated": 2312,
+                "buy": 94,
+                "sell": 2146,
+                "hold": 72
+              }
+            },
+            "lateral": {
+              "trades": 0,
+              "wins": 0,
+              "net_pnl": 0.0,
+              "signal_counts": {
+                "evaluated": 8572,
+                "buy": 0,
+                "sell": 0,
+                "hold": 8572
+              }
+            },
+            "transição": {
+              "trades": 920,
+              "wins": 271,
+              "net_pnl": -2110.529722828847,
+              "win_rate": 0.29456521739130437,
+              "net_expectancy": -2.2940540465530943,
+              "signal_counts": {
+                "evaluated": 7274,
+                "buy": 3677,
+                "sell": 3595,
+                "hold": 2
+              }
+            }
+          },
+          "model_agreement_rate": null,
+          "model_votes_evaluated": 0,
+          "directional_candidates": 11981,
+          "risk_rejections": null,
+          "risk_rejection_rate": null,
+          "data_quality_failures": null,
+          "data_quality_failure_rate": null,
+          "evaluation_audit_source": "in_memory_causal_backtest_counters",
+          "risk_gates_evaluated": false,
+          "model_gates_evaluated": false,
+          "replay_compute_latency_ms": 8719.105526004569,
+          "replay_decision_compute_ms": 0.4242254428066252,
+          "operational_execution_latency_ms": null,
+          "latency_note": "Operational VPS/Testnet latency is not measured in Sandbox; replay compute time is not exchange latency.",
+          "definitions": {
+            "false_signal_rate": "closed directional trades with net_pnl <= 0 / closed directional trades; HOLD is not a false trade",
+            "win_rate": "closed directional trades with net_pnl > 0 / closed directional trades",
+            "net_expectancy": "sum(net_pnl of closed trades) / closed trades; includes fees, not a probability",
+            "profit_factor": "sum(positive net_pnl) / abs(sum(negative net_pnl)); undefined when no losses and reported as null",
+            "net_simulated_return": "(final_capital / initial_capital - 1) for an isolated replay, never a live account return",
+            "risk_rejection_rate": "BLOCKED traces with a buy/sell candidate / all directional candidate traces",
+            "model_agreement_rate": "ready model votes matching decision.action / traces with a model-vote status; N/A excluded",
+            "drawdown": "maximum peak-to-trough drawdown fraction from the replay equity curve",
+            "decision_latency": "measured wall time / decisions for replay computation; operational VPS latency is not measured in Sandbox"
+          },
+          "limitations": [
+            "No profitability claim from backtest or synthetic evidence.",
+            "Model agreement uses existing vote outputs; confidence is not calibrated probability.",
+            "Kelly/period-risk verification remains fail-closed until verified equity/trade evidence exists."
+          ],
+          "symbol": "BTCUSDT",
+          "split": "train",
+          "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+          "strategy": "technical_structural_replay",
+          "model_weights_updated": false,
+          "smoke_subset": false,
+          "backtest_summary": {
+            "status": "ok",
+            "trades_executed": 1322,
+            "total_pnl": -2231.110774879284,
+            "return_pct": -0.22311107748792836,
+            "maximum_drawdown": -0.22408820220248973,
+            "total_fees": 3485.1062205191292,
+            "friction_enabled": true,
+            "ensemble_enabled": false,
+            "model_vote_status_counts": {},
+            "signal_quality": {
+              "good": 11832,
+              "rejected": 8721,
+              "bad_data": 0
+            },
+            "pattern_rejections": 0,
+            "evaluation_audit": {
+              "evaluated_decisions": 20553,
+              "decision_distribution": {
+                "BUY": 5981,
+                "SELL": 5851,
+                "HOLD": 8721,
+                "BLOCKED": 0
+              },
+              "directional_candidates": 11981,
+              "strategy_signal_counts_by_regime": {
+                "transição": {
+                  "evaluated": 7274,
+                  "buy": 3677,
+                  "sell": 3595,
+                  "hold": 2
+                },
+                "lateral": {
+                  "evaluated": 8572,
+                  "buy": 0,
+                  "sell": 0,
+                  "hold": 8572
+                },
+                "baixa": {
+                  "evaluated": 2312,
+                  "buy": 94,
+                  "sell": 2146,
+                  "hold": 72
+                },
+                "alta": {
+                  "evaluated": 2395,
+                  "buy": 2210,
+                  "sell": 110,
+                  "hold": 75
+                }
+              },
+              "risk_gates_evaluated": false,
+              "model_gates_evaluated": false,
+              "trace_persistence_enabled": false,
+              "source": "in_memory_causal_backtest_counters"
+            }
+          },
+          "provenance": {
+            "provider": "binance",
+            "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+            "dataset": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+            "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+            "rows": 34319,
+            "gaps": 1,
+            "archive_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+            "hash_algorithm": "canonical_csv_utc_sha256_v1",
+            "coverage": 0.999971,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "utc": true,
+            "source": "local_certified_archive",
+            "remote_calls": 0
+          },
+          "latency_scope": "replay_compute_not_exchange_latency"
+        },
+        {
+          "schema_version": "b17_5_performance_evidence_v1",
+          "category": "historical_market_replay",
+          "production_eligible": false,
+          "profitability_claim": false,
+          "evaluated_signals": 6826,
+          "buy_sell_hold_distribution": {
+            "BUY": 2175,
+            "SELL": 2091,
+            "HOLD": 2560,
+            "BLOCKED": 0
+          },
+          "closed_directional_trades": 426,
+          "winning_trades": 131,
+          "losing_trades": 295,
+          "win_rate": 0.3075117370892019,
+          "false_signal_rate": 0.6924882629107981,
+          "net_expectancy": -2.9706997982279835,
+          "profit_factor": 0.6938135628857185,
+          "profit_factor_unbounded": false,
+          "gross_profit": 2867.6437789905817,
+          "gross_loss": 4133.161893035703,
+          "maximum_drawdown": -0.13204928674347852,
+          "net_simulated_return": -0.126551811404512,
+          "net_simulated_pnl": -1265.518114045121,
+          "total_fees": 1213.987149213359,
+          "strategy_by_regime": {
+            "alta": {
+              "trades": 55,
+              "wins": 16,
+              "net_pnl": -125.48131335613903,
+              "win_rate": 0.2909090909090909,
+              "net_expectancy": -2.2814784246570734,
+              "signal_counts": {
+                "evaluated": 898,
+                "buy": 837,
+                "sell": 42,
+                "hold": 19
+              }
+            },
+            "baixa": {
+              "trades": 49,
+              "wins": 19,
+              "net_pnl": -1.2138468674249596,
+              "win_rate": 0.3877551020408163,
+              "net_expectancy": -0.024772385049488973,
+              "signal_counts": {
+                "evaluated": 736,
+                "buy": 17,
+                "sell": 695,
+                "hold": 24
+              }
+            },
+            "lateral": {
+              "trades": 0,
+              "wins": 0,
+              "net_pnl": 0.0,
+              "signal_counts": {
+                "evaluated": 2516,
+                "buy": 0,
+                "sell": 0,
+                "hold": 2516
+              }
+            },
+            "transição": {
+              "trades": 322,
+              "wins": 96,
+              "net_pnl": -1138.8229538215576,
+              "win_rate": 0.2981366459627329,
+              "net_expectancy": -3.5367172478930358,
+              "signal_counts": {
+                "evaluated": 2676,
+                "buy": 1321,
+                "sell": 1354,
+                "hold": 1
+              }
+            }
+          },
+          "model_agreement_rate": null,
+          "model_votes_evaluated": 0,
+          "directional_candidates": 4310,
+          "risk_rejections": null,
+          "risk_rejection_rate": null,
+          "data_quality_failures": null,
+          "data_quality_failure_rate": null,
+          "evaluation_audit_source": "in_memory_causal_backtest_counters",
+          "risk_gates_evaluated": false,
+          "model_gates_evaluated": false,
+          "replay_compute_latency_ms": 2820.9721759994864,
+          "replay_decision_compute_ms": 0.41326870436558544,
+          "operational_execution_latency_ms": null,
+          "latency_note": "Operational VPS/Testnet latency is not measured in Sandbox; replay compute time is not exchange latency.",
+          "definitions": {
+            "false_signal_rate": "closed directional trades with net_pnl <= 0 / closed directional trades; HOLD is not a false trade",
+            "win_rate": "closed directional trades with net_pnl > 0 / closed directional trades",
+            "net_expectancy": "sum(net_pnl of closed trades) / closed trades; includes fees, not a probability",
+            "profit_factor": "sum(positive net_pnl) / abs(sum(negative net_pnl)); undefined when no losses and reported as null",
+            "net_simulated_return": "(final_capital / initial_capital - 1) for an isolated replay, never a live account return",
+            "risk_rejection_rate": "BLOCKED traces with a buy/sell candidate / all directional candidate traces",
+            "model_agreement_rate": "ready model votes matching decision.action / traces with a model-vote status; N/A excluded",
+            "drawdown": "maximum peak-to-trough drawdown fraction from the replay equity curve",
+            "decision_latency": "measured wall time / decisions for replay computation; operational VPS latency is not measured in Sandbox"
+          },
+          "limitations": [
+            "No profitability claim from backtest or synthetic evidence.",
+            "Model agreement uses existing vote outputs; confidence is not calibrated probability.",
+            "Kelly/period-risk verification remains fail-closed until verified equity/trade evidence exists."
+          ],
+          "symbol": "BTCUSDT",
+          "split": "validation",
+          "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+          "strategy": "technical_structural_replay",
+          "model_weights_updated": false,
+          "smoke_subset": false,
+          "backtest_summary": {
+            "status": "ok",
+            "trades_executed": 426,
+            "total_pnl": -1265.5181140451205,
+            "return_pct": -0.126551811404512,
+            "maximum_drawdown": -0.13204928674347852,
+            "total_fees": 1213.987149213359,
+            "friction_enabled": true,
+            "ensemble_enabled": false,
+            "model_vote_status_counts": {},
+            "signal_quality": {
+              "good": 4266,
+              "rejected": 2560,
+              "bad_data": 0
+            },
+            "pattern_rejections": 0,
+            "evaluation_audit": {
+              "evaluated_decisions": 6826,
+              "decision_distribution": {
+                "BUY": 2175,
+                "SELL": 2091,
+                "HOLD": 2560,
+                "BLOCKED": 0
+              },
+              "directional_candidates": 4310,
+              "strategy_signal_counts_by_regime": {
+                "transição": {
+                  "evaluated": 2676,
+                  "buy": 1321,
+                  "sell": 1354,
+                  "hold": 1
+                },
+                "baixa": {
+                  "evaluated": 736,
+                  "buy": 17,
+                  "sell": 695,
+                  "hold": 24
+                },
+                "lateral": {
+                  "evaluated": 2516,
+                  "buy": 0,
+                  "sell": 0,
+                  "hold": 2516
+                },
+                "alta": {
+                  "evaluated": 898,
+                  "buy": 837,
+                  "sell": 42,
+                  "hold": 19
+                }
+              },
+              "risk_gates_evaluated": false,
+              "model_gates_evaluated": false,
+              "trace_persistence_enabled": false,
+              "source": "in_memory_causal_backtest_counters"
+            }
+          },
+          "provenance": {
+            "provider": "binance",
+            "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+            "dataset": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+            "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+            "rows": 34319,
+            "gaps": 1,
+            "archive_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+            "hash_algorithm": "canonical_csv_utc_sha256_v1",
+            "coverage": 0.999971,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "utc": true,
+            "source": "local_certified_archive",
+            "remote_calls": 0
+          },
+          "latency_scope": "replay_compute_not_exchange_latency"
+        },
+        {
+          "schema_version": "b17_5_performance_evidence_v1",
+          "category": "historical_market_replay",
+          "production_eligible": false,
+          "profitability_claim": false,
+          "evaluated_signals": 6829,
+          "buy_sell_hold_distribution": {
+            "BUY": 2162,
+            "SELL": 2042,
+            "HOLD": 2625,
+            "BLOCKED": 0
+          },
+          "closed_directional_trades": 382,
+          "winning_trades": 113,
+          "losing_trades": 269,
+          "win_rate": 0.29581151832460734,
+          "false_signal_rate": 0.7041884816753927,
+          "net_expectancy": -2.173491272375781,
+          "profit_factor": 0.7476910468292617,
+          "profit_factor_unbounded": false,
+          "gross_profit": 2460.428687608921,
+          "gross_loss": 3290.7023536564693,
+          "maximum_drawdown": -0.10539170723447107,
+          "net_simulated_return": -0.08302736660475418,
+          "net_simulated_pnl": -830.2736660475483,
+          "total_fees": 1110.6101380533096,
+          "strategy_by_regime": {
+            "alta": {
+              "trades": 20,
+              "wins": 9,
+              "net_pnl": 74.09516327339512,
+              "win_rate": 0.45,
+              "net_expectancy": 3.704758163669756,
+              "signal_counts": {
+                "evaluated": 621,
+                "buy": 590,
+                "sell": 20,
+                "hold": 11
+              }
+            },
+            "baixa": {
+              "trades": 40,
+              "wins": 15,
+              "net_pnl": 13.95304867147648,
+              "win_rate": 0.375,
+              "net_expectancy": 0.348826216786912,
+              "signal_counts": {
+                "evaluated": 657,
+                "buy": 20,
+                "sell": 628,
+                "hold": 9
+              }
+            },
+            "lateral": {
+              "trades": 0,
+              "wins": 0,
+              "net_pnl": 0.0,
+              "signal_counts": {
+                "evaluated": 2605,
+                "buy": 0,
+                "sell": 0,
+                "hold": 2605
+              }
+            },
+            "transição": {
+              "trades": 322,
+              "wins": 89,
+              "net_pnl": -918.32187799242,
+              "win_rate": 0.27639751552795033,
+              "net_expectancy": -2.8519312981131058,
+              "signal_counts": {
+                "evaluated": 2946,
+                "buy": 1552,
+                "sell": 1394,
+                "hold": 0
+              }
+            }
+          },
+          "model_agreement_rate": null,
+          "model_votes_evaluated": 0,
+          "directional_candidates": 4224,
+          "risk_rejections": null,
+          "risk_rejection_rate": null,
+          "data_quality_failures": null,
+          "data_quality_failure_rate": null,
+          "evaluation_audit_source": "in_memory_causal_backtest_counters",
+          "risk_gates_evaluated": false,
+          "model_gates_evaluated": false,
+          "replay_compute_latency_ms": 2785.867952006811,
+          "replay_decision_compute_ms": 0.40794669087813895,
+          "operational_execution_latency_ms": null,
+          "latency_note": "Operational VPS/Testnet latency is not measured in Sandbox; replay compute time is not exchange latency.",
+          "definitions": {
+            "false_signal_rate": "closed directional trades with net_pnl <= 0 / closed directional trades; HOLD is not a false trade",
+            "win_rate": "closed directional trades with net_pnl > 0 / closed directional trades",
+            "net_expectancy": "sum(net_pnl of closed trades) / closed trades; includes fees, not a probability",
+            "profit_factor": "sum(positive net_pnl) / abs(sum(negative net_pnl)); undefined when no losses and reported as null",
+            "net_simulated_return": "(final_capital / initial_capital - 1) for an isolated replay, never a live account return",
+            "risk_rejection_rate": "BLOCKED traces with a buy/sell candidate / all directional candidate traces",
+            "model_agreement_rate": "ready model votes matching decision.action / traces with a model-vote status; N/A excluded",
+            "drawdown": "maximum peak-to-trough drawdown fraction from the replay equity curve",
+            "decision_latency": "measured wall time / decisions for replay computation; operational VPS latency is not measured in Sandbox"
+          },
+          "limitations": [
+            "No profitability claim from backtest or synthetic evidence.",
+            "Model agreement uses existing vote outputs; confidence is not calibrated probability.",
+            "Kelly/period-risk verification remains fail-closed until verified equity/trade evidence exists."
+          ],
+          "symbol": "BTCUSDT",
+          "split": "test",
+          "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+          "strategy": "technical_structural_replay",
+          "model_weights_updated": false,
+          "smoke_subset": false,
+          "backtest_summary": {
+            "status": "ok",
+            "trades_executed": 382,
+            "total_pnl": -830.2736660475421,
+            "return_pct": -0.08302736660475418,
+            "maximum_drawdown": -0.10539170723447107,
+            "total_fees": 1110.6101380533096,
+            "friction_enabled": true,
+            "ensemble_enabled": false,
+            "model_vote_status_counts": {},
+            "signal_quality": {
+              "good": 4204,
+              "rejected": 2625,
+              "bad_data": 0
+            },
+            "pattern_rejections": 0,
+            "evaluation_audit": {
+              "evaluated_decisions": 6829,
+              "decision_distribution": {
+                "BUY": 2162,
+                "SELL": 2042,
+                "HOLD": 2625,
+                "BLOCKED": 0
+              },
+              "directional_candidates": 4224,
+              "strategy_signal_counts_by_regime": {
+                "transição": {
+                  "evaluated": 2946,
+                  "buy": 1552,
+                  "sell": 1394,
+                  "hold": 0
+                },
+                "lateral": {
+                  "evaluated": 2605,
+                  "buy": 0,
+                  "sell": 0,
+                  "hold": 2605
+                },
+                "alta": {
+                  "evaluated": 621,
+                  "buy": 590,
+                  "sell": 20,
+                  "hold": 11
+                },
+                "baixa": {
+                  "evaluated": 657,
+                  "buy": 20,
+                  "sell": 628,
+                  "hold": 9
+                }
+              },
+              "risk_gates_evaluated": false,
+              "model_gates_evaluated": false,
+              "trace_persistence_enabled": false,
+              "source": "in_memory_causal_backtest_counters"
+            }
+          },
+          "provenance": {
+            "provider": "binance",
+            "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+            "dataset": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+            "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+            "rows": 34319,
+            "gaps": 1,
+            "archive_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+            "hash_algorithm": "canonical_csv_utc_sha256_v1",
+            "coverage": 0.999971,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "utc": true,
+            "source": "local_certified_archive",
+            "remote_calls": 0
+          },
+          "latency_scope": "replay_compute_not_exchange_latency"
+        },
+        {
+          "schema_version": "b17_5_performance_evidence_v1",
+          "category": "historical_market_replay",
+          "production_eligible": false,
+          "profitability_claim": false,
+          "evaluated_signals": 20553,
+          "buy_sell_hold_distribution": {
+            "BUY": 6346,
+            "SELL": 6322,
+            "HOLD": 7885,
+            "BLOCKED": 0
+          },
+          "closed_directional_trades": 1548,
+          "winning_trades": 498,
+          "losing_trades": 1050,
+          "win_rate": 0.32170542635658916,
+          "false_signal_rate": 0.6782945736434108,
+          "net_expectancy": -0.8248000847333816,
+          "profit_factor": 0.9282959896545586,
+          "profit_factor_unbounded": false,
+          "gross_profit": 16529.612834784,
+          "gross_loss": 17806.40336595127,
+          "maximum_drawdown": -0.17036626336691288,
+          "net_simulated_return": -0.1276790531167259,
+          "net_simulated_pnl": -1276.7905311672748,
+          "total_fees": 4575.793335691414,
+          "strategy_by_regime": {
+            "alta": {
+              "trades": 266,
+              "wins": 96,
+              "net_pnl": 84.7900967957599,
+              "win_rate": 0.3609022556390977,
+              "net_expectancy": 0.3187597623900748,
+              "signal_counts": {
+                "evaluated": 3136,
+                "buy": 2866,
+                "sell": 169,
+                "hold": 101
+              }
+            },
+            "baixa": {
+              "trades": 364,
+              "wins": 135,
+              "net_pnl": 729.0166229479395,
+              "win_rate": 0.3708791208791209,
+              "net_expectancy": 2.002792920186647,
+              "signal_counts": {
+                "evaluated": 2932,
+                "buy": 132,
+                "sell": 2668,
+                "hold": 132
+              }
+            },
+            "lateral": {
+              "trades": 0,
+              "wins": 0,
+              "net_pnl": 0.0,
+              "signal_counts": {
+                "evaluated": 7650,
+                "buy": 0,
+                "sell": 0,
+                "hold": 7650
+              }
+            },
+            "transição": {
+              "trades": 918,
+              "wins": 267,
+              "net_pnl": -2090.5972509109733,
+              "win_rate": 0.2908496732026144,
+              "net_expectancy": -2.2773390532799276,
+              "signal_counts": {
+                "evaluated": 6835,
+                "buy": 3348,
+                "sell": 3485,
+                "hold": 2
+              }
+            }
+          },
+          "model_agreement_rate": null,
+          "model_votes_evaluated": 0,
+          "directional_candidates": 12903,
+          "risk_rejections": null,
+          "risk_rejection_rate": null,
+          "data_quality_failures": null,
+          "data_quality_failure_rate": null,
+          "evaluation_audit_source": "in_memory_causal_backtest_counters",
+          "risk_gates_evaluated": false,
+          "model_gates_evaluated": false,
+          "replay_compute_latency_ms": 9048.854284003028,
+          "replay_decision_compute_ms": 0.440269268914661,
+          "operational_execution_latency_ms": null,
+          "latency_note": "Operational VPS/Testnet latency is not measured in Sandbox; replay compute time is not exchange latency.",
+          "definitions": {
+            "false_signal_rate": "closed directional trades with net_pnl <= 0 / closed directional trades; HOLD is not a false trade",
+            "win_rate": "closed directional trades with net_pnl > 0 / closed directional trades",
+            "net_expectancy": "sum(net_pnl of closed trades) / closed trades; includes fees, not a probability",
+            "profit_factor": "sum(positive net_pnl) / abs(sum(negative net_pnl)); undefined when no losses and reported as null",
+            "net_simulated_return": "(final_capital / initial_capital - 1) for an isolated replay, never a live account return",
+            "risk_rejection_rate": "BLOCKED traces with a buy/sell candidate / all directional candidate traces",
+            "model_agreement_rate": "ready model votes matching decision.action / traces with a model-vote status; N/A excluded",
+            "drawdown": "maximum peak-to-trough drawdown fraction from the replay equity curve",
+            "decision_latency": "measured wall time / decisions for replay computation; operational VPS latency is not measured in Sandbox"
+          },
+          "limitations": [
+            "No profitability claim from backtest or synthetic evidence.",
+            "Model agreement uses existing vote outputs; confidence is not calibrated probability.",
+            "Kelly/period-risk verification remains fail-closed until verified equity/trade evidence exists."
+          ],
+          "symbol": "ETHUSDT",
+          "split": "train",
+          "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+          "strategy": "technical_structural_replay",
+          "model_weights_updated": false,
+          "smoke_subset": false,
+          "backtest_summary": {
+            "status": "ok",
+            "trades_executed": 1548,
+            "total_pnl": -1276.7905311672585,
+            "return_pct": -0.1276790531167259,
+            "maximum_drawdown": -0.17036626336691288,
+            "total_fees": 4575.793335691414,
+            "friction_enabled": true,
+            "ensemble_enabled": false,
+            "model_vote_status_counts": {},
+            "signal_quality": {
+              "good": 12668,
+              "rejected": 7885,
+              "bad_data": 0
+            },
+            "pattern_rejections": 0,
+            "evaluation_audit": {
+              "evaluated_decisions": 20553,
+              "decision_distribution": {
+                "BUY": 6346,
+                "SELL": 6322,
+                "HOLD": 7885,
+                "BLOCKED": 0
+              },
+              "directional_candidates": 12903,
+              "strategy_signal_counts_by_regime": {
+                "lateral": {
+                  "evaluated": 7650,
+                  "buy": 0,
+                  "sell": 0,
+                  "hold": 7650
+                },
+                "transição": {
+                  "evaluated": 6835,
+                  "buy": 3348,
+                  "sell": 3485,
+                  "hold": 2
+                },
+                "alta": {
+                  "evaluated": 3136,
+                  "buy": 2866,
+                  "sell": 169,
+                  "hold": 101
+                },
+                "baixa": {
+                  "evaluated": 2932,
+                  "buy": 132,
+                  "sell": 2668,
+                  "hold": 132
+                }
+              },
+              "risk_gates_evaluated": false,
+              "model_gates_evaluated": false,
+              "trace_persistence_enabled": false,
+              "source": "in_memory_causal_backtest_counters"
+            }
+          },
+          "provenance": {
+            "provider": "binance",
+            "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+            "dataset": "data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+            "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+            "rows": 34319,
+            "gaps": 1,
+            "archive_sha256": "be11411a6cae7e8597af867b8c40ab057ee5d6000637e74d070a7ecbe62b20e7",
+            "hash_algorithm": "canonical_csv_utc_sha256_v1",
+            "coverage": 0.999971,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "utc": true,
+            "source": "local_certified_archive",
+            "remote_calls": 0
+          },
+          "latency_scope": "replay_compute_not_exchange_latency"
+        },
+        {
+          "schema_version": "b17_5_performance_evidence_v1",
+          "category": "historical_market_replay",
+          "production_eligible": false,
+          "profitability_claim": false,
+          "evaluated_signals": 6826,
+          "buy_sell_hold_distribution": {
+            "BUY": 2096,
+            "SELL": 2099,
+            "HOLD": 2631,
+            "BLOCKED": 0
+          },
+          "closed_directional_trades": 492,
+          "winning_trades": 150,
+          "losing_trades": 342,
+          "win_rate": 0.3048780487804878,
+          "false_signal_rate": 0.6951219512195121,
+          "net_expectancy": -2.521170568854485,
+          "profit_factor": 0.7876188641207109,
+          "profit_factor_unbounded": false,
+          "gross_profit": 4600.102423435499,
+          "gross_loss": 5840.5183433119055,
+          "maximum_drawdown": -0.15706396343160894,
+          "net_simulated_return": -0.12404159198763942,
+          "net_simulated_pnl": -1240.4159198764066,
+          "total_fees": 1430.658579593691,
+          "strategy_by_regime": {
+            "alta": {
+              "trades": 59,
+              "wins": 20,
+              "net_pnl": -5.046999344052171,
+              "win_rate": 0.3389830508474576,
+              "net_expectancy": -0.08554236176359613,
+              "signal_counts": {
+                "evaluated": 980,
+                "buy": 919,
+                "sell": 40,
+                "hold": 21
+              }
+            },
+            "baixa": {
+              "trades": 105,
+              "wins": 43,
+              "net_pnl": 337.575599639187,
+              "win_rate": 0.4095238095238095,
+              "net_expectancy": 3.2150057108494,
+              "signal_counts": {
+                "evaluated": 998,
+                "buy": 31,
+                "sell": 909,
+                "hold": 58
+              }
+            },
+            "lateral": {
+              "trades": 0,
+              "wins": 0,
+              "net_pnl": 0.0,
+              "signal_counts": {
+                "evaluated": 2551,
+                "buy": 0,
+                "sell": 0,
+                "hold": 2551
+              }
+            },
+            "transição": {
+              "trades": 328,
+              "wins": 87,
+              "net_pnl": -1572.944520171542,
+              "win_rate": 0.2652439024390244,
+              "net_expectancy": -4.7955625614986035,
+              "signal_counts": {
+                "evaluated": 2297,
+                "buy": 1146,
+                "sell": 1150,
+                "hold": 1
+              }
+            }
+          },
+          "model_agreement_rate": null,
+          "model_votes_evaluated": 0,
+          "directional_candidates": 4275,
+          "risk_rejections": null,
+          "risk_rejection_rate": null,
+          "data_quality_failures": null,
+          "data_quality_failure_rate": null,
+          "evaluation_audit_source": "in_memory_causal_backtest_counters",
+          "risk_gates_evaluated": false,
+          "model_gates_evaluated": false,
+          "replay_compute_latency_ms": 3182.0699959935155,
+          "replay_decision_compute_ms": 0.46616905889152,
+          "operational_execution_latency_ms": null,
+          "latency_note": "Operational VPS/Testnet latency is not measured in Sandbox; replay compute time is not exchange latency.",
+          "definitions": {
+            "false_signal_rate": "closed directional trades with net_pnl <= 0 / closed directional trades; HOLD is not a false trade",
+            "win_rate": "closed directional trades with net_pnl > 0 / closed directional trades",
+            "net_expectancy": "sum(net_pnl of closed trades) / closed trades; includes fees, not a probability",
+            "profit_factor": "sum(positive net_pnl) / abs(sum(negative net_pnl)); undefined when no losses and reported as null",
+            "net_simulated_return": "(final_capital / initial_capital - 1) for an isolated replay, never a live account return",
+            "risk_rejection_rate": "BLOCKED traces with a buy/sell candidate / all directional candidate traces",
+            "model_agreement_rate": "ready model votes matching decision.action / traces with a model-vote status; N/A excluded",
+            "drawdown": "maximum peak-to-trough drawdown fraction from the replay equity curve",
+            "decision_latency": "measured wall time / decisions for replay computation; operational VPS latency is not measured in Sandbox"
+          },
+          "limitations": [
+            "No profitability claim from backtest or synthetic evidence.",
+            "Model agreement uses existing vote outputs; confidence is not calibrated probability.",
+            "Kelly/period-risk verification remains fail-closed until verified equity/trade evidence exists."
+          ],
+          "symbol": "ETHUSDT",
+          "split": "validation",
+          "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+          "strategy": "technical_structural_replay",
+          "model_weights_updated": false,
+          "smoke_subset": false,
+          "backtest_summary": {
+            "status": "ok",
+            "trades_executed": 492,
+            "total_pnl": -1240.4159198763937,
+            "return_pct": -0.12404159198763942,
+            "maximum_drawdown": -0.15706396343160894,
+            "total_fees": 1430.658579593691,
+            "friction_enabled": true,
+            "ensemble_enabled": false,
+            "model_vote_status_counts": {},
+            "signal_quality": {
+              "good": 4195,
+              "rejected": 2631,
+              "bad_data": 0
+            },
+            "pattern_rejections": 0,
+            "evaluation_audit": {
+              "evaluated_decisions": 6826,
+              "decision_distribution": {
+                "BUY": 2096,
+                "SELL": 2099,
+                "HOLD": 2631,
+                "BLOCKED": 0
+              },
+              "directional_candidates": 4275,
+              "strategy_signal_counts_by_regime": {
+                "lateral": {
+                  "evaluated": 2551,
+                  "buy": 0,
+                  "sell": 0,
+                  "hold": 2551
+                },
+                "transição": {
+                  "evaluated": 2297,
+                  "buy": 1146,
+                  "sell": 1150,
+                  "hold": 1
+                },
+                "baixa": {
+                  "evaluated": 998,
+                  "buy": 31,
+                  "sell": 909,
+                  "hold": 58
+                },
+                "alta": {
+                  "evaluated": 980,
+                  "buy": 919,
+                  "sell": 40,
+                  "hold": 21
+                }
+              },
+              "risk_gates_evaluated": false,
+              "model_gates_evaluated": false,
+              "trace_persistence_enabled": false,
+              "source": "in_memory_causal_backtest_counters"
+            }
+          },
+          "provenance": {
+            "provider": "binance",
+            "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+            "dataset": "data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+            "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+            "rows": 34319,
+            "gaps": 1,
+            "archive_sha256": "be11411a6cae7e8597af867b8c40ab057ee5d6000637e74d070a7ecbe62b20e7",
+            "hash_algorithm": "canonical_csv_utc_sha256_v1",
+            "coverage": 0.999971,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "utc": true,
+            "source": "local_certified_archive",
+            "remote_calls": 0
+          },
+          "latency_scope": "replay_compute_not_exchange_latency"
+        },
+        {
+          "schema_version": "b17_5_performance_evidence_v1",
+          "category": "historical_market_replay",
+          "production_eligible": false,
+          "profitability_claim": false,
+          "evaluated_signals": 6829,
+          "buy_sell_hold_distribution": {
+            "BUY": 2245,
+            "SELL": 2089,
+            "HOLD": 2495,
+            "BLOCKED": 0
+          },
+          "closed_directional_trades": 551,
+          "winning_trades": 184,
+          "losing_trades": 367,
+          "win_rate": 0.3339382940108893,
+          "false_signal_rate": 0.6660617059891107,
+          "net_expectancy": -0.926365986931452,
+          "profit_factor": 0.9261464521752321,
+          "profit_factor_unbounded": false,
+          "gross_profit": 6400.921542871076,
+          "gross_loss": 6911.349201670306,
+          "maximum_drawdown": -0.10111517041687888,
+          "net_simulated_return": -0.05104276587992185,
+          "net_simulated_pnl": -510.4276587992301,
+          "total_fees": 1662.81838960317,
+          "strategy_by_regime": {
+            "alta": {
+              "trades": 100,
+              "wins": 41,
+              "net_pnl": 442.9582202448998,
+              "win_rate": 0.41,
+              "net_expectancy": 4.429582202448998,
+              "signal_counts": {
+                "evaluated": 1233,
+                "buy": 1129,
+                "sell": 49,
+                "hold": 55
+              }
+            },
+            "baixa": {
+              "trades": 129,
+              "wins": 47,
+              "net_pnl": 195.83721344181066,
+              "win_rate": 0.3643410852713178,
+              "net_expectancy": 1.518117933657447,
+              "signal_counts": {
+                "evaluated": 1147,
+                "buy": 40,
+                "sell": 1038,
+                "hold": 69
+              }
+            },
+            "lateral": {
+              "trades": 0,
+              "wins": 0,
+              "net_pnl": 0.0,
+              "signal_counts": {
+                "evaluated": 2371,
+                "buy": 0,
+                "sell": 0,
+                "hold": 2371
+              }
+            },
+            "transição": {
+              "trades": 322,
+              "wins": 96,
+              "net_pnl": -1149.22309248594,
+              "win_rate": 0.2981366459627329,
+              "net_expectancy": -3.5690158151737266,
+              "signal_counts": {
+                "evaluated": 2078,
+                "buy": 1076,
+                "sell": 1002,
+                "hold": 0
+              }
+            }
+          },
+          "model_agreement_rate": null,
+          "model_votes_evaluated": 0,
+          "directional_candidates": 4458,
+          "risk_rejections": null,
+          "risk_rejection_rate": null,
+          "data_quality_failures": null,
+          "data_quality_failure_rate": null,
+          "evaluation_audit_source": "in_memory_causal_backtest_counters",
+          "risk_gates_evaluated": false,
+          "model_gates_evaluated": false,
+          "replay_compute_latency_ms": 3225.1034150031046,
+          "replay_decision_compute_ms": 0.47226583906913233,
+          "operational_execution_latency_ms": null,
+          "latency_note": "Operational VPS/Testnet latency is not measured in Sandbox; replay compute time is not exchange latency.",
+          "definitions": {
+            "false_signal_rate": "closed directional trades with net_pnl <= 0 / closed directional trades; HOLD is not a false trade",
+            "win_rate": "closed directional trades with net_pnl > 0 / closed directional trades",
+            "net_expectancy": "sum(net_pnl of closed trades) / closed trades; includes fees, not a probability",
+            "profit_factor": "sum(positive net_pnl) / abs(sum(negative net_pnl)); undefined when no losses and reported as null",
+            "net_simulated_return": "(final_capital / initial_capital - 1) for an isolated replay, never a live account return",
+            "risk_rejection_rate": "BLOCKED traces with a buy/sell candidate / all directional candidate traces",
+            "model_agreement_rate": "ready model votes matching decision.action / traces with a model-vote status; N/A excluded",
+            "drawdown": "maximum peak-to-trough drawdown fraction from the replay equity curve",
+            "decision_latency": "measured wall time / decisions for replay computation; operational VPS latency is not measured in Sandbox"
+          },
+          "limitations": [
+            "No profitability claim from backtest or synthetic evidence.",
+            "Model agreement uses existing vote outputs; confidence is not calibrated probability.",
+            "Kelly/period-risk verification remains fail-closed until verified equity/trade evidence exists."
+          ],
+          "symbol": "ETHUSDT",
+          "split": "test",
+          "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+          "strategy": "technical_structural_replay",
+          "model_weights_updated": false,
+          "smoke_subset": false,
+          "backtest_summary": {
+            "status": "ok",
+            "trades_executed": 551,
+            "total_pnl": -510.427658799219,
+            "return_pct": -0.05104276587992185,
+            "maximum_drawdown": -0.10111517041687888,
+            "total_fees": 1662.81838960317,
+            "friction_enabled": true,
+            "ensemble_enabled": false,
+            "model_vote_status_counts": {},
+            "signal_quality": {
+              "good": 4334,
+              "rejected": 2495,
+              "bad_data": 0
+            },
+            "pattern_rejections": 0,
+            "evaluation_audit": {
+              "evaluated_decisions": 6829,
+              "decision_distribution": {
+                "BUY": 2245,
+                "SELL": 2089,
+                "HOLD": 2495,
+                "BLOCKED": 0
+              },
+              "directional_candidates": 4458,
+              "strategy_signal_counts_by_regime": {
+                "transição": {
+                  "evaluated": 2078,
+                  "buy": 1076,
+                  "sell": 1002,
+                  "hold": 0
+                },
+                "lateral": {
+                  "evaluated": 2371,
+                  "buy": 0,
+                  "sell": 0,
+                  "hold": 2371
+                },
+                "alta": {
+                  "evaluated": 1233,
+                  "buy": 1129,
+                  "sell": 49,
+                  "hold": 55
+                },
+                "baixa": {
+                  "evaluated": 1147,
+                  "buy": 40,
+                  "sell": 1038,
+                  "hold": 69
+                }
+              },
+              "risk_gates_evaluated": false,
+              "model_gates_evaluated": false,
+              "trace_persistence_enabled": false,
+              "source": "in_memory_causal_backtest_counters"
+            }
+          },
+          "provenance": {
+            "provider": "binance",
+            "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+            "dataset": "data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+            "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+            "rows": 34319,
+            "gaps": 1,
+            "archive_sha256": "be11411a6cae7e8597af867b8c40ab057ee5d6000637e74d070a7ecbe62b20e7",
+            "hash_algorithm": "canonical_csv_utc_sha256_v1",
+            "coverage": 0.999971,
+            "first_bar": "2022-01-01T00:00:00+00:00",
+            "last_bar": "2025-11-30T23:00:00+00:00",
+            "utc": true,
+            "source": "local_certified_archive",
+            "remote_calls": 0
+          },
+          "latency_scope": "replay_compute_not_exchange_latency"
+        }
+      ]
+    },
+    "live_market_data_simulated_execution": {
+      "reports": []
+    },
+    "testnet_authorized_execution": {
+      "reports": []
+    }
+  },
+  "historical_market_replay": {
+    "schema_version": "b17_5_aggregated_counts_v1",
+    "category": "historical_market_replay",
+    "reports": 6,
+    "counts": {
+      "evaluated_signals": 68416,
+      "winning_trades": 1492,
+      "losing_trades": 3229,
+      "model_votes_evaluated": 0,
+      "directional_candidates": 42151,
+      "closed_directional_trades": 4721,
+      "win_rate": 0.31603473840288077,
+      "false_signal_rate": 0.6839652615971192,
+      "gross_profit": 43073.7323414248,
+      "gross_loss": 50428.269006239665,
+      "profit_factor": 0.8541584549748305,
+      "risk_rejection_rate": null,
+      "model_agreement_rate": null,
+      "data_quality_failure_rate": null,
+      "strategy_signal_distribution": {
+        "BUY": 21005,
+        "SELL": 20494,
+        "HOLD": 26917,
+        "BLOCKED": 0
+      },
+      "replay_compute_latency_ms": 29781.973349010514,
+      "strategy_by_regime": {
+        "alta": {
+          "trades": 690,
+          "wins": 252,
+          "net_pnl": 439.36653321263753,
+          "signal_counts": {
+            "evaluated": 9263,
+            "buy": 8551,
+            "sell": 430,
+            "hold": 282
+          },
+          "win_rate": 0.3652173913043478,
+          "net_expectancy": 0.6367630916125182
+        },
+        "baixa": {
+          "trades": 899,
+          "wins": 334,
+          "net_pnl": 1186.5362201837802,
+          "signal_counts": {
+            "evaluated": 8782,
+            "buy": 334,
+            "sell": 8084,
+            "hold": 364
+          },
+          "win_rate": 0.371523915461624,
+          "net_expectancy": 1.3198400669452506
+        },
+        "lateral": {
+          "trades": 0,
+          "wins": 0,
+          "net_pnl": 0.0,
+          "signal_counts": {
+            "evaluated": 26265,
+            "buy": 0,
+            "sell": 0,
+            "hold": 26265
+          },
+          "win_rate": null,
+          "net_expectancy": null
+        },
+        "transição": {
+          "trades": 3132,
+          "wins": 906,
+          "net_pnl": -8980.43941821128,
+          "signal_counts": {
+            "evaluated": 24106,
+            "buy": 12120,
+            "sell": 11980,
+            "hold": 6
+          },
+          "win_rate": 0.289272030651341,
+          "net_expectancy": -2.8673178219065387
+        }
+      }
+    },
+    "production_eligible": false,
+    "profitability_claim": false,
+    "note": "Count-weighted aggregation within one evidence category only; no mixed-category performance."
+  },
+  "no_cross_category_aggregation": true,
+  "full_b15_b16_historical_evaluation": "NOT_RUN",
+  "integration_lifecycle_evidence": "tests/test_b17_4_integrated_pipeline.py; controlled model vote, real Gates/OrderManager/virtual broker/ledger",
+  "limitations": [
+    "Backtest technical structural only; real RiskAI/Gates are not evaluated in these structural runs, so rejection rates are null.",
+    "Aggregate P&L is a sum of isolated replays, not a single compounded account return.",
+    "Backtest technical structural only; no claim that this is live/live-simulated/testnet performance.",
+    "No advanced geometric chart pattern recognition yet; B15 candle context is not applied in these structural backtests.",
+    "Controlled B17.4 E2E evidence is not merged with historical replay P&L.",
+    "Operational VPS/Testnet latency/soak requirements remain unverified."
+  ]
+}

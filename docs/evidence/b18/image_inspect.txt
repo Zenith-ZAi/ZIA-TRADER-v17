@@ -1,0 +1,6 @@
+sha256:c8c1538cc326c2b17362e8110c0928c84fadf88a41bdbd5ea41f9a34f424ec1c nonroot:nonroot {"Interval":15000000000,"Retries":3,"StartPeriod":30000000000,"Test":["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=3)"],"Timeout":5000000000}
+docker: Error response from daemon: failed to set up container networking: failed to create endpoint determined_roentgen on network bridge: Unable to enable DIRECT ACCESS FILTERING - DROP rule:  (iptables failed: iptables --wait -t raw -A PREROUTING -d 172.17.0.2 ! -i docker0 -j DROP: iptables v1.8.10 (legacy): can't initialize iptables table `raw': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+ (exit status 3))
+
+Run 'docker run --help' for more information

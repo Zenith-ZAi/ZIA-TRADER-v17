@@ -1,0 +1,514 @@
+{
+  "phase": "B7",
+  "mode": "bounded_functional_validation",
+  "production": false,
+  "mainnet": false,
+  "soak": false,
+  "started_at": "2026-12-11T03:28:37.783286+00:00",
+  "environment": {
+    "captured_at": "2026-12-11T03:28:37.783321+00:00",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_count": 6,
+    "memory_total_gib": 23.84,
+    "disk_free_gib": 33.51,
+    "gpu_device_present": false,
+    "packages": {
+      "fastapi": "0.111.0",
+      "pydantic": "2.13.4",
+      "sqlalchemy": "2.0.51",
+      "redis": "5.0.7",
+      "torch": "2.13.0+cpu",
+      "pandas": "2.2.2"
+    }
+  },
+  "settings": {
+    "database": "sqlite_temporary",
+    "exchange_mode": "simulated",
+    "manual_trading_enabled": true,
+    "order_manager_mode": "manual",
+    "order_confirmation_required": true,
+    "autonomous_trading_enabled": false,
+    "live_trading_enabled": false,
+    "live_kill_switch": true,
+    "shadow_mode_enabled": true,
+    "neural_models_enabled": false,
+    "ensemble_weights": {
+      "transformer": 0.3,
+      "lstm": 0.3,
+      "ensemble": 0.4
+    }
+  },
+  "checks": [
+    {
+      "name": "core_runtime_started",
+      "status": "PASSED",
+      "required": true,
+      "detail": "ApplicationRuntime",
+      "latency_ms": 3487.52
+    },
+    {
+      "name": "simulated_exchange_connected",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "mode": "simulated"
+      }
+    },
+    {
+      "name": "redis_health",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "persistent": true,
+        "backend": "redis"
+      }
+    },
+    {
+      "name": "frontend_index_served",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8"
+      },
+      "latency_ms": 11.43
+    },
+    {
+      "name": "frontend_asset_served",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200
+      },
+      "latency_ms": 4.0
+    },
+    {
+      "name": "status_requires_authentication",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 401
+      },
+      "latency_ms": 200.09
+    },
+    {
+      "name": "frontend_login_contract",
+      "status": "PASSED",
+      "required": true,
+      "detail": null
+    },
+    {
+      "name": "verified_equity_ledger_seeded",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "ledger_event": {
+          "status": "inserted",
+          "id": 1,
+          "canonical_sha256": "dc384172f2bb6ee2f3a4adacfb9733223c580ea1a00ed1b2023bfb651167ad5e"
+        },
+        "verified_snapshot": {
+          "account_id": "default_account",
+          "source": "equity_ledger_v1",
+          "complete": true,
+          "fees_included": true,
+          "funding_included": true,
+          "external_flows_adjusted": true,
+          "ledger_consistent": true,
+          "updated_at": "2026-12-11 03:28:41.521742+00:00",
+          "equity": 10000.0,
+          "daily": {
+            "period_start": "2026-12-11 00:00:00+00:00",
+            "starting_equity": 10000.0,
+            "realized_pnl": 0,
+            "unrealized_pnl": 0.0,
+            "fees_included": true,
+            "funding_included": true,
+            "external_flows": 0
+          },
+          "weekly": {
+            "period_start": "2026-12-07 00:00:00+00:00",
+            "starting_equity": 10000.0,
+            "realized_pnl": 0,
+            "unrealized_pnl": 0.0,
+            "fees_included": true,
+            "funding_included": true,
+            "external_flows": 0
+          },
+          "monthly": {
+            "period_start": "2026-12-01 00:00:00+00:00",
+            "starting_equity": 10000.0,
+            "realized_pnl": 0,
+            "unrealized_pnl": 0.0,
+            "fees_included": true,
+            "funding_included": true,
+            "external_flows": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "health_endpoint",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "body": {
+          "status": "ok",
+          "service": "B7 functional validation",
+          "version": "1.1.0-b7",
+          "exchange_connected": true,
+          "database": {
+            "persistent": false,
+            "reachable": true
+          },
+          "redis": {
+            "persistent": true,
+            "backend": "redis"
+          },
+          "news_providers": {},
+          "last_data_timestamp": null,
+          "engines": {},
+          "live_trading_enabled": false,
+          "live_mode": false,
+          "execution_gates": {
+            "live_adapter_selected": false,
+            "live_kill_switch": true,
+            "live_trading_enabled": false,
+            "live_mode": false,
+            "manual_trading_enabled": true,
+            "autonomous_trading_enabled": false,
+            "auto_start_engines": false,
+            "shadow_mode_enabled": true,
+            "live_flags_passed": false,
+            "block_reason": null,
+            "assessment": "configuration_gates_only_not_order_authorization"
+          }
+        }
+      },
+      "latency_ms": 7.19
+    },
+    {
+      "name": "status_endpoint",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "balance": 10000.0
+      },
+      "latency_ms": 9.65
+    },
+    {
+      "name": "real_market_contract",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "source": "simulated"
+      },
+      "latency_ms": 3.31
+    },
+    {
+      "name": "public_real_feed_ingested",
+      "status": "PASSED",
+      "required": false,
+      "detail": {
+        "status_code": 200,
+        "status": "completed",
+        "provider_results": [
+          {
+            "provider": "binance_public",
+            "asset_class": "crypto",
+            "symbol": "BTC/USDT",
+            "timeframe": "1h",
+            "status": "persisted",
+            "rows_received": 19,
+            "persisted_rows": 19,
+            "first_timestamp": "2026-12-10T08:00:00+00:00",
+            "last_timestamp": "2026-12-11T02:00:00+00:00",
+            "volume_unavailable_rows": 0,
+            "error_code": null
+          }
+        ],
+        "stored_rows": 19
+      },
+      "latency_ms": 2596.67
+    },
+    {
+      "name": "core_analysis_executed",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "action": "hold",
+        "confidence": 0.5553632388311114,
+        "status": "rejected",
+        "data_quality": {
+          "valid": true,
+          "market": "crypto",
+          "timeframe": "1h",
+          "rows": 249,
+          "last_timestamp": "2026-12-11T02:00:00+00:00",
+          "age_seconds": 5324.165177,
+          "max_age_seconds": 10800.0,
+          "expected_interval_seconds": 3600,
+          "checked_intervals": 248,
+          "missing_candles": 0,
+          "coverage_ratio": 1.0,
+          "incidents": [],
+          "session_calendar_note": "B3/Forex gaps são avaliados dentro da mesma sessão; feriados/DST não possuem calendário externo.",
+          "incomplete_last_candle_dropped": true
+        }
+      },
+      "latency_ms": 88.77
+    },
+    {
+      "name": "model_voting_fail_closed_hold",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "action": "hold",
+        "confidence": 0.0,
+        "status": "no_ready_models",
+        "reason": "nenhum modelo ativo/aprovado"
+      }
+    },
+    {
+      "name": "logs_endpoint",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "count": 0
+      },
+      "latency_ms": 5.76
+    },
+    {
+      "name": "invalid_quantity_rejected",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 400,
+        "body": {
+          "detail": "ordem inválida"
+        }
+      },
+      "latency_ms": 3.65
+    },
+    {
+      "name": "buy_requires_confirmation",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "status": "pending_confirmation",
+        "order": {
+          "symbol": "BTC/USDT",
+          "action": "buy",
+          "order_type": "market",
+          "quantity": 0.075,
+          "price": 40000.0,
+          "valid": true,
+          "confidence": 0.0,
+          "stop_loss": 39200.0,
+          "take_profit": 42000.0,
+          "risk_amount": 600.0,
+          "risk_fraction": 0.02,
+          "projected_notional": 3000.0,
+          "microstructure": {},
+          "adaptive_kelly": null,
+          "adaptive_kelly_status": "unverified_or_missing_source",
+          "period_risk": {
+            "required": true,
+            "allowed": true,
+            "status": "within_limits",
+            "checks": [
+              {
+                "period": "daily",
+                "loss_fraction": 0.0,
+                "limit": 0.05,
+                "pnl": 0.0
+              },
+              {
+                "period": "weekly",
+                "loss_fraction": 0.0,
+                "limit": 0.1,
+                "pnl": 0.0
+              },
+              {
+                "period": "monthly",
+                "loss_fraction": 0.0,
+                "limit": 0.15,
+                "pnl": 0.0
+              }
+            ]
+          },
+          "source": "manual"
+        }
+      },
+      "latency_ms": 20.99
+    },
+    {
+      "name": "duplicate_pending_order_deduplicated",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "deduplicated": true
+      },
+      "latency_ms": 14.15
+    },
+    {
+      "name": "buy_confirmed_and_position_persisted",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "execution": {
+          "status": "success",
+          "order_id": "sim_1796959724.480568_9195",
+          "symbol": "BTC/USDT",
+          "action": "buy",
+          "quantity": 0.075,
+          "filled_price": 40019.9261658171,
+          "filled_quantity": 0.075,
+          "commission": 3.0014944624362827
+        },
+        "position": {
+          "symbol": "BTC/USDT",
+          "quantity": 0.075,
+          "entry_price": 40019.9261658171
+        }
+      },
+      "latency_ms": 502.81
+    },
+    {
+      "name": "unknown_confirmation_rejected",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 400,
+        "body": {
+          "detail": "token de confirmação inexistente ou expirado"
+        }
+      },
+      "latency_ms": 4.24
+    },
+    {
+      "name": "position_survives_runtime_restart",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "before_restart": 1,
+        "after_restart": 1,
+        "symbol": "BTC/USDT"
+      }
+    },
+    {
+      "name": "manual_sell_requires_confirmation",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "status": "pending_confirmation",
+        "kind": "exit"
+      },
+      "latency_ms": 11.62
+    },
+    {
+      "name": "manual_sell_reduces_position",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "status": "success",
+        "reason": null,
+        "execution": {
+          "status": "success",
+          "order_id": "sim_1796959725.150249_6741",
+          "symbol": "BTC/USDT",
+          "action": "sell",
+          "quantity": 0.075,
+          "filled_price": 39985.240844699474,
+          "filled_quantity": 0.075,
+          "commission": 2.9988930633524604
+        }
+      },
+      "latency_ms": 204.98
+    },
+    {
+      "name": "ledger_complete_after_close",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "complete": true
+      }
+    },
+    {
+      "name": "status_after_lifecycle",
+      "status": "PASSED",
+      "required": true,
+      "detail": {
+        "status_code": 200,
+        "open_positions": []
+      },
+      "latency_ms": 7.49
+    }
+  ],
+  "lifecycle": {
+    "public_feed": {
+      "status": "completed",
+      "persisted_rows": 19,
+      "stored_rows": 19
+    },
+    "analysis_action": "hold",
+    "analysis_confidence": 0.5553632388311114,
+    "hold_vote": {
+      "action": "hold",
+      "confidence": 0.0,
+      "status": "no_ready_models",
+      "reason": "nenhum modelo ativo/aprovado"
+    },
+    "buy": {
+      "execution": {
+        "status": "success",
+        "order_id": "sim_1796959724.480568_9195",
+        "symbol": "BTC/USDT",
+        "action": "buy",
+        "quantity": 0.075,
+        "filled_price": 40019.9261658171,
+        "filled_quantity": 0.075,
+        "commission": 3.0014944624362827
+      },
+      "position_quantity": 0.075
+    },
+    "sell": {
+      "status": "success",
+      "execution": {
+        "status": "success",
+        "order_id": "sim_1796959725.150249_6741",
+        "symbol": "BTC/USDT",
+        "action": "sell",
+        "quantity": 0.075,
+        "filled_price": 39985.240844699474,
+        "filled_quantity": 0.075,
+        "commission": 2.9988930633524604
+      }
+    }
+  },
+  "limitations": [
+    "SQLite temporário; PostgreSQL/Redis reais não são exercitados pelo harness.",
+    "Exchange simulada; nenhuma ordem financeira real é enviada.",
+    "NEURAL_MODELS_ENABLED=false; inferência neural real não é declarada validada.",
+    "Sem soak, stress, concorrência em larga escala ou treino longo."
+  ],
+  "finished_at": "2026-12-11T03:28:45.210311+00:00",
+  "duration_seconds": 7.43,
+  "summary": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0
+  },
+  "verdict": "PASSED"
+}

@@ -1,0 +1,90 @@
+{
+  "phase": "B7",
+  "mode": "bounded_data_integrity",
+  "production": false,
+  "manifest": "data/manifests/binance_spot_1h_2022-01_2025-11.json",
+  "parameters": {
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "timeframe": "1h",
+    "start": "2022-01",
+    "end": "2025-11",
+    "timezone": "UTC",
+    "storage_format": "csv.gz",
+    "min_coverage": 0.995
+  },
+  "datasets": {
+    "BTCUSDT": {
+      "file": "data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+      "rows": 34319,
+      "manifest_rows": 34319,
+      "canonical_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "manifest_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "hash_match": true,
+      "integrity": {
+        "rows": 34319,
+        "expected_rows": 34320,
+        "coverage_ratio": 0.9999708624708624,
+        "first_timestamp": "2022-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-11-30T23:00:00+00:00",
+        "duplicates": 0,
+        "gaps": 1,
+        "timeframe": "1h",
+        "closed": true
+      },
+      "manifest_gaps": 1,
+      "status": "PASSED"
+    },
+    "ETHUSDT": {
+      "file": "data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+      "rows": 34319,
+      "manifest_rows": 34319,
+      "canonical_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "manifest_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "hash_match": true,
+      "integrity": {
+        "rows": 34319,
+        "expected_rows": 34320,
+        "coverage_ratio": 0.9999708624708624,
+        "first_timestamp": "2022-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-11-30T23:00:00+00:00",
+        "duplicates": 0,
+        "gaps": 1,
+        "timeframe": "1h",
+        "closed": true
+      },
+      "manifest_gaps": 1,
+      "status": "PASSED"
+    }
+  },
+  "public_feed": {
+    "status": "PASSED",
+    "http_status": 200,
+    "symbol": "BTCUSDT",
+    "price": "46587.96000000",
+    "observed_at": "2026-12-11T03:23:03.949759+00:00"
+  },
+  "checks": [
+    {
+      "name": "dataset_BTCUSDT",
+      "status": "PASSED"
+    },
+    {
+      "name": "dataset_ETHUSDT",
+      "status": "PASSED"
+    },
+    {
+      "name": "public_market_feed_probe",
+      "status": "PASSED"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "generated_at": "2026-12-11T03:23:05.625606+00:00",
+  "verdict": "PASSED"
+}

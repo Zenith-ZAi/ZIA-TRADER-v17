@@ -52,7 +52,9 @@ def test_demo_login_and_public_user(monkeypatch, tmp_path):
             "/ws/dashboard", headers={"Authorization": f"Bearer {token}"}
         ) as websocket:
             runtime_status = websocket.receive_json()
-            assert "runtime" in runtime_status
+            assert runtime_status["type"] == "snapshot"
+            assert runtime_status["schema_version"] == "b14_operations_ws_v1"
+            assert runtime_status["status"]["authoritative"] is True
 
         runtime = app.state.runtime
         stop_response = client.post(
@@ -68,7 +70,9 @@ def test_demo_login_and_public_user(monkeypatch, tmp_path):
             "/ws/dashboard", headers={"Authorization": f"Bearer {token}"}
         ) as websocket:
             runtime_status = websocket.receive_json()
-            assert "runtime" in runtime_status
+            assert runtime_status["type"] == "snapshot"
+            assert runtime_status["schema_version"] == "b14_operations_ws_v1"
+            assert runtime_status["status"]["authoritative"] is True
 
 
 def test_invalid_demo_login_is_rejected(monkeypatch, tmp_path):
@@ -91,7 +95,20 @@ def test_dashboard_control_surface_is_exposed():
     import importlib
 
     module = importlib.import_module("main")
-    paths = {getattr(route, "path", "") for route in module.app.routes}
+    # FastAPI >=0.168 nests included routers; inspect the recursive route tree.
+    def route_paths(routes):
+        result = set()
+        for route in routes:
+            original = getattr(route, "original_router", None)
+            if original is not None:
+                prefix = getattr(getattr(route, "include_context", None), "prefix", "")
+                result.update(prefix + path for path in route_paths(original.routes))
+            else:
+                result.add(getattr(route, "path", ""))
+            if getattr(route, "routes", None):
+                result.update(route_paths(route.routes))
+        return result
+    paths = route_paths(module.app.routes)
     assert "/dashboard/status" in paths
     assert "/runtime/reload" in paths
     assert "/ws/dashboard" in paths

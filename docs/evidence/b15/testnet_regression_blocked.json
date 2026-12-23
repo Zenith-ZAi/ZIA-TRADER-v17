@@ -1,0 +1,29 @@
+{
+  "timestamp_utc": "2026-12-21T23:36:59.149205+00:00",
+  "code_version": "working_tree",
+  "dataset_id": null,
+  "model_id": null,
+  "execution_mode": "external_testnet_read_only_probe",
+  "scenario": "intermittent_Testnet_restriction_during_full_regression",
+  "expected": "account GET availability; no bypass",
+  "actual": {
+    "http_status": 451,
+    "error_code": "restricted_location",
+    "preflight_account_get_http_status": 200,
+    "full_suite_passed": 830,
+    "full_suite_failed": 4,
+    "local_failures": 2,
+    "external_failures": 2,
+    "local_failures_resolved": 2,
+    "orders_sent": 0
+  },
+  "result": "BLOCKED_EXTERNAL_REGION_INTERMITTENT",
+  "errors": [
+    "Testnet preflight HTTP200 then two regression account GETs HTTP451",
+    "Upstream region filtering not treated as credential validation"
+  ],
+  "limitations": [
+    "No proxy, Mainnet, redirect or financial order",
+    "Successful preflight does not prove sustained Testnet stability"
+  ]
+}

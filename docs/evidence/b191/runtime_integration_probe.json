@@ -1,0 +1,311 @@
+{
+  "tmp_db": "/tmp/b191-probe-o5_zoqav/zia.db",
+  "components": {
+    "db_manager": {
+      "present": true,
+      "type": "database_manager.DatabaseManager",
+      "label": "PostgreSQL/SQLite manager"
+    },
+    "redis_cache": {
+      "present": true,
+      "type": "infra.redis_cache.RedisCache",
+      "label": "Redis"
+    },
+    "news_processor": {
+      "present": true,
+      "type": "data.news_processor.NewsProcessor",
+      "label": "Market intelligence/news"
+    },
+    "market_connector": {
+      "present": true,
+      "type": "execution.market_connector.MarketConnector",
+      "label": "Market data adapter"
+    },
+    "exchange_connector": {
+      "present": true,
+      "type": "execution.market_connector.MarketConnector",
+      "label": "Exchange adapter"
+    },
+    "execution_engine": {
+      "present": true,
+      "type": "execution.execution_engine.ExecutionEngine",
+      "label": "Execution engine"
+    },
+    "reconciler": {
+      "present": true,
+      "type": "core.reconciliation.OrderReconciler",
+      "label": "Reconciliation"
+    },
+    "order_manager": {
+      "present": true,
+      "type": "execution.order_manager.OrderManager",
+      "label": "OrderManager"
+    },
+    "command_manager": {
+      "present": true,
+      "type": "core.command_manager.CoreCommandManager",
+      "label": "Command manager"
+    },
+    "trading_engine": {
+      "present": true,
+      "type": "core.engine.RoboTraderUnified",
+      "label": "Strategy/decision engine (RoboTraderUnified)"
+    },
+    "sniper_engine": {
+      "present": true,
+      "type": "core.sniper_engine.SniperEngine",
+      "label": "Sniper engine"
+    },
+    "runtime_registry": {
+      "present": true,
+      "type": "core.runtime_registry.RuntimeConfigRegistry",
+      "label": "Runtime config registry"
+    },
+    "whale_detector": {
+      "present": true,
+      "type": "ai.whale_detector.WhaleDetector",
+      "label": "Whale/market intelligence"
+    },
+    "http_client": {
+      "present": true,
+      "type": "infra.async_http.AsyncProviderHTTP",
+      "label": "External API HTTP client"
+    },
+    "exchange_connector_is_market_connector": true
+  },
+  "engine_attributes": {
+    "transformer_model": {
+      "present": true,
+      "type": "ai.price_transformer_model.PriceTransformerModel",
+      "label": "Transformer"
+    },
+    "lstm_model": {
+      "present": true,
+      "type": "ai.price_lstm_model.PriceLSTMModel",
+      "label": "LSTM"
+    },
+    "ensemble_model": {
+      "present": true,
+      "type": "ai.ensemble_model.EnsembleModel",
+      "label": "Ensemble"
+    },
+    "feature_pipeline": {
+      "present": true,
+      "type": "core.feature_pipeline.FeaturePipeline",
+      "label": "Feature engineering"
+    },
+    "risk_ai": {
+      "present": true,
+      "type": "risk.risk_ai.RiskAI",
+      "label": "Risk AI"
+    },
+    "order_manager": {
+      "present": true,
+      "type": "execution.order_manager.OrderManager",
+      "label": "OrderManager (engine ref)"
+    },
+    "db_manager": {
+      "present": true,
+      "type": "database_manager.DatabaseManager",
+      "label": "Persistence (engine ref)"
+    },
+    "neural_models_ready": {
+      "present": true,
+      "value": false,
+      "label": "Neural readiness flag"
+    },
+    "neural_production_eligible": {
+      "present": true,
+      "value": {},
+      "label": "Neural production-eligible flag"
+    },
+    "neural_model_versions": {
+      "present": true,
+      "value": {},
+      "label": "Neural model versions (registry-verified)"
+    },
+    "pre_market_gate": {
+      "present": true,
+      "type": "core.pre_market_gate.PreMarketGate",
+      "label": "Model preflight gate"
+    },
+    "regime_detector": {
+      "present": true,
+      "type": "core.regime_detector.MarketRegimeDetector",
+      "label": "Market regime detector"
+    },
+    "trend_alignment_filter": {
+      "present": true,
+      "type": "core.trend_alignment.TrendAlignmentFilter",
+      "label": "Trend alignment"
+    },
+    "pattern_memory": {
+      "present": true,
+      "type": "core.pattern_memory.PatternMemory",
+      "label": "Pattern memory"
+    },
+    "event_guard": {
+      "present": true,
+      "type": "core.event_guard.EconomicEventGuard",
+      "label": "Economic event guard"
+    },
+    "cost_aware_executor": {
+      "present": true,
+      "type": "execution.cost_aware_executor.CostAwareExecutor",
+      "label": "Cost-aware executor"
+    },
+    "data_feed": {
+      "present": true,
+      "type": "core.data_feeds.MultiTimeframeFeed",
+      "label": "Multi-timeframe feed"
+    },
+    "all_engine_attrs": [
+      "account_balance",
+      "account_id",
+      "cost_aware_executor",
+      "data_feed",
+      "db_manager",
+      "ensemble_model",
+      "event_guard",
+      "exchange_connector",
+      "execution_engine",
+      "feature_pipeline",
+      "is_running",
+      "lstm_model",
+      "neural_model_versions",
+      "neural_models_ready",
+      "neural_preprocessing",
+      "neural_production_eligible",
+      "news_processor",
+      "order_manager",
+      "pattern_memory",
+      "pre_market_gate",
+      "pullback_registry",
+      "redis_cache",
+      "regime_detector",
+      "risk_ai",
+      "settings",
+      "symbols",
+      "timeframe",
+      "transformer_model",
+      "trend_alignment_filter"
+    ]
+  },
+  "api": {
+    "readyz": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "ZIA Trader",
+        "version": "1.1.0",
+        "exchange_connected": true,
+        "database": {
+          "persistent": false,
+          "reachable": true
+        },
+        "redis": {
+          "persistent": true,
+          "backend": "redis",
+          "reachable": true
+        },
+        "worker": null,
+        "news_providers": {},
+        "last_data_timestamp": null,
+        "engines": {},
+        "live_trading_enabled": false,
+        "live_mode": false,
+        "execution_gates": {
+          "live_adapter_selected": false,
+          "live_kill_switch": true,
+          "live_trading_enabled": false,
+          "live_mode": false,
+          "manual_trading_enabled": false,
+          "autonomous_trading_enabled": false,
+          "auto_start_engines": false,
+          "shadow_mode_enabled": true,
+          "live_flags_passed": false,
+          "block_reason": null,
+          "assessment": "configuration_gates_only_not_order_authorization"
+        }
+      }
+    },
+    "system_status_unauth": 401,
+    "engine_start_unauth": 404,
+    "routes": [
+      "DELETE /admin/live/arm",
+      "DELETE /auth/sessions/{session_id}",
+      "DELETE /exchange-credentials/{credential_id}",
+      "GET /",
+      "GET /admin/dashboard",
+      "GET /admin/live/arm",
+      "GET /admin/live/decision",
+      "GET /admin/live/emergency/status",
+      "GET /admin/live/me",
+      "GET /admin/live/{user_id}",
+      "GET /api/optimize_sharpe",
+      "GET /auth/me",
+      "GET /auth/sessions",
+      "GET /auth/users",
+      "GET /core/analyze",
+      "GET /dashboard/status",
+      "GET /decisions",
+      "GET /decisions/{snapshot_id}",
+      "GET /exchange-credentials",
+      "GET /exchange-credentials/{credential_id}",
+      "GET /health",
+      "GET /healthz",
+      "GET /integrations/catalog",
+      "GET /livez",
+      "GET /logs",
+      "GET /market",
+      "GET /market/candles",
+      "GET /market/candles/analysis",
+      "GET /market/candles/catalog",
+      "GET /metrics",
+      "GET /models/preflight",
+      "GET /readyz",
+      "GET /status",
+      "GET /system/status",
+      "GET /test_rate_limit",
+      "GET /users/me",
+      "GET /users/me/items/",
+      "PATCH /auth/users/{user_id}/role",
+      "PATCH /auth/users/{user_id}/status",
+      "PATCH /exchange-credentials/{credential_id}",
+      "POST /admin/kill-switch",
+      "POST /admin/live/arm",
+      "POST /admin/live/emergency",
+      "POST /admin/live/request",
+      "POST /admin/live/{user_id}/approve",
+      "POST /admin/live/{user_id}/revoke",
+      "POST /auth/login",
+      "POST /auth/logout",
+      "POST /auth/mfa/confirm",
+      "POST /auth/mfa/disable",
+      "POST /auth/mfa/enroll",
+      "POST /auth/mfa/verify",
+      "POST /auth/password/change",
+      "POST /auth/password/reset-confirm",
+      "POST /auth/password/reset-request",
+      "POST /auth/refresh",
+      "POST /auth/register",
+      "POST /auth/users",
+      "POST /core/sync",
+      "POST /exchange-credentials",
+      "POST /exchange-credentials/{credential_id}/validate",
+      "POST /market-data/collect",
+      "POST /order",
+      "POST /order/cancel",
+      "POST /order/confirm",
+      "POST /runtime/reload",
+      "POST /sniper/start",
+      "POST /token",
+      "POST /trading/start",
+      "POST /trading/stop",
+      "PUT /exchange-credentials/{credential_id}/secret"
+    ]
+  },
+  "dialect": "sqlite",
+  "redis_backend": "",
+  "engine_started_tasks": []
+}

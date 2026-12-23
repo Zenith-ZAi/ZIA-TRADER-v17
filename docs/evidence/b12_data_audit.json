@@ -1,0 +1,354 @@
+{
+  "schema_version": "b12_data_audit_v1",
+  "status": "COMPLETED",
+  "generated_at": "2026-12-14T20:11:25.121601+00:00",
+  "manifest": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+  "symbols": {
+    "BTCUSDT": {
+      "provenance": {
+        "provider": "binance",
+        "dataset": "spot_monthly_klines",
+        "base_url": "https://data.binance.vision/data/spot/monthly/klines",
+        "symbol": "BTCUSDT",
+        "timeframe": "1h",
+        "path": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+        "manifest_path": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+        "manifest_sha256": "18461be8f1502d51e8c502ff26a04151769ebfa083e5f77ebfc0307b4b81730d",
+        "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+        "file_sha256": "fea14cf358443867ee381a515c193eb22af57264ff41b988157e6ae81d1c59d6",
+        "rows": 34319,
+        "expected_rows": 34320,
+        "gaps": 1,
+        "coverage": 0.9999708624708624,
+        "first_timestamp": "2022-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-11-30T23:00:00+00:00",
+        "min_coverage": 0.995,
+        "real_market_certified": true,
+        "certification": "binance_public_archive_b1"
+      },
+      "rows": 34319,
+      "first_timestamp": "2022-01-01 00:00:00+00:00",
+      "last_timestamp": "2025-11-30 23:00:00+00:00",
+      "timezone": "UTC",
+      "monotonic": true,
+      "unique_timestamps": true,
+      "horizons": [
+        {
+          "horizon": 1,
+          "rows": 34285,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.3617908706431384,
+            "hold": 0.2643430071459822,
+            "buy": 0.3738661222108794
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        },
+        {
+          "horizon": 3,
+          "rows": 34283,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.40839483125747456,
+            "hold": 0.1655922760551877,
+            "buy": 0.4260128926873378
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        },
+        {
+          "horizon": 6,
+          "rows": 34280,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.4289673278879813,
+            "hold": 0.12266627771295216,
+            "buy": 0.4483663943990665
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        },
+        {
+          "horizon": 12,
+          "rows": 34274,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.44940771430238663,
+            "hold": 0.08668378362607224,
+            "buy": 0.4639085020715411
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        }
+      ]
+    },
+    "ETHUSDT": {
+      "provenance": {
+        "provider": "binance",
+        "dataset": "spot_monthly_klines",
+        "base_url": "https://data.binance.vision/data/spot/monthly/klines",
+        "symbol": "ETHUSDT",
+        "timeframe": "1h",
+        "path": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+        "manifest_path": "/home/ubuntu/work/ZIA-TRADER-v17/data/manifests/binance_spot_1h_2022-01_2025-11.json",
+        "manifest_sha256": "18461be8f1502d51e8c502ff26a04151769ebfa083e5f77ebfc0307b4b81730d",
+        "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+        "file_sha256": "be11411a6cae7e8597af867b8c40ab057ee5d6000637e74d070a7ecbe62b20e7",
+        "rows": 34319,
+        "expected_rows": 34320,
+        "gaps": 1,
+        "coverage": 0.9999708624708624,
+        "first_timestamp": "2022-01-01T00:00:00+00:00",
+        "last_timestamp": "2025-11-30T23:00:00+00:00",
+        "min_coverage": 0.995,
+        "real_market_certified": true,
+        "certification": "binance_public_archive_b1"
+      },
+      "rows": 34319,
+      "first_timestamp": "2022-01-01 00:00:00+00:00",
+      "last_timestamp": "2025-11-30 23:00:00+00:00",
+      "timezone": "UTC",
+      "monotonic": true,
+      "unique_timestamps": true,
+      "horizons": [
+        {
+          "horizon": 1,
+          "rows": 34285,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.391862330465218,
+            "hold": 0.2040834184045501,
+            "buy": 0.40405425113023186
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        },
+        {
+          "horizon": 3,
+          "rows": 34283,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.4300382113583992,
+            "hold": 0.12326809205728786,
+            "buy": 0.4466936965843129
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        },
+        {
+          "horizon": 6,
+          "rows": 34280,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.4514585764294049,
+            "hold": 0.08696032672112018,
+            "buy": 0.4615810968494749
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        },
+        {
+          "horizon": 12,
+          "rows": 34274,
+          "features": 10,
+          "label_distribution": {
+            "sell": 0.4672638151368384,
+            "hold": 0.05829491743012196,
+            "buy": 0.4744412674330396
+          },
+          "feature_nan_ratio": {
+            "return_1": 0.0,
+            "return_3": 0.0,
+            "range_pct": 0.0,
+            "body_pct": 0.0,
+            "volume_zscore": 0.0,
+            "ema_fast_gap": 0.0,
+            "ema_slow_gap": 0.0,
+            "rsi_norm": 0.0,
+            "macd_norm": 0.0,
+            "atr_pct": 0.0
+          },
+          "feature_infinite_count": 0
+        }
+      ]
+    }
+  },
+  "active_and_candidate_models": [
+    {
+      "path": "models/backup_20261210T011714567377Z/lstm.pt.metadata.json",
+      "model_version": "lstm-25609ee80003-s42-20261210T010247218022Z",
+      "production_eligible": false,
+      "promotion_scope": "synthetic_pipeline_validation",
+      "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+      "source": null,
+      "decision": null,
+      "registry_status": null
+    },
+    {
+      "path": "models/backup_20261210T011714567377Z/transformer.pt.metadata.json",
+      "model_version": "transformer-25609ee80003-s42-20261210T010219101217Z",
+      "production_eligible": false,
+      "promotion_scope": "synthetic_pipeline_validation",
+      "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+      "source": null,
+      "decision": null,
+      "registry_status": null
+    },
+    {
+      "path": "models/lstm.pt.metadata.json",
+      "model_version": "lstm-25609ee80003-s42-20261210T011825968827Z",
+      "production_eligible": false,
+      "promotion_scope": "synthetic_pipeline_validation",
+      "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+      "source": null,
+      "decision": null,
+      "registry_status": null
+    },
+    {
+      "path": "models/transformer.pt.metadata.json",
+      "model_version": "transformer-25609ee80003-s42-20261210T011759337797Z",
+      "production_eligible": false,
+      "promotion_scope": "synthetic_pipeline_validation",
+      "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+      "source": null,
+      "decision": null,
+      "registry_status": null
+    },
+    {
+      "path": "models/b12_candidates/20261214T200534198483Z/BTCUSDT/ensemble_metadata.json",
+      "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+      "production_eligible": false,
+      "promotion_scope": "real_market_research_not_production",
+      "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+      "source": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+      "decision": "research_candidate",
+      "registry_status": "not_registered"
+    },
+    {
+      "path": "models/b12_candidates/20261214T200534198483Z/ETHUSDT/ensemble_metadata.json",
+      "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+      "production_eligible": false,
+      "promotion_scope": "real_market_research_not_production",
+      "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+      "source": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+      "decision": "research_candidate",
+      "registry_status": "not_registered"
+    },
+    {
+      "path": "models/ensemble_metadata.json",
+      "model_version": "ensemble-25609ee80003-s42-20261210T011826013369Z",
+      "production_eligible": false,
+      "promotion_scope": "synthetic_pipeline_validation",
+      "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+      "source": "/tmp/zia-b5-neural-dataset.csv",
+      "decision": "accepted",
+      "registry_status": "active"
+    }
+  ],
+  "b12_candidates": [
+    {
+      "path": "models/b12_candidates/20261214T200534198483Z/BTCUSDT/b12_model_card.json",
+      "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+      "production_eligible": false,
+      "promotion_scope": "sandbox_research",
+      "dataset_sha256": null,
+      "source": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/BTCUSDT-1h-2022-01_2025-11.csv.gz",
+      "decision": null,
+      "registry_status": null
+    },
+    {
+      "path": "models/b12_candidates/20261214T200534198483Z/ETHUSDT/b12_model_card.json",
+      "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+      "production_eligible": false,
+      "promotion_scope": "sandbox_research",
+      "dataset_sha256": null,
+      "source": "/home/ubuntu/work/ZIA-TRADER-v17/data/raw/binance/spot/ETHUSDT-1h-2022-01_2025-11.csv.gz",
+      "decision": null,
+      "registry_status": null
+    }
+  ],
+  "safety": {
+    "production_eligible": false,
+    "mainnet_used": false,
+    "orders_submitted": 0
+  },
+  "note": "Dados reais certificados pelo manifesto B1. Modelos ativos e candidatos continuam sem promoção; a auditoria não altera artefatos."
+}

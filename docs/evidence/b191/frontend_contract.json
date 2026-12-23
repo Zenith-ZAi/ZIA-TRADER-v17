@@ -1,0 +1,135 @@
+{
+  "total_frontend_paths": 13,
+  "api_matched": 12,
+  "unmatched": [
+    "/ws/dashboard"
+  ],
+  "not_in_nginx_allowlist": [],
+  "not_in_frontend_nginx_allowlist": [],
+  "paths": [
+    {
+      "frontend_path": "/auth/logout",
+      "api_routes": [
+        "/auth/logout"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/logs",
+      "api_routes": [
+        "/logs"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/market",
+      "api_routes": [
+        "/market",
+        "/market/candles",
+        "/market/candles/analysis",
+        "/market/candles/catalog"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/market/candles",
+      "api_routes": [
+        "/market/candles",
+        "/market/candles/analysis",
+        "/market/candles/catalog"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/market/candles/analysis",
+      "api_routes": [
+        "/market/candles/analysis"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/market/candles/catalog",
+      "api_routes": [
+        "/market/candles/catalog"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/order",
+      "api_routes": [
+        "/order",
+        "/order/cancel",
+        "/order/confirm"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/order/cancel",
+      "api_routes": [
+        "/order/cancel"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/order/confirm",
+      "api_routes": [
+        "/order/confirm"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/system/status",
+      "api_routes": [
+        "/system/status"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/token",
+      "api_routes": [
+        "/token"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/users/me",
+      "api_routes": [
+        "/users/me",
+        "/users/me/items/"
+      ],
+      "api_match": true,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    },
+    {
+      "frontend_path": "/ws/dashboard",
+      "api_routes": [],
+      "api_match": false,
+      "nginx_allowlist": true,
+      "frontend_nginx_allowlist": true
+    }
+  ],
+  "api_route_count": 65
+}

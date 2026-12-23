@@ -1,0 +1,99 @@
+{
+  "schema_version": "b16_history_ingestion_v1",
+  "datasets": [
+    {
+      "source": "binance_public",
+      "symbol": "BTC/USDT",
+      "timeframe": "1h",
+      "rows_validated": 120,
+      "rows_upserted": 120,
+      "sha256": "2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+      "provenance": "sha256_verified_at_ingestion",
+      "orders_sent": 0
+    },
+    {
+      "source": "yahoo_finance_api",
+      "symbol": "BTC/USDT",
+      "timeframe": "1h",
+      "rows_validated": 720,
+      "rows_upserted": 720,
+      "sha256": "22b5b69c45fee2ca26f40cdc79c2e8e832e8fd187b4eefcd3281d5874bc381e6",
+      "provenance": "sha256_verified_at_ingestion",
+      "orders_sent": 0
+    }
+  ],
+  "data_mode": "historical_provider_claim_not_execution",
+  "execution_authorized": false,
+  "environment": "development",
+  "database_dialect": "sqlite",
+  "market_candles_total": 840,
+  "production_blocked": true,
+  "finished_at": "2026-12-22T13:38:10.877953+00:00",
+  "catalog": {
+    "schema_version": "b16_candle_catalog_v1",
+    "as_of": "2026-12-22T13:38:10.877972+00:00",
+    "datasets": [
+      {
+        "symbol": "BTC/USDT",
+        "timeframe": "1h",
+        "source": "binance_public",
+        "asset_class": "crypto",
+        "latest_candle_open": "2025-11-30T23:00:00+00:00",
+        "observed_rows": 120,
+        "closed_rows_total": 120,
+        "closed_rows_in_observed_bounds": 120,
+        "expected_intervals_in_observed_bounds": 120,
+        "missing_intervals_estimate": 0,
+        "coverage_fraction": 1.0,
+        "coverage_status": "complete_for_observed_bounds",
+        "coverage_scope": "observed_bounds_only_not_end_to_end_certificate",
+        "latest_closed_close_at": "2025-12-01T00:00:00+00:00",
+        "provenance_status": "dataset_manifest_verified_at_ingestion",
+        "dataset_provenance": {
+          "provider": "Binance public REST",
+          "provider_symbol": "BTCUSDT",
+          "dataset_sha256": "2989cbeee6bd9c7f100d0633ec00684bb626ed2c40bd993afa832df0bd11b489",
+          "price_unit": "USDT",
+          "quote_status": "provider_historical_candles_not_execution_authorization",
+          "volume_unit": "BTC_native",
+          "certification": "derived_B15_CSV_sha256_verified_B14_provider_archive_not_live_order_book",
+          "verification": "sha256_verified_at_ingestion_not_revalidated_on_read"
+        },
+        "data_mode": "historical_provider_claim_requires_dataset_provenance"
+      },
+      {
+        "symbol": "BTC/USDT",
+        "timeframe": "1h",
+        "source": "yahoo_finance_api",
+        "asset_class": "crypto",
+        "latest_candle_open": "2026-12-17T02:30:00+00:00",
+        "observed_rows": 720,
+        "closed_rows_total": 720,
+        "closed_rows_in_observed_bounds": 720,
+        "expected_intervals_in_observed_bounds": 721,
+        "missing_intervals_estimate": 1,
+        "coverage_fraction": 0.99861304,
+        "coverage_status": "missing_intervals_detected",
+        "coverage_scope": "observed_bounds_only_not_end_to_end_certificate",
+        "latest_closed_close_at": "2026-12-17T03:30:00+00:00",
+        "provenance_status": "dataset_manifest_verified_at_ingestion",
+        "dataset_provenance": {
+          "provider": "Yahoo Finance chart API",
+          "provider_symbol": "BTC-USD",
+          "dataset_sha256": "22b5b69c45fee2ca26f40cdc79c2e8e832e8fd187b4eefcd3281d5874bc381e6",
+          "price_unit": "USD",
+          "quote_status": "USD_reference_proxy_not_BTCUSDT_order_book",
+          "volume_unit": "native_units_unknown",
+          "certification": "api_observed_snapshot_not_binance_certified",
+          "verification": "sha256_verified_at_ingestion_not_revalidated_on_read"
+        },
+        "data_mode": "historical_provider_claim_requires_dataset_provenance"
+      }
+    ],
+    "total_datasets": 2,
+    "has_more": false,
+    "execution_authorized": false,
+    "production_eligible": false,
+    "orders_sent": 0
+  }
+}

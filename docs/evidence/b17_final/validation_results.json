@@ -1,0 +1,38 @@
+{
+  "full_suite": {
+    "tests": 906,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "time_seconds": 170.932,
+    "source": "docs/evidence/b17_final/regression/full_suite.xml"
+  },
+  "focused_suite": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 29.535,
+    "source": "docs/evidence/b17_final/regression/focused_suite.xml"
+  },
+  "postgresql_isolated": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 5.083,
+    "source": "docs/evidence/b17_final/regression/postgresql_isolated.xml"
+  },
+  "discovery_selected_tests": 906,
+  "discovery_collected_tests": 907,
+  "excluded_opt_in_tests": 5,
+  "excluded_opt_in_file": "tests/test_b4_real_integrations.py",
+  "postgresql_deselected_from_full_suite": 1,
+  "external_skips": "two KMS and one Testnet user-data-stream; no external approval inferred",
+  "orders_sent_real": 0,
+  "orders_sent_testnet": 0,
+  "weights_updated": false,
+  "commit_push_deploy": false,
+  "production": "BLOCKED",
+  "b17_sandbox_engineering": "VALIDATED_SCOPE"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "b5-performance-v1",
+  "generated_at": "2026-12-09T03:22:01.588338+00:00",
+  "account_id": "b5-testnet-evidence",
+  "source": "position_ledger_v1 + position_fill_v1",
+  "status": "OK",
+  "samples": {
+    "fills": 2,
+    "entries": 1,
+    "exits": 1,
+    "symbols": [
+      "BTC/USDT"
+    ]
+  },
+  "pnl": {
+    "net_realized_pnl_quote": 0.0266668,
+    "gross_profit": 0.0266668,
+    "gross_loss": 0.0,
+    "fees_paid_quote": 0.0,
+    "fee_share_of_gross_abs": 0.0,
+    "max_drawdown_quote": 0.0
+  },
+  "quality": {
+    "win_rate": 1.0,
+    "profit_factor": null,
+    "profit_factor_note": "undefined_no_losses",
+    "expectancy_per_trade_quote": 0.0266668,
+    "average_win_quote": 0.0266668,
+    "average_loss_quote": null,
+    "payoff_ratio": null
+  },
+  "benchmarks": {
+    "hold_zero_exposure_pnl_quote": 0.0,
+    "buy_and_hold_same_window_pnl_quote": 0.0266668,
+    "strategy_minus_buy_and_hold_quote": 0.0,
+    "note": "buy-and-hold usa o primeiro preço de entrada e o último preço de saída dos fills registrados."
+  },
+  "adaptive_kelly": {
+    "enabled": false,
+    "status": "DISABLED_INSUFFICIENT_SAMPLES",
+    "required_closed_trades": 30,
+    "required_fills": 100,
+    "observed_closed_trades": 1,
+    "observed_fills": 2
+  },
+  "fills": [
+    {
+      "action": "buy",
+      "symbol": "BTC/USDT",
+      "quantity": 0.01636,
+      "price": 47117.97,
+      "fee": 0.0,
+      "realized_pnl": 0.0,
+      "filled_at": "2026-12-09T03:21:07.326139",
+      "order_id": "2386971"
+    },
+    {
+      "action": "sell",
+      "symbol": "BTC/USDT",
+      "quantity": 0.01636,
+      "price": 47119.600000000006,
+      "fee": 0.0,
+      "realized_pnl": 0.026666800000076183,
+      "filled_at": "2026-12-09T03:21:12.362920",
+      "order_id": "2387014"
+    }
+  ],
+  "limitations": [
+    "Amostra restrita ao ambiente/execução registrados; não representa backtest histórico.",
+    "P&L realizado já é líquido de taxa de entrada rateada e taxa de saída.",
+    "Métricas de risco usam apenas P&L realizado; não incluem P&L não realizado."
+  ]
+}

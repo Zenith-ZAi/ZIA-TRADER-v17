@@ -1,0 +1,22 @@
+{
+  "schema": "b191_local_browser_acceptance_v1",
+  "timestamp": "2026-12-23T18:31:40.954991+00:00",
+  "target": "loopback compose stack (nginx TLS → frontend + api)",
+  "checks": {
+    "title": "ZIA Trader — Sandbox",
+    "login_visible_initial": true,
+    "wrong_password_error": "Incorrect username or password",
+    "user_label": "sandbox · env",
+    "ws_state": "WebSocket conectado",
+    "safety_state": "LIVE=false · KILL=true · AUTONOMIA=false · NEURAL=false · PRODUÇÃO=NÃO",
+    "status_error_hidden": true,
+    "market_output_keys": "{\n  \"symbol\": \"BTCUSDT\",\n  \"market\": {\n    \"symbol\": \"BTCUSDT\",\n    \"last\": 25719.41349039399,\n    \"bid\": 25693.694076903594,\n    \"ask\": 25745.13290388438,\n    ",
+    "manual_order_result": "{\n  \"status\": \"rejected\",\n  \"source\": \"manual\",\n  \"reason\": \"negociação manual desabilitada\"\n}",
+    "logout_back_to_login": true,
+    "logout_message": "Sessão encerrada."
+  },
+  "javascript_errors": [],
+  "http_5xx": [],
+  "execution_authorized": false,
+  "orders_sent": 0
+}

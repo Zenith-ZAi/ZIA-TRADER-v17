@@ -348,6 +348,18 @@ class SniperEngine:
                                     "whale_activity": whale_activity,
                                     "current_order_flow": current_order_flow,
                                     "microstructure": microstructure,
+                                    # O Sniper é um caminho AI alternativo. Até existir
+                                    # um Ensemble/Transformer/LSTM production_eligible e
+                                    # aprovado no registry, o boundary G4/G5 deve
+                                    # bloquear a entrada em vez de contornar a votação.
+                                    "model_vote": {
+                                        "status": "unavailable",
+                                        "action": "hold",
+                                        "confidence": 0.0,
+                                        "approved": False,
+                                        "model_versions": {},
+                                        "reason": "Sniper sem pipeline neural aprovado; entrada bloqueada",
+                                    },
                                 }
                                 risk_validation = self.risk_ai.validate_order(
                                     order_data,

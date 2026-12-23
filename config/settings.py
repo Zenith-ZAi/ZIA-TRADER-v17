@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "ZIA Trader"
     VERSION: str = "1.1.0"
     API_PORT: int = int(os.getenv("API_PORT", os.getenv("PORT", "8000")))
+    # Bind host do uvicorn. Em containers bridge o 0.0.0.0 fica isolado nas redes
+    # internas; em host-net (Sandbox) usar 127.0.0.1.
+    API_HOST: str = os.getenv("API_HOST", "0.0.0.0")
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
     AUTO_START_ENGINES: bool = os.getenv("AUTO_START_ENGINES", "false").lower() == "true"
     ORDER_MANAGER_MODE: str = os.getenv("ORDER_MANAGER_MODE", "manual")
@@ -39,6 +42,7 @@ class Settings(BaseSettings):
     MANUAL_TRADING_ENABLED: bool = os.getenv("MANUAL_TRADING_ENABLED", "false").lower() == "true"
     AUTONOMOUS_TRADING_ENABLED: bool = os.getenv("AUTONOMOUS_TRADING_ENABLED", "false").lower() == "true"
     SHADOW_MODE_ENABLED: bool = os.getenv("SHADOW_MODE_ENABLED", "true").lower() == "true"
+    REFINED_DECISION_PERSISTENCE_ENABLED: bool = os.getenv("REFINED_DECISION_PERSISTENCE_ENABLED", "true").lower() == "true"
     LIVE_TRADING_ENABLED: bool = os.getenv("LIVE_TRADING_ENABLED", "false").lower() == "true"
     LIVE_MODE: bool = os.getenv("LIVE_MODE", "false").lower() == "true"
     LIVE_KILL_SWITCH: bool = os.getenv("LIVE_KILL_SWITCH", "true").lower() == "true"
@@ -135,10 +139,86 @@ class Settings(BaseSettings):
 
     # Security Settings
     SECRET_KEY: str = Field(default=os.getenv("SECRET_KEY", "dev-only-change-me"), repr=False, exclude=True)
+    # B18: quando definido, /metrics exige Authorization: Bearer <METRICS_TOKEN>.
+    METRICS_TOKEN: str = Field(default=os.getenv("METRICS_TOKEN", ""), repr=False, exclude=True)
     ALGORITHM: str = os.getenv("ALGORITHM", "HS256")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
     CORS_ALLOWED_ORIGINS: str = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173")
     CORS_ALLOW_CREDENTIALS: bool = os.getenv("CORS_ALLOW_CREDENTIALS", "false").lower() == "true"
+
+    # --- B4: identidade multi-usuário -------------------------------------
+    # `database` é o único modo aceito em produção/staging. `env`/`demo` são
+    # legados de desenvolvimento e não criam sessão revogável.
+    AUTH_REGISTRATION_ENABLED: bool = (
+        os.getenv("AUTH_REGISTRATION_ENABLED", "false").lower() == "true"
+    )
+    AUTH_PASSWORD_MIN_LENGTH: int = int(os.getenv("AUTH_PASSWORD_MIN_LENGTH", "12"))
+    AUTH_ACCESS_TOKEN_MINUTES: int = int(os.getenv("AUTH_ACCESS_TOKEN_MINUTES", "15"))
+    AUTH_REFRESH_TOKEN_DAYS: int = int(os.getenv("AUTH_REFRESH_TOKEN_DAYS", "14"))
+    AUTH_SESSION_ABSOLUTE_DAYS: int = int(os.getenv("AUTH_SESSION_ABSOLUTE_DAYS", "30"))
+    AUTH_MAX_SESSIONS_PER_USER: int = int(os.getenv("AUTH_MAX_SESSIONS_PER_USER", "10"))
+    AUTH_LOGIN_MAX_FAILURES: int = int(os.getenv("AUTH_LOGIN_MAX_FAILURES", "5"))
+    AUTH_LOGIN_WINDOW_MINUTES: int = int(os.getenv("AUTH_LOGIN_WINDOW_MINUTES", "15"))
+    AUTH_LOGIN_LOCKOUT_MINUTES: int = int(os.getenv("AUTH_LOGIN_LOCKOUT_MINUTES", "15"))
+    AUTH_COOKIE_SECURE: bool = os.getenv("AUTH_COOKIE_SECURE", "false").lower() == "true"
+    AUTH_COOKIE_SAMESITE: str = os.getenv("AUTH_COOKIE_SAMESITE", "lax")
+    AUTH_COOKIE_DOMAIN: Optional[str] = os.getenv("AUTH_COOKIE_DOMAIN") or None
+    AUTH_TOKEN_ISSUER: str = os.getenv("AUTH_TOKEN_ISSUER", "zia-trader")
+    AUTH_TOKEN_AUDIENCE: str = os.getenv("AUTH_TOKEN_AUDIENCE", "zia-api")
+    AUTH_MFA_ENABLED: bool = os.getenv("AUTH_MFA_ENABLED", "false").lower() == "true"
+    AUTH_REQUIRE_MFA_FOR_ADMIN: bool = (
+        os.getenv("AUTH_REQUIRE_MFA_FOR_ADMIN", "false").lower() == "true"
+    )
+    AUTH_PASSWORD_RESET_TTL_MINUTES: int = int(
+        os.getenv("AUTH_PASSWORD_RESET_TTL_MINUTES", "30")
+    )
+    # Expor o token de reset na resposta é permitido apenas em desenvolvimento
+    # (recusado em produção/staging) e existe para testes funcionais do fluxo.
+    AUTH_PASSWORD_RESET_RETURN_TOKEN: bool = (
+        os.getenv("AUTH_PASSWORD_RESET_RETURN_TOKEN", "false").lower() == "true"
+    )
+    AUTH_ARGON2_MEMORY_KIB: int = int(os.getenv("AUTH_ARGON2_MEMORY_KIB", "65536"))
+    AUTH_ARGON2_TIME_COST: int = int(os.getenv("AUTH_ARGON2_TIME_COST", "3"))
+    AUTH_ARGON2_PARALLELISM: int = int(os.getenv("AUTH_ARGON2_PARALLELISM", "4"))
+
+    # --- B4: conexão de exchange e gate de live ---------------------------
+    EXCHANGE_CREDENTIAL_VALIDATION_TIMEOUT_SECONDS: float = float(
+        os.getenv("EXCHANGE_CREDENTIAL_VALIDATION_TIMEOUT_SECONDS", "10")
+    )
+    EXCHANGE_LIVE_CONNECTION_ENABLED: bool = (
+        os.getenv("EXCHANGE_LIVE_CONNECTION_ENABLED", "false").lower() == "true"
+    )
+    LIVE_RISK_CONFIG_APPROVED: bool = (
+        os.getenv("LIVE_RISK_CONFIG_APPROVED", "false").lower() == "true"
+    )
+    # B4-WS: stream autenticado de user-data (listenKey), desligado por padrão.
+    USER_DATA_STREAM_ENABLED: bool = (
+        os.getenv("USER_DATA_STREAM_ENABLED", "false").lower() == "true"
+    )
+    USER_DATA_KEEPALIVE_SECONDS: float = float(
+        os.getenv("USER_DATA_KEEPALIVE_SECONDS", "1800")
+    )
+    USER_DATA_MAX_RECONNECT_ATTEMPTS: int = int(
+        os.getenv("USER_DATA_MAX_RECONNECT_ATTEMPTS", "5")
+    )
+    USER_DATA_STREAM_URL_OVERRIDE: str = os.getenv("USER_DATA_STREAM_URL_OVERRIDE", "")
+    EXECUTION_EMERGENCY_DISABLE: bool = (
+        os.getenv("EXECUTION_EMERGENCY_DISABLE", "false").lower() == "true"
+    )
+    EXECUTION_SYSTEM_USERNAME: Optional[str] = os.getenv("EXECUTION_SYSTEM_USERNAME") or None
+    EXCHANGE_WS_ENABLED: bool = os.getenv("EXCHANGE_WS_ENABLED", "false").lower() == "true"
+    EXCHANGE_WS_HEARTBEAT_SECONDS: float = float(
+        os.getenv("EXCHANGE_WS_HEARTBEAT_SECONDS", "20")
+    )
+    EXCHANGE_WS_MAX_RECONNECT_ATTEMPTS: int = int(
+        os.getenv("EXCHANGE_WS_MAX_RECONNECT_ATTEMPTS", "10")
+    )
+    EXCHANGE_WS_BACKOFF_BASE_SECONDS: float = float(
+        os.getenv("EXCHANGE_WS_BACKOFF_BASE_SECONDS", "0.5")
+    )
+    EXCHANGE_WS_BACKOFF_MAX_SECONDS: float = float(
+        os.getenv("EXCHANGE_WS_BACKOFF_MAX_SECONDS", "30")
+    )
 
     # Smart Money Engine Settings
     SMART_MONEY_LOOKBACK_PERIOD: int = int(os.getenv("SMART_MONEY_LOOKBACK_PERIOD", "100"))
@@ -171,7 +251,12 @@ class Settings(BaseSettings):
     # Observability Settings
     PROMETHEUS_PORT: int = int(os.getenv("PROMETHEUS_PORT", "8001"))
     OTEL_EXPORTER_OTLP_ENDPOINT: str = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://localhost:4317")
+    # B18: opt-in only. Never inherit host telemetry exporters by accident.
+    OTEL_ENABLED: bool = os.getenv("OTEL_ENABLED", "false").lower() == "true"
     OTEL_SERVICE_NAME: str = os.getenv("OTEL_SERVICE_NAME", "zia-trader")
+    WORKER_IDLE_SECONDS: int = max(0, min(int(os.getenv("WORKER_IDLE_SECONDS", "0")), 300))
+    WORKER_HEARTBEAT_PATH: str = os.getenv("WORKER_HEARTBEAT_PATH", "/tmp/zia_worker_heartbeat.json")
+    WORKER_HEARTBEAT_MAX_AGE_SECONDS: int = max(30, min(int(os.getenv("WORKER_HEARTBEAT_MAX_AGE_SECONDS", "180")), 900))
 
     # Kafka Topics
     KAFKA_TOPIC_TRADING_SIGNALS: str = "trading_signals"
@@ -281,6 +366,18 @@ class Settings(BaseSettings):
     API_RATE_LIMIT_INTERVAL: int = int(os.getenv("API_RATE_LIMIT_INTERVAL", "60")) # seconds
     API_RATE_LIMIT_BY_IP: int = int(os.getenv("API_RATE_LIMIT_BY_IP", "100"))
     API_RATE_LIMIT_BY_USER: int = int(os.getenv("API_RATE_LIMIT_BY_USER", "100"))
+    # B4-RL: contador compartilhado entre workers (local|redis).
+    RATE_LIMIT_BACKEND: str = os.getenv("RATE_LIMIT_BACKEND", "local").strip().lower()
+    RATE_LIMIT_REDIS_URL: str = Field(
+        default=os.getenv("RATE_LIMIT_REDIS_URL", ""), repr=False, exclude=True
+    )
+    RATE_LIMIT_REDIS_TIMEOUT_SECONDS: float = float(
+        os.getenv("RATE_LIMIT_REDIS_TIMEOUT_SECONDS", "0.25")
+    )
+    RATE_LIMIT_TRUST_PROXY: bool = (
+        os.getenv("RATE_LIMIT_TRUST_PROXY", "false").lower() == "true"
+    )
+    RATE_LIMIT_KEY_PREFIX: str = os.getenv("RATE_LIMIT_KEY_PREFIX", "zia:rl").strip()
 
     # Pullback LTA/LTB / softskill em três camadas
     PULLBACK_STRATEGY_ENABLED: bool = os.getenv("PULLBACK_STRATEGY_ENABLED", "true").lower() == "true"
@@ -432,6 +529,57 @@ class Settings(BaseSettings):
                 "(bloqueio B8); a implantação é single-tenant com um account_id"
             )
         return normalized
+
+    @field_validator("AUTH_MODE")
+    @classmethod
+    def _validate_auth_mode(cls, value: str) -> str:
+        normalized = str(value).strip().lower()
+        if normalized not in {"database", "env", "demo"}:
+            raise ValueError("AUTH_MODE deve ser database, env ou demo")
+        return normalized
+
+    @field_validator("AUTH_COOKIE_SAMESITE")
+    @classmethod
+    def _validate_cookie_samesite(cls, value: str) -> str:
+        normalized = str(value).strip().lower()
+        if normalized not in {"lax", "strict"}:
+            raise ValueError("AUTH_COOKIE_SAMESITE deve ser lax ou strict")
+        return normalized
+
+    @field_validator("AUTH_ACCESS_TOKEN_MINUTES")
+    @classmethod
+    def _validate_access_token_minutes(cls, value: int) -> int:
+        if not 5 <= int(value) <= 60:
+            raise ValueError("AUTH_ACCESS_TOKEN_MINUTES deve estar entre 5 e 60")
+        return int(value)
+
+    @field_validator("AUTH_REFRESH_TOKEN_DAYS", "AUTH_SESSION_ABSOLUTE_DAYS")
+    @classmethod
+    def _validate_refresh_days(cls, value: int) -> int:
+        if not 1 <= int(value) <= 90:
+            raise ValueError("janelas de refresh/sessão devem estar entre 1 e 90 dias")
+        return int(value)
+
+    @field_validator("AUTH_ARGON2_MEMORY_KIB")
+    @classmethod
+    def _validate_argon2_memory(cls, value: int) -> int:
+        if int(value) < 19456:
+            raise ValueError("AUTH_ARGON2_MEMORY_KIB abaixo do mínimo OWASP (19456 KiB)")
+        return int(value)
+
+    @field_validator("AUTH_ARGON2_TIME_COST")
+    @classmethod
+    def _validate_argon2_time(cls, value: int) -> int:
+        if not 2 <= int(value) <= 10:
+            raise ValueError("AUTH_ARGON2_TIME_COST deve estar entre 2 e 10")
+        return int(value)
+
+    @field_validator("AUTH_ARGON2_PARALLELISM")
+    @classmethod
+    def _validate_argon2_parallelism(cls, value: int) -> int:
+        if not 1 <= int(value) <= 16:
+            raise ValueError("AUTH_ARGON2_PARALLELISM deve estar entre 1 e 16")
+        return int(value)
 
     # Built-in pydantic-settings sources: explicit kwargs > environment > _env_file/.env
     # > _secrets_dir secret files > field defaults. `.env` can be replaced per call with

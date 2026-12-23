@@ -46,3 +46,39 @@ groups:
         annotations:
           summary: "Drawdown diário acima de 2%"
           description: "Revisar circuito de risco e interromper entradas novas."
+
+      - alert: ZiaWorkerHeartbeatStale
+        expr: time() - zia_b18_worker_heartbeat_unixtime > 300
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Worker sem heartbeat há mais de 5 minutos"
+          description: "Verifique o container worker; engines permanecem bloqueadas se a reconciliação falhar."
+
+      - alert: ZiaExchangeDisconnected
+        expr: zia_b18_exchange_connected < 1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Conector de mercado sem conexão"
+          description: "Entradas devem ser bloqueadas até reconexão e dados frescos."
+
+      - alert: ZiaMarketDataStale
+        expr: zia_b18_market_data_age_seconds > 180
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Dados de mercado desatualizados"
+          description: "Feed stale: estratégias devem esperar, não operar com cotação velha."
+
+      - alert: ZiaApiReadinessFailing
+        expr: probe_success{job="zia-readiness"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Readiness da API falhando"
+          description: "/readyz retorna erro: PostgreSQL, Redis ou inicialização indisponíveis."

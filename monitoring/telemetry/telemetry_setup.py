@@ -1,3 +1,4 @@
+import os
 import logging
 from config.settings import settings
 
@@ -11,6 +12,8 @@ def setup_telemetry(app, app_settings=None):
     collector is not reachable (e.g. in a local / Replit dev environment)."""
     global _provider_initialized, _provider_config
     config = app_settings or settings
+    if not bool(getattr(config, "OTEL_ENABLED", False)) or os.getenv("OTEL_SDK_DISABLED", "").lower() == "true":
+        return
     try:
         from opentelemetry import trace
         from opentelemetry.sdk.resources import Resource
@@ -49,8 +52,8 @@ def setup_telemetry(app, app_settings=None):
 
         FastAPIInstrumentor.instrument_app(app)
         logger.info("OpenTelemetry configurado com sucesso.")
-    except Exception as e:
+    except Exception as exc:
         logger.warning(
             f"OpenTelemetry não pôde ser inicializado (coletor indisponível?). "
-            f"Rastreamento desativado. Detalhe: {e}"
+            "Rastreamento desativado. Tipo: %s", type(exc).__name__
         )

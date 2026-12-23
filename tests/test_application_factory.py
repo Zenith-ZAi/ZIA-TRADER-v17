@@ -12,6 +12,8 @@ from config.settings import Settings
 
 EXPECTED_ROUTES = {
     ("GET", "/healthz"),
+    ("GET", "/livez"),
+    ("GET", "/readyz"),
     ("GET", "/health"),
     ("GET", "/metrics"),
     ("POST", "/token"),
@@ -21,11 +23,17 @@ EXPECTED_ROUTES = {
     ("GET", "/admin/dashboard"),
     ("POST", "/admin/kill-switch"),
     ("GET", "/status"),
+    ("GET", "/system/status"),
+    ("GET", "/models/preflight"),
+    ("POST", "/order/cancel"),
     ("POST", "/order"),
     ("POST", "/order/confirm"),
     ("GET", "/market"),
     ("GET", "/logs"),
     ("GET", "/dashboard/status"),
+    ("GET", "/ui"),
+    ("GET", "/ui/"),
+    ("GET", "/ui/{path:path}"),
     ("GET", "/core/analyze"),
     ("POST", "/core/sync"),
     ("POST", "/market-data/collect"),
@@ -37,12 +45,68 @@ EXPECTED_ROUTES = {
     ("POST", "/trading/start"),
     ("POST", "/sniper/start"),
     ("POST", "/trading/stop"),
+    # B4 identity
+    ("POST", "/auth/register"),
+    ("POST", "/auth/login"),
+    ("POST", "/auth/mfa/verify"),
+    ("POST", "/auth/refresh"),
+    ("POST", "/auth/logout"),
+    ("GET", "/auth/me"),
+    ("GET", "/auth/sessions"),
+    ("DELETE", "/auth/sessions/{session_id}"),
+    ("POST", "/auth/password/reset-request"),
+    ("POST", "/auth/password/reset-confirm"),
+    ("POST", "/auth/password/change"),
+    ("POST", "/auth/mfa/enroll"),
+    ("POST", "/auth/mfa/confirm"),
+    ("POST", "/auth/mfa/disable"),
+    ("GET", "/auth/users"),
+    ("POST", "/auth/users"),
+    ("PATCH", "/auth/users/{user_id}/status"),
+    ("PATCH", "/auth/users/{user_id}/role"),
+    # B4 exchange credentials
+    ("POST", "/exchange-credentials"),
+    ("GET", "/exchange-credentials"),
+    ("GET", "/exchange-credentials/{credential_id}"),
+    ("PUT", "/exchange-credentials/{credential_id}/secret"),
+    ("PATCH", "/exchange-credentials/{credential_id}"),
+    ("DELETE", "/exchange-credentials/{credential_id}"),
+    ("POST", "/exchange-credentials/{credential_id}/validate"),
+    # B4 live admin
+    ("GET", "/admin/live/decision"),
+    ("GET", "/admin/live/me"),
+    ("POST", "/admin/live/request"),
+    ("GET", "/admin/live/arm"),
+    ("POST", "/admin/live/arm"),
+    ("DELETE", "/admin/live/arm"),
+    ("GET", "/admin/live/emergency/status"),
+    ("POST", "/admin/live/emergency"),
+    ("GET", "/admin/live/{user_id}"),
+    ("POST", "/admin/live/{user_id}/approve"),
+    ("POST", "/admin/live/{user_id}/revoke"),
+    ("GET", "/market/candles/analysis"),
+    ("GET", "/market/candles"),
+    ("GET", "/market/candles/catalog"),
+    # B17.2 authenticated read-only persisted decision evidence
+    ("GET", "/decisions"),
+    ("GET", "/decisions/{snapshot_id}"),
 }
 
 
 def route_contract(app) -> set[tuple[str, str]]:
+    # FastAPI >=0.168 mantém sub-routers incluídos de forma lazy; percorrer a árvore.
+    return _route_contract(app.routes)
+
+
+def _route_contract(routes) -> set[tuple[str, str]]:
     contract = set()
-    for route in app.routes:
+    for route in routes:
+        original = getattr(route, "original_router", None)
+        if original is not None:
+            prefix = getattr(getattr(route, "include_context", None), "prefix", "") or ""
+            contract.update((method, prefix + path) for method, path in _route_contract(original.routes))
+        if getattr(route, "routes", None):
+            contract.update(_route_contract(route.routes))
         path = getattr(route, "path", None)
         if not path or path in {"/openapi.json", "/docs", "/docs/oauth2-redirect", "/redoc"}:
             continue
@@ -88,6 +152,11 @@ def test_factory_defers_runtime_creation_to_lifespan_and_uses_injected_jwt_secre
         REQUIRE_ALEMBIC_HEAD=True,
         DATABASE_URL="postgresql+psycopg2://user:pass@localhost/db",
         REDIS_URL="redis://localhost:6379/0",
+        RATE_LIMIT_BACKEND="redis",
+        RATE_LIMIT_REDIS_URL="redis://localhost:6379/0",
+        CREDENTIAL_VAULT_BACKEND="aws-kms",
+        EXCHANGE_CREDENTIAL_SOURCE="vault",
+        METRICS_TOKEN="metrics-token-for-factory-tests-0123456789",
     )
     calls: list[str] = []
 

@@ -118,16 +118,19 @@ class RedisLease:
 
 
 class RedisCache:
-    def __init__(self, redis_url: str):
+    def __init__(self, redis_url: str, *, required_persistent: bool = False):
+        self._required_persistent = bool(required_persistent)
         self.redis_client = None
         try:
             import redis as redis_lib
-            client = redis_lib.from_url(redis_url, decode_responses=True, socket_connect_timeout=2)
+            client = redis_lib.from_url(redis_url, decode_responses=True, socket_connect_timeout=2, socket_timeout=2)
             client.ping()
             self.redis_client = client
             logger.info("RedisCache conectado ao Redis persistente")
         except Exception as exc:
-            logger.warning("Redis não disponível (%s). Usando fallback em memória.", exc)
+            if self._required_persistent:
+                raise RuntimeError("Redis persistente obrigatório indisponível") from None
+            logger.warning("Redis não disponível (%s). Usando fallback em memória.", type(exc).__name__)
             self.redis_client = _InMemoryFallback()
 
     @property
@@ -135,9 +138,16 @@ class RedisCache:
         return not isinstance(self.redis_client, _InMemoryFallback)
 
     def health(self) -> dict[str, object]:
+        reachable = False
+        if self.is_persistent:
+            try:
+                reachable = bool(self.redis_client.ping())
+            except Exception:
+                reachable = False
         return {
             "persistent": self.is_persistent,
             "backend": "redis" if self.is_persistent else "memory_fallback",
+            "reachable": reachable,
         }
 
     async def _call(self, method: str, *args, **kwargs):

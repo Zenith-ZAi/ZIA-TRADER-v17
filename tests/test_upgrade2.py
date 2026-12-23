@@ -57,8 +57,8 @@ def test_order_manager_requires_visual_confirmation(monkeypatch):
             self.reconciler = FakeReconciler()
 
     class FakeRisk:
-        def __init__(self, settings, db_manager):
-            pass
+        def __init__(self, settings, db_manager, account_id=None):
+            self.account_id = account_id
 
         @staticmethod
         def quote_equivalent_balance(balances, symbol, price):

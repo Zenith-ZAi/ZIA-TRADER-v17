@@ -1,0 +1,205 @@
+{
+  "schema_version": "b14_model_preflight_v1",
+  "timestamp_utc": "2026-12-18T03:48:00.951619+00:00",
+  "execution_mode": "inference_only",
+  "production_eligible": false,
+  "models": [
+    {
+      "timestamp_utc": "2026-12-18T03:48:00.024474+00:00",
+      "code_version": "working_tree",
+      "dataset_id": "preflight_no_market_rows",
+      "model_id": "transformer",
+      "execution_mode": "inference_only",
+      "scenario": "valid_contract",
+      "expected": "load/schema/state/inference_valid; output_scalar_return",
+      "actual": {
+        "artifact_sha256": "91f2ce8b9ba82f8281060a527b636eee80cedf91c36d5f82da7bf0643c976ee0",
+        "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+        "model_version": "transformer-25609ee80003-s42-20261210T011759337797Z",
+        "input_dimensions": 10,
+        "output_dimensions": [
+          30,
+          1,
+          1
+        ],
+        "prediction": -0.006008523625757545,
+        "deterministic_repeat": true,
+        "confidence_range": "not_probability",
+        "model_class": "synthetic_price_return_regression",
+        "calibration_available": false,
+        "production_eligible": false
+      },
+      "result": "PENDING_VPS_TRAINING",
+      "errors": [],
+      "limitations": [
+        "Scalar return is not calibrated three-class BUY/SELL/HOLD probability.",
+        "Neural flags disabled; no trading authorization.",
+        "PRODUCTION_BLOCKED"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T03:48:00.038729+00:00",
+      "code_version": "working_tree",
+      "dataset_id": "preflight_no_market_rows",
+      "model_id": "lstm",
+      "execution_mode": "inference_only",
+      "scenario": "valid_contract",
+      "expected": "load/schema/state/inference_valid; output_scalar_return",
+      "actual": {
+        "artifact_sha256": "4cfb4ca60e8ede6ff1bebfc11902a356d72eb197812a3e1784001eb7d9056177",
+        "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+        "model_version": "lstm-25609ee80003-s42-20261210T011825968827Z",
+        "input_dimensions": 10,
+        "output_dimensions": [
+          1,
+          1
+        ],
+        "prediction": -0.012692839961317537,
+        "deterministic_repeat": true,
+        "confidence_range": "not_probability",
+        "model_class": "synthetic_price_return_regression",
+        "calibration_available": false,
+        "production_eligible": false
+      },
+      "result": "PENDING_VPS_TRAINING",
+      "errors": [],
+      "limitations": [
+        "Scalar return is not calibrated three-class BUY/SELL/HOLD probability.",
+        "Neural flags disabled; no trading authorization.",
+        "PRODUCTION_BLOCKED"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T03:48:00.046075+00:00",
+      "code_version": "working_tree",
+      "dataset_id": "preflight_no_market_rows",
+      "model_id": "ensemble",
+      "execution_mode": "inference_only",
+      "scenario": "missing_calibration",
+      "expected": "calibration_required",
+      "actual": {
+        "production_eligible": false,
+        "model_class": "three_class_probability_candidate",
+        "model_version": "ensemble-25609ee80003-s42-20261210T011826013369Z",
+        "artifact_sha256": "f90ed1f0ef70e139c8258739870bda7133e396a56b08959281cedc922b142b31",
+        "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9"
+      },
+      "result": "PENDING_VPS_TRAINING",
+      "errors": [
+        "PENDING_VPS_TRAINING"
+      ],
+      "limitations": []
+    },
+    {
+      "timestamp_utc": "2026-12-18T03:48:00.559737+00:00",
+      "code_version": "working_tree",
+      "dataset_id": "preflight_no_market_rows",
+      "model_id": "ensemble",
+      "execution_mode": "inference_only",
+      "scenario": "candidate_probability_preflight",
+      "expected": "schema/hash/calibrator/inference_valid; research_only",
+      "actual": {
+        "production_eligible": false,
+        "model_class": "three_class_probability_candidate",
+        "model_version": "b12-ensemble-ea0a3382086f-20261214T200534198483Z-BTCUSDT",
+        "artifact_sha256": "4fdf939ddae13451009aa953d1ac0742d444c1d428a42ae1728ff5efa432b3ce",
+        "dataset_sha256": "ea0a3382086f8fba9d734a24073ebef0f7199cce1a4393691fbfdfeea6a10766",
+        "calibration_sha256": "2e0aad16de97d13265652d0cbef10c234ce394043baf649579a4985d900d1c54",
+        "calibration_method": "isotonic",
+        "input_dimensions": 10,
+        "output_dimensions": [
+          2,
+          3
+        ],
+        "confidence_min": 0.18747745998280024,
+        "confidence_max": 0.5675923100396704,
+        "prediction_valid": true,
+        "deterministic_repeat": true
+      },
+      "result": "READY_FOR_SANDBOX_INFERENCE",
+      "errors": [],
+      "limitations": [
+        "Synthetic active model and real research candidate are separate.",
+        "No promotion or economic edge claim.",
+        "PRODUCTION_BLOCKED"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T03:48:00.946359+00:00",
+      "code_version": "working_tree",
+      "dataset_id": "preflight_no_market_rows",
+      "model_id": "ensemble",
+      "execution_mode": "inference_only",
+      "scenario": "candidate_probability_preflight",
+      "expected": "schema/hash/calibrator/inference_valid; research_only",
+      "actual": {
+        "production_eligible": false,
+        "model_class": "three_class_probability_candidate",
+        "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+        "artifact_sha256": "d6e031922c9795dfe00931b5c48dc27e073ea45b8ee5f340da383d72779e06bb",
+        "dataset_sha256": "90a7afa552a1ab3788a54da03108f0303842cec51d533476c28085538fd17950",
+        "calibration_sha256": "fc917cfff99b204181f8fe40fb520932fba23733ec96ece6e08f86db4288fea4",
+        "calibration_method": "isotonic",
+        "input_dimensions": 10,
+        "output_dimensions": [
+          2,
+          3
+        ],
+        "confidence_min": 0.28159360274168216,
+        "confidence_max": 0.39068970441239464,
+        "prediction_valid": true,
+        "deterministic_repeat": true
+      },
+      "result": "READY_FOR_SANDBOX_INFERENCE",
+      "errors": [],
+      "limitations": [
+        "Synthetic active model and real research candidate are separate.",
+        "No promotion or economic edge claim.",
+        "PRODUCTION_BLOCKED"
+      ]
+    }
+  ],
+  "limitations": [
+    "Neural models remain scalar synthetic regressions.",
+    "No load/stress/soak tests.",
+    "No VPS training or model promotion."
+  ],
+  "code_version": "649a763bd8b4c92953850e6cc34e04c7e94fc566",
+  "dataset_id": null,
+  "model_id": "multiple_independent_model_artifacts",
+  "scenario": "independent_model_preflight",
+  "expected": "valid_artifact_contracts_no_production_promotion",
+  "actual": {
+    "model_count": 5,
+    "production_eligible": false,
+    "models": [
+      {
+        "model_id": "transformer",
+        "status": null,
+        "production_eligible": null
+      },
+      {
+        "model_id": "lstm",
+        "status": null,
+        "production_eligible": null
+      },
+      {
+        "model_id": "ensemble",
+        "status": null,
+        "production_eligible": null
+      },
+      {
+        "model_id": "ensemble",
+        "status": null,
+        "production_eligible": null
+      },
+      {
+        "model_id": "ensemble",
+        "status": null,
+        "production_eligible": null
+      }
+    ]
+  },
+  "result": "PASSED",
+  "errors": []
+}

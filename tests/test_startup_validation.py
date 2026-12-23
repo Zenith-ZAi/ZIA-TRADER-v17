@@ -30,7 +30,13 @@ def safe_production_settings(**overrides) -> Settings:
         "REQUIRE_ALEMBIC_HEAD": True,
         "DATABASE_URL": "postgresql+psycopg2://zia:secret@db:5432/zia",
         "REDIS_URL": "redis://:secret@redis:6379/0",
+        "RATE_LIMIT_BACKEND": "redis",
+        "RATE_LIMIT_REDIS_URL": "redis://:secret@redis:6379/1",
         "BINANCE_MODE": "simulated",
+        "CREDENTIAL_VAULT_BACKEND": "aws-kms",
+        "EXCHANGE_CREDENTIAL_SOURCE": "vault",
+        "CORS_ALLOWED_ORIGINS": "https://trader.example.com",
+        "METRICS_TOKEN": "M" * 40,
     }
     values.update(overrides)
     return Settings(**values)
@@ -63,6 +69,14 @@ def test_auth_mode_normalization_matches_production_startup_gate():
         ({"AUTO_START_ENGINES": True}, "AUTO_START_ENGINES"),
         ({"REQUIRE_PERSISTENT_DATABASE": False}, "REQUIRE_PERSISTENT_DATABASE"),
         ({"BINANCE_MODE": "mainnet"}, "BINANCE_MODE"),
+        ({"ALGORITHM": "none"}, "ALGORITHM"),
+        ({"CORS_ALLOWED_ORIGINS": "*"}, "CORS_ALLOWED_ORIGINS"),
+        ({"CORS_ALLOW_CREDENTIALS": True}, "CORS_ALLOW_CREDENTIALS"),
+        ({"CREDENTIAL_VAULT_BACKEND": "none", "BINANCE_MODE": "testnet"}, "CREDENTIAL_VAULT_BACKEND"),
+        ({"EXCHANGE_CREDENTIAL_SOURCE": "environment", "BINANCE_MODE": "testnet"}, "EXCHANGE_CREDENTIAL_SOURCE"),
+        ({"CREDENTIAL_VAULT_BACKEND": "local-plaintext"}, "CREDENTIAL_VAULT_BACKEND"),
+        ({"METRICS_TOKEN": ""}, "METRICS_TOKEN"),
+        ({"METRICS_TOKEN": "short"}, "METRICS_TOKEN"),
     ],
 )
 def test_unsafe_production_configuration_is_rejected(override, expected):

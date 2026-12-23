@@ -20,7 +20,12 @@ class BinanceMainnetAdapter(BinanceSpotAdapter):
     ALLOWED_HOSTS = {"api.binance.com"}
     _ORDER_POST_PATHS = {"/v3/order", "/v3/order/oco", "/v3/orderList/oco"}
 
-    def __init__(self, settings: Any, session: Optional[Any] = None):
+    def __init__(
+        self,
+        settings: Any,
+        session: Optional[Any] = None,
+        credentials: Optional[Any] = None,
+    ):
         self.kill_switch_enabled = bool(getattr(settings, "LIVE_KILL_SWITCH", True))
         if not bool(getattr(settings, "LIVE_TRADING_ENABLED", False)) or not bool(getattr(settings, "LIVE_MODE", False)):
             raise MainnetDisabledError("Mainnet desabilitada: LIVE_TRADING_ENABLED e LIVE_MODE devem ser true explicitamente.")
@@ -28,7 +33,7 @@ class BinanceMainnetAdapter(BinanceSpotAdapter):
             raise MainnetDisabledError("Mainnet bloqueada durante SHADOW_MODE_ENABLED=true.")
         settings.BINANCE_BASE_URL = str(getattr(settings, "BINANCE_LIVE_BASE_URL", "https://api.binance.com/api"))
         settings.BINANCE_MODE = "live"
-        super().__init__(settings, session=session)
+        super().__init__(settings, session=session, credentials=credentials)
 
     def _validate_configuration(self) -> None:
         mode = str(getattr(self.settings, "BINANCE_MODE", "")).lower()

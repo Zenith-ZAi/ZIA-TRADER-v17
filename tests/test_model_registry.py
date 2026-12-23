@@ -19,6 +19,17 @@ def test_registry_records_candidate_metrics_and_only_activates_candidate(tmp_pat
     manager.create_tables()
     store = ModelRegistryStore(manager)
     metrics = {
+        "validation": {
+            "directional_accuracy": 0.55,
+            "net_return_sum": 0.02,
+            "mse_better_than_zero": True,
+        },
+        "test": {
+            "directional_accuracy": 0.54,
+            "net_return_sum": 0.01,
+            "mse_better_than_zero": True,
+        },
+        "overfitting": {"overfit": False},
         "test_calibration": {"brier_score": 0.12, "ece": 0.05},
         "aggregate": {
             "model_classification": {"f1_macro": 0.44, "brier_score": 0.12},
@@ -128,7 +139,12 @@ def test_registry_postgresql_promotion_and_rollback_when_configured():
     try:
         manager.create_tables()
         store = ModelRegistryStore(manager)
-        metrics = {"walk_forward": {"aggregate": {"model_classification": {"f1_macro": 0.6}}}}
+        metrics = {
+            "validation": {"directional_accuracy": 0.55, "net_return_sum": 0.02},
+            "test": {"directional_accuracy": 0.54, "net_return_sum": 0.01},
+            "overfitting": {"overfit": False},
+            "walk_forward": {"aggregate": {"model_classification": {"f1_macro": 0.6}}},
+        }
         for version, char in ((prior_version, "e"), (candidate_version, "f")):
             store.register(
                 model_name=model_name,

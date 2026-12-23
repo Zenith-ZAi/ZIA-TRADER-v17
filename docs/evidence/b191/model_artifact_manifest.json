@@ -1,0 +1,68 @@
+{
+  "schema": "b19_1_model_artifact_manifest_v1",
+  "generated_utc": "2026-12-23",
+  "tracked_in_git": false,
+  "note": "models/ é ignorado pelo Git (artefatos binários). Reconstruir por treino/registro ou transferir pelo canal de artefatos; nenhum modelo é promovido a produção por este release.",
+  "top_level": [
+    {
+      "path": "models/ensemble_metadata.json",
+      "size": 1988,
+      "sha256": "04e7521122ca454d108aea2e41349a7cc94b368e97755a6ed072798b644d99b9",
+      "metadata": null
+    },
+    {
+      "path": "models/lstm.pt",
+      "size": 819029,
+      "sha256": "4cfb4ca60e8ede6ff1bebfc11902a356d72eb197812a3e1784001eb7d9056177",
+      "metadata": {
+        "model_name": "lstm",
+        "model_version": "lstm-25609ee80003-s42-20261210T011825968827Z",
+        "trained_at": "2026-12-10T01:18:25.971345+00:00",
+        "production_eligible": false,
+        "oos_validation_passed": true,
+        "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9"
+      }
+    },
+    {
+      "path": "models/lstm.pt.metadata.json",
+      "size": 2790,
+      "sha256": "b024284ea5f6cc6c8a9135f6869f171a4e7665ccf21ddcf9aa7c16c2157b7423",
+      "metadata": null
+    },
+    {
+      "path": "models/rf_model.joblib",
+      "size": 7106193,
+      "sha256": "bccb6ca5c320785b7fa023a5ee10511c6efd3a9fec8a6fca52c9ff6349ac7c58",
+      "metadata": null
+    },
+    {
+      "path": "models/transformer.pt",
+      "size": 3391971,
+      "sha256": "91f2ce8b9ba82f8281060a527b636eee80cedf91c36d5f82da7bf0643c976ee0",
+      "metadata": {
+        "model_name": "transformer",
+        "model_version": "transformer-25609ee80003-s42-20261210T011759337797Z",
+        "trained_at": "2026-12-10T01:17:59.347207+00:00",
+        "production_eligible": false,
+        "oos_validation_passed": true,
+        "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9"
+      }
+    },
+    {
+      "path": "models/transformer.pt.metadata.json",
+      "size": 2805,
+      "sha256": "e69e89da05801769ce4de8a8a637cb61ec837656e26b452e35fd5568659b11ea",
+      "metadata": null
+    },
+    {
+      "path": "models/xgb_model.joblib",
+      "size": 858659,
+      "sha256": "99431b1d843fad3f61aa7bdc334b54b4588276b0abb620971eae43ed665a8d49",
+      "metadata": null
+    }
+  ],
+  "counts": {
+    "files": 21,
+    "total_bytes": 407528414
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "status": "PASSED",
+  "dataset_sha256": "25609ee800035d125ffdec5c834ea655434138f752d5ba158d9a8af9d0515be9",
+  "samples": 1435,
+  "sequence_length": 30,
+  "splits": {
+    "train": 861,
+    "validation": 287,
+    "test": 287
+  },
+  "promoted": [
+    "transformer",
+    "lstm"
+  ],
+  "rejected": [],
+  "models": {
+    "transformer": {
+      "decision": "promoted",
+      "model_version": "transformer-25609ee80003-s42-20261210T011759337797Z",
+      "artifact_sha256": "91f2ce8b9ba82f8281060a527b636eee80cedf91c36d5f82da7bf0643c976ee0",
+      "validation": {
+        "rows": 287,
+        "mse": 0.00012473652442843906,
+        "baseline_mse_zero": 0.0001322088039422538,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.627177700348432,
+        "active_signals": 274,
+        "coverage": 0.9547038327526133,
+        "net_return_sum": 0.4696015653515583,
+        "net_return_mean": 0.0016362423879845236,
+        "sharpe_proxy": 14.25751945995275,
+        "cost_assumption_bps": 15.0
+      },
+      "test": {
+        "rows": 287,
+        "mse": 0.00011605750056822262,
+        "baseline_mse_zero": 0.00011721286559482688,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.6027874564459931,
+        "active_signals": 269,
+        "coverage": 0.9372822299651568,
+        "net_return_sum": 0.3525078872200716,
+        "net_return_mean": 0.0012282504781187165,
+        "sharpe_proxy": 11.682866350248867,
+        "cost_assumption_bps": 15.0
+      },
+      "gate": {
+        "min_directional_accuracy": 0.52,
+        "requires_positive_net_return": true,
+        "requires_mse_better_than_zero": true
+      }
+    },
+    "lstm": {
+      "decision": "promoted",
+      "model_version": "lstm-25609ee80003-s42-20261210T011825968827Z",
+      "artifact_sha256": "4cfb4ca60e8ede6ff1bebfc11902a356d72eb197812a3e1784001eb7d9056177",
+      "validation": {
+        "rows": 287,
+        "mse": 0.00012154305942181301,
+        "baseline_mse_zero": 0.0001322088039422538,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.6655052264808362,
+        "active_signals": 262,
+        "coverage": 0.9128919860627178,
+        "net_return_sum": 0.7430272841594949,
+        "net_return_mean": 0.00258894524097385,
+        "sharpe_proxy": 24.854088190927705,
+        "cost_assumption_bps": 15.0
+      },
+      "test": {
+        "rows": 287,
+        "mse": 0.00010185319911642085,
+        "baseline_mse_zero": 0.00011721286559482688,
+        "mse_better_than_zero": true,
+        "directional_accuracy": 0.6585365853658537,
+        "active_signals": 274,
+        "coverage": 0.9547038327526133,
+        "net_return_sum": 0.5720123484789047,
+        "net_return_mean": 0.001993074384943919,
+        "sharpe_proxy": 19.285881447765895,
+        "cost_assumption_bps": 15.0
+      },
+      "gate": {
+        "min_directional_accuracy": 0.52,
+        "requires_positive_net_return": true,
+        "requires_mse_better_than_zero": true
+      }
+    }
+  },
+  "artifact_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models",
+  "ensemble": {
+    "status": "PASSED",
+    "model_name": "ensemble",
+    "model_version": "ensemble-25609ee80003-s42-20261210T011826013369Z",
+    "artifact_sha256": "f90ed1f0ef70e139c8258739870bda7133e396a56b08959281cedc922b142b31",
+    "validation": {
+      "rows": 293,
+      "accuracy": 0.6245733788395904,
+      "buy": 133,
+      "sell": 160,
+      "hold": 0,
+      "net_return_sum": 0.43017162036196854,
+      "mean_net_return": 0.0014681625268326572,
+      "profit_factor": 1.4112168546071764,
+      "directional_accuracy": 0.6143344709897611,
+      "cost_assumption_bps": 15.0
+    },
+    "test": {
+      "rows": 293,
+      "accuracy": 0.5767918088737202,
+      "buy": 130,
+      "sell": 163,
+      "hold": 0,
+      "net_return_sum": 0.2667008988099495,
+      "mean_net_return": 0.0009102419754605785,
+      "profit_factor": 1.2391726709122919,
+      "directional_accuracy": 0.552901023890785,
+      "cost_assumption_bps": 15.0
+    },
+    "gate": {
+      "min_directional_accuracy": 0.52,
+      "requires_positive_net_return": true
+    },
+    "artifact_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models"
+  },
+  "active_versions": {
+    "transformer": "transformer-25609ee80003-s42-20261210T011759337797Z",
+    "lstm": "lstm-25609ee80003-s42-20261210T011825968827Z",
+    "ensemble": "ensemble-25609ee80003-s42-20261210T011826013369Z"
+  },
+  "model_dir": "/home/ubuntu/work/ZIA-TRADER-v17/models",
+  "database_url": "sqlite:///./data/zia_trader.db",
+  "note": "sintético; valida runtime, não performance de mercado",
+  "command": "PYTHONPATH=. python scripts/homologation/b5_neural_activation.py",
+  "artifacts": [
+    "transformer.pt",
+    "lstm.pt",
+    "rf_model.joblib",
+    "xgb_model.joblib",
+    "ensemble_metadata.json"
+  ]
+}

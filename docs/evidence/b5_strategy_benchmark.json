@@ -1,0 +1,95 @@
+{
+  "status": "PASSED",
+  "dataset": "synthetic deterministic scenarios",
+  "seed": 7,
+  "cost_bps_per_side": 10.0,
+  "scenarios": {
+    "bull": {
+      "bars": 320,
+      "market_signal": {
+        "signals": 284,
+        "buy": 32,
+        "sell": 0,
+        "hold": 252,
+        "directional_accuracy": 0.5625,
+        "mean_net_return_bps": -1.1053674934286255,
+        "total_net_return_bps": -35.371759789716016,
+        "profit_factor": 0.8807226666663306,
+        "max_drawdown_bps": -121.86796721685204
+      },
+      "pullback": {
+        "signals": 284,
+        "buy": 0,
+        "sell": 0,
+        "hold": 284,
+        "directional_accuracy": null,
+        "mean_net_return_bps": null,
+        "total_net_return_bps": 0.0,
+        "profit_factor": null,
+        "max_drawdown_bps": 0.0
+      },
+      "buy_and_hold_return_bps": 1967.350305221547,
+      "note": "event study sintético; sinal em t, retorno de t para t+1; custo 10 bps por lado"
+    },
+    "bear": {
+      "bars": 320,
+      "market_signal": {
+        "signals": 284,
+        "buy": 0,
+        "sell": 35,
+        "hold": 249,
+        "directional_accuracy": 0.45714285714285713,
+        "mean_net_return_bps": -0.8185935715667321,
+        "total_net_return_bps": -28.650775004835623,
+        "profit_factor": 0.9029037261539279,
+        "max_drawdown_bps": -90.8741003492219
+      },
+      "pullback": {
+        "signals": 284,
+        "buy": 0,
+        "sell": 0,
+        "hold": 284,
+        "directional_accuracy": null,
+        "mean_net_return_bps": null,
+        "total_net_return_bps": 0.0,
+        "profit_factor": null,
+        "max_drawdown_bps": 0.0
+      },
+      "buy_and_hold_return_bps": -2402.781953525488,
+      "note": "event study sintético; sinal em t, retorno de t para t+1; custo 10 bps por lado"
+    },
+    "sideways": {
+      "bars": 320,
+      "market_signal": {
+        "signals": 284,
+        "buy": 7,
+        "sell": 24,
+        "hold": 253,
+        "directional_accuracy": 0.3870967741935484,
+        "mean_net_return_bps": -9.253097847464387,
+        "total_net_return_bps": -286.846033271396,
+        "profit_factor": 0.49650411923914256,
+        "max_drawdown_bps": -303.2315791118656
+      },
+      "pullback": {
+        "signals": 284,
+        "buy": 0,
+        "sell": 0,
+        "hold": 284,
+        "directional_accuracy": null,
+        "mean_net_return_bps": null,
+        "total_net_return_bps": 0.0,
+        "profit_factor": null,
+        "max_drawdown_bps": 0.0
+      },
+      "buy_and_hold_return_bps": -689.1475107402989,
+      "note": "event study sintético; sinal em t, retorno de t para t+1; custo 10 bps por lado"
+    }
+  },
+  "repeat_identical": true,
+  "limitations": [
+    "não é backtest de produção nem evidência de lucratividade",
+    "sell é tratado como posição vendida no event study, não como Spot long-only",
+    "não inclui slippage, liquidez ou impacto de mercado"
+  ]
+}

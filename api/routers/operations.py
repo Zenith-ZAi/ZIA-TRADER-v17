@@ -13,7 +13,7 @@ from api.dependencies import (
     get_trader_user,
     get_trading_manager,
 )
-from api.runtime_services import runtime_status_payload
+from api.runtime_services import authoritative_operations_status, runtime_status_payload
 
 router = APIRouter()
 
@@ -42,33 +42,8 @@ async def admin_kill_switch(
 async def status_alias(
     request: Request,
     current_user: dict[str, Any] = Depends(get_trader_user),
-    db_manager: Any = Depends(get_database_manager),
 ) -> dict[str, Any]:
-    account = db_manager.get_account_state("default_account")
-    positions = db_manager.get_open_positions("default_account")
-    daily = db_manager.get_daily_pnl(
-        "default_account",
-        datetime.now(timezone.utc).replace(tzinfo=None),
-    )
-    payload = runtime_status_payload(request.app)
-    payload.update(
-        {
-            "balance": float(account.balance) if account else 0.0,
-            "initial_capital": float(account.initial_capital) if account else 0.0,
-            "daily_pnl": float(daily.pnl) if daily else 0.0,
-            "open_positions": [
-                {
-                    "symbol": item.symbol,
-                    "quantity": float(item.quantity),
-                    "entry_price": float(item.entry_price),
-                    "current_price": float(item.current_price),
-                    "unrealized_pnl": float(item.unrealized_pnl or 0.0),
-                }
-                for item in positions
-            ],
-        }
-    )
-    return payload
+    return authoritative_operations_status(request.app)
 
 
 @router.post("/order")
@@ -83,11 +58,15 @@ async def create_order(
     if requested_source != "manual":
         raise HTTPException(status_code=400, detail="source só pode ser manual nesta rota")
     payload.pop("confirmed", None)
+    owner = str(current_user.get("user_id") or current_user.get("username") or "")
+    if not owner:
+        raise HTTPException(status_code=401, detail="identidade ausente")
     try:
         return await manager.order_manager.submit(
             payload,
             source="manual",
             confirmed=False,
+            user_id=owner,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -101,8 +80,11 @@ async def confirm_order(
 ) -> dict[str, Any]:
     token = str(request.get("confirmation_token", ""))
     approved = bool(request.get("approved", True))
+    owner = str(current_user.get("user_id") or current_user.get("username") or "")
+    if not owner:
+        raise HTTPException(status_code=401, detail="identidade ausente")
     try:
-        return await manager.order_manager.confirm(token, approved=approved)
+        return await manager.order_manager.confirm(token, approved=approved, user_id=owner)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -137,4 +119,46 @@ async def dashboard_status(
     request: Request,
     current_user: dict[str, Any] = Depends(get_trader_user),
 ) -> dict[str, Any]:
-    return runtime_status_payload(request.app)
+    return authoritative_operations_status(request.app)
+
+
+@router.get("/system/status")
+async def system_status(
+    request: Request,
+    current_user: dict[str, Any] = Depends(get_trader_user),
+) -> dict[str, Any]:
+    return authoritative_operations_status(request.app)
+
+
+@router.get("/models/preflight")
+async def models_preflight(
+    request: Request,
+    current_user: dict[str, Any] = Depends(get_trader_user),
+) -> dict[str, Any]:
+    status = authoritative_operations_status(request.app)
+    return {"schema_version": "b14_model_preflight_status_v1", "models": status["models"], "model_status": status["model_status"], "execution_mode": "inference_only", "production_eligible": False}
+
+
+@router.post("/order/cancel")
+async def cancel_order(
+    request: dict[str, Any] = Body(...),
+    current_user: dict[str, Any] = Depends(get_trader_user),
+    manager: Any = Depends(get_trading_manager),
+) -> dict[str, Any]:
+    if set(request) != {"order_id", "symbol"}:
+        raise HTTPException(status_code=400, detail="campos_exatos: order_id, symbol")
+    order_id, symbol = request.get("order_id"), request.get("symbol")
+    if not isinstance(order_id, str) or not order_id or len(order_id) > 128 or not isinstance(symbol, str) or not symbol or len(symbol) > 32:
+        raise HTTPException(status_code=400, detail="identificador_cancelamento_invalido")
+    owner = str(current_user.get("user_id") or current_user.get("username") or "")
+    if not owner:
+        raise HTTPException(status_code=401, detail="identidade ausente")
+    try:
+        result = await manager.order_manager.cancel(order_id, symbol, user_id=owner)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if result.get("status") == "rejected":
+        raise HTTPException(status_code=403, detail=result["reason"])
+    if result.get("status") == "error":
+        raise HTTPException(status_code=409, detail=result["reason"])
+    return result

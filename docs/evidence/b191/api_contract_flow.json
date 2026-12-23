@@ -1,0 +1,76 @@
+{
+  "status_before_login": {
+    "result": 401,
+    "ms": 97
+  },
+  "order_without_token": {
+    "result": 401,
+    "ms": 41
+  },
+  "login_bad_password": {
+    "result": 401,
+    "ms": 42
+  },
+  "login_ok": {
+    "result": {
+      "status": 200,
+      "has_token": true
+    },
+    "ms": 85
+  },
+  "users_me": {
+    "result": {
+      "status": 200,
+      "keys": [
+        "roles",
+        "username"
+      ],
+      "username": "sandbox"
+    },
+    "ms": 40
+  },
+  "bad_token_rejected": {
+    "result": 401,
+    "ms": 50
+  },
+  "system_status": {
+    "result": 200,
+    "ms": 51
+  },
+  "logs": {
+    "result": 200,
+    "ms": 45
+  },
+  "market": {
+    "result": {
+      "status": 200,
+      "type": "dict"
+    },
+    "ms": 57
+  },
+  "candles_catalog": {
+    "result": 200,
+    "ms": 60
+  },
+  "order_paper_manual_disabled": {
+    "result": 200,
+    "ms": 40
+  },
+  "ws_no_token": {
+    "result": "closed:TimeoutError",
+    "ms": 10046
+  },
+  "ws_with_token": {
+    "result": "101 open_then_closed",
+    "ms": 44
+  },
+  "logout_semantics": {
+    "result": {
+      "mode": null,
+      "server_logout_when_called": 503,
+      "detail": "database_auth_not_enabled",
+      "note": "frontend não chama logout em env mode; token expira no exp do JWT"
+    },
+    "ms": 40
+  }
+}

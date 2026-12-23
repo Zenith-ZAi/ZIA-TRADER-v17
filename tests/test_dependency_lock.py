@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_production_dependency_lock_selects_cpu_torch_for_non_macos() -> None:
     lock_text = (ROOT / "requirements.lock").read_text(encoding="utf-8")
     assert re.search(
-        r"(?m)^torch==[^\s\\]+\+cpu\s*;\s*sys_platform\s*!=\s*'darwin'",
+        # B18: lock universal (uv pip compile --universal) mantém marcador darwin/3.15.
+        r"(?m)^torch==[^\s\\]+\+cpu\s*;.*sys_platform\s*!=\s*'darwin'",
         lock_text,
     ), "Linux/Windows runtime must use an explicit CPU-only Torch wheel."
 

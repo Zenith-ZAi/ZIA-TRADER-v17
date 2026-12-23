@@ -38,6 +38,7 @@ class FakeExchange:
         self.orders = []
         self.open_orders = []
         self.positions = []
+        self.balance_resolver = None
 
     async def get_open_orders(self):
         return list(self.open_orders)
@@ -49,6 +50,8 @@ class FakeExchange:
         return next((item for item in self.open_orders if item.get("client_order_id") == client_order_id), None)
 
     async def get_account_balance(self):
+        if self.balance_resolver is not None:
+            return self.balance_resolver()
         return {"USDT": 10000.0, "BTC": 100.0}
 
     async def get_market_data(self, symbol):
@@ -151,10 +154,30 @@ def make_order_manager(tmp_path, **overrides):
         "monthly": {"period_start": month_start.isoformat(), "starting_equity": 10000.0, "realized_pnl": 0.0, "unrealized_pnl": 0.0},
     }
     exchange = FakeExchange()
+    account = db.get_account_state("default_account")
+    exchange.balance_resolver = lambda: {
+        "USDT": float(account.balance),
+        "BTC": sum(float(item.quantity) for item in db.get_open_runtime_positions("default_account") if item.symbol == "BTC/USDT"),
+    }
     redis = FakeRedis()
     execution = ExecutionEngine(settings, exchange, redis, db_manager=db, account_id="default_account")
     manager = OrderManager(settings, exchange, execution)
     return settings, db, exchange, manager
+
+
+def approved_model_vote(action: str = "buy") -> dict:
+    """Fixture explícita: aprovação não é inferida de um modelo carregado."""
+    return {
+        "status": "ready",
+        "action": action,
+        "confidence": 0.95,
+        "approved": True,
+        "model_versions": {
+            "transformer": "test-transformer-v1",
+            "lstm": "test-lstm-v1",
+            "ensemble": "test-ensemble-v1",
+        },
+    }
 
 
 def test_worker_respects_auto_start_false_and_starts_no_engines(monkeypatch):
@@ -307,7 +330,14 @@ def test_authorized_autonomous_entry_and_exit_are_centralized(tmp_path):
         "signal_validated": True,
     }
     entered = asyncio.run(
-        manager.submit(order, source="ai", market_context={"trend_alignment": {"passed": True}})
+        manager.submit(
+            order,
+            source="ai",
+            market_context={
+                "trend_alignment": {"passed": True},
+                "model_vote": approved_model_vote("buy"),
+            },
+        )
     )
     assert entered["status"] == "success"
     assert len(exchange.orders) == 1
@@ -322,6 +352,126 @@ def test_authorized_autonomous_entry_and_exit_are_centralized(tmp_path):
     assert db.get_open_runtime_positions("default_account") == []
 
 
+def test_manual_exit_reduces_only_a_persisted_position(tmp_path):
+    settings, db, exchange, manager = make_order_manager(
+        tmp_path,
+        ORDER_MANAGER_MODE="manual",
+        MANUAL_TRADING_ENABLED=True,
+        AUTONOMOUS_TRADING_ENABLED=False,
+        ORDER_CONFIRMATION_REQUIRED=False,
+    )
+    entered = asyncio.run(
+        manager.submit(
+            {"symbol": "BTC/USDT", "action": "buy", "quantity": 0.01, "price": 100.0},
+            source="manual",
+            user_id="b7-user",
+        )
+    )
+    assert entered["status"] == "success"
+    position = db.get_open_runtime_positions("default_account")[0]
+
+    exited = asyncio.run(
+        manager.submit_exit(
+            {
+                "symbol": "BTC/USDT",
+                "price": 102.0,
+                "quantity": float(position.quantity),
+                "exit_reason": "b7_manual_close",
+            },
+            source="manual",
+        )
+    )
+    assert exited["status"] == "success"
+    assert len(exchange.orders) == 2
+    assert exchange.orders[-1]["action"] == "sell"
+    assert db.get_open_runtime_positions("default_account") == []
+
+
+def test_manual_exit_is_blocked_when_manual_trading_is_disabled(tmp_path):
+    _, db, exchange, manager = make_order_manager(
+        tmp_path,
+        ORDER_MANAGER_MODE="auto",
+        MANUAL_TRADING_ENABLED=False,
+        AUTONOMOUS_TRADING_ENABLED=True,
+        ORDER_CONFIRMATION_REQUIRED=False,
+    )
+    entered = asyncio.run(
+        manager.submit(
+            {
+                "symbol": "BTC/USDT",
+                "action": "buy",
+                "quantity": 0.01,
+                "price": 100.0,
+                "confidence": 0.95,
+                "signal_validated": True,
+            },
+            source="ai",
+            market_context={
+                "trend_alignment": {"passed": True},
+                "model_vote": approved_model_vote("buy"),
+            },
+        )
+    )
+    assert entered["status"] == "success"
+
+    exited = asyncio.run(
+        manager.submit_exit({"symbol": "BTC/USDT", "price": 102.0}, source="manual")
+    )
+    assert exited["status"] == "rejected"
+    assert "manual" in exited["reason"]
+    assert len(exchange.orders) == 1
+    assert len(db.get_open_runtime_positions("default_account")) == 1
+
+
+def test_manual_sell_of_persisted_position_uses_confirmation_and_reduces_only(tmp_path):
+    _, db, exchange, manager = make_order_manager(
+        tmp_path,
+        ORDER_MANAGER_MODE="manual",
+        MANUAL_TRADING_ENABLED=True,
+        AUTONOMOUS_TRADING_ENABLED=False,
+        ORDER_CONFIRMATION_REQUIRED=True,
+    )
+    entered = asyncio.run(
+        manager.submit(
+            {"symbol": "BTC/USDT", "action": "buy", "quantity": 0.01, "price": 100.0},
+            source="manual",
+            user_id="b7-user",
+        )
+    )
+    confirmed_entry = asyncio.run(
+        manager.confirm(entered["confirmation_token"], approved=True, user_id="b7-user")
+    )
+    assert confirmed_entry["status"] == "success"
+    position = db.get_open_runtime_positions("default_account")[0]
+
+    pending_exit = asyncio.run(
+        manager.submit(
+            {
+                "symbol": "BTC/USDT",
+                "action": "sell",
+                "quantity": float(position.quantity),
+                "price": 102.0,
+            },
+            source="manual",
+            user_id="b7-user",
+        )
+    )
+    assert pending_exit["status"] == "pending_confirmation"
+    assert pending_exit["kind"] == "exit"
+    assert len(exchange.orders) == 1
+
+    confirmed_exit = asyncio.run(
+        manager.confirm(
+            pending_exit["confirmation_token"],
+            approved=True,
+            user_id="b7-user",
+        )
+    )
+    assert confirmed_exit["status"] == "success"
+    assert exchange.orders[-1]["action"] == "sell"
+    assert db.get_open_runtime_positions("default_account") == []
+
+
 def test_api_rejects_ai_source_and_client_supplied_confirmation(monkeypatch):
     from api.application import create_app
     from api.dependencies import get_trader_user
@@ -331,8 +481,8 @@ def test_api_rejects_ai_source_and_client_supplied_confirmation(monkeypatch):
     submissions = []
 
     class FakeOrderManager:
-        async def submit(self, order, *, source, confirmed):
-            submissions.append((order, source, confirmed))
+        async def submit(self, order, *, source, confirmed, user_id=None):
+            submissions.append((order, source, confirmed, user_id))
             return {"status": "pending_confirmation"}
 
     class FakeManager:
@@ -376,7 +526,7 @@ def test_api_rejects_ai_source_and_client_supplied_confirmation(monkeypatch):
         )
         assert accepted_for_confirmation.status_code == 200
         assert submissions == [
-            ({"symbol": "BTC/USDT", "action": "buy"}, "manual", False)
+            ({"symbol": "BTC/USDT", "action": "buy"}, "manual", False, "trader")
         ]
 
     monkeypatch.setattr(settings, "SNIPER_ENABLED", False)

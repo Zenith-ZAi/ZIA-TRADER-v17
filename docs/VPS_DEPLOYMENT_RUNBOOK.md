@@ -147,3 +147,104 @@ Para o workload descrito, o VPS é uma escolha coerente porque o projeto já usa
 Nesta rodada, `docker`/Compose/Podman não estavam instalados no Sandbox. Os dois arquivos Compose passaram por leitura YAML estática e por asserts de contrato: `db-init` usa `alembic upgrade head`, flags live/autostart permanecem false, API está vinculada a loopback e API/worker usam filesystem somente leitura e `cap_drop`. Isso não é equivalente a `docker compose config`, build ou smoke real; a execução no VPS/runner Docker continua obrigatória. Consulte `docs/INFRASTRUCTURE_AUDIT.md`.
 
 A suíte local desta revisão terminou com **189 passed, 3 skipped, 1 warning**; `compileall` e `git diff --check` passaram. `uv pip check` terminou com exit 1 por incompatibilidade de plataforma em `nvidia-cusparselt-cu13`. Um experimento histórico de backtest de 31 dias BTCUSDT/1h, 743 barras, persistido em SQLite temporário e com zero trades continua registrado como fluxo técnico de uma rodada anterior; ele não é dataset de procedência validada, evidência OOS nem indicação de retorno. Nenhum treino, promoção de modelo, conexão a exchange, deploy VPS ou ordem real foi executado nesta avaliação.
+
+---
+
+# Atualização B18 — Runbook de staging/produção controlada (2026-12-22)
+
+Status: preparação concluída na B18. Nada foi provisionado, instalado ou implantado. Cada etapa exige autorização explícita do responsável do projeto. O texto acima é preservado como histórico das fases B9–B10/B17; onde ele diverge deste bloco (ex.: `REQUIRE_TLS_PROXY=false` no bootstrap, `--profile proxy`), vale o bloco B18.
+
+## B18.1 Especificação mínima da VPS
+
+| Item | Staging | Produção |
+|---|---|---|
+| CPU | 4 vCPU (arm64 ou x86_64) | 8 vCPU |
+| RAM | 8 GB | 16 GB |
+| Disco | 80 GB SSD cifrado | 160 GB SSD cifrado |
+| SO | Ubuntu 24.04 LTS atualizado | idem |
+| Docker | Engine ≥ 27 + Compose v2 (validado no Sandbox com 29.1.3) | idem |
+| Exposição | pública só 443; SSH restrito | idem; idealmente servidor distinto |
+| Projeto Compose | `zia-staging` | `zia-production` |
+| `API_HOST_PORT` | 18080 | 28080 |
+| `TLS_DIR` | `/etc/zia/staging/tls` | `/etc/zia/production/tls` |
+| Env file | `/etc/zia/staging.env` (chmod 600) | `/etc/zia/production.env` |
+
+Medição do Sandbox no startup real da API (container read-only): cerca de 415 MiB e 33% de CPU em pico (`docs/evidence/b18/container_runtime_smoke.log`). Não substitui medição no VPS.
+
+## B18.2 Separação staging/produção
+
+O mesmo `docker-compose.vps.yml` serve os dois ambientes. Nunca compartilham estado: nomes de projeto distintos (prefixo de redes e volumes), env files distintos, `TLS_DIR` distinto, `API_HOST_PORT` obrigatório e distinto (o Compose falha sem ele) e credenciais separadas (chaves Testnet/demo nunca vão para produção). Evidência: `tests/test_b18_infrastructure_security.py::test_b18_staging_and_production_share_definitions_but_never_volumes` e `docs/evidence/b18/compose_structure_redacted.json` (projetos `zia-staging`/`zia-production`, volumes e redes isolados, só `api` publica `127.0.0.1`).
+
+## B18.3 Preparação
+
+1. Hardening Linux conforme `SECURITY_HARDENING_CHECKLIST.md`.
+2. Clone em `/opt/zia-trader`, checkout de um commit revisado, registrar `git rev-parse HEAD`.
+3. `cp .env.staging.example /etc/zia/staging.env`, preencher e `chmod 600`; dono root. Gerar `SECRET_KEY`, `AUTH_PASSWORD` e `METRICS_TOKEN` com `openssl rand -hex 32`.
+4. `/etc/zia/secrets/metrics_token` (chmod 600) com o mesmo `METRICS_TOKEN`; montado só no Prometheus (`METRICS_TOKEN_FILE`).
+5. Certificados em `TLS_DIR` (chmod 700): `fullchain.pem` + `privkey.pem`. A chave é montada só no nginx.
+6. Cofre: `CREDENTIAL_VAULT_BACKEND=aws-kms`, `CREDENTIAL_VAULT_KMS_KEY_ID`, região; IAM restrita a `kms:Encrypt/Decrypt/GenerateDataKey` nessa chave. Sem a chave, o cofre falha fechado.
+
+## B18.4 Build manual e imutável
+
+```bash
+cd /opt/zia-trader
+SHA=$(git rev-parse --short HEAD)
+docker build -t zia-trader:$SHA . && docker build -f Dockerfile.frontend -t zia-trader-frontend:$SHA .
+docker image inspect --format '{{.Id}} {{.Config.User}}' zia-trader:$SHA   # registrar digest; deve ser nonroot:nonroot
+```
+
+Para promover, fixe `APP_IMAGE=zia-trader@sha256:<digest>` no env do ambiente. O CI não publica nem faz deploy.
+
+## B18.5 Preflight e migrations
+
+```bash
+docker compose -p zia-staging -f docker-compose.vps.yml --env-file /etc/zia/staging.env run --rm --no-deps api python scripts/vps_preflight.py --strict
+```
+
+Backup completo antes de migrar (B18.7). O serviço `db-init` roda `alembic upgrade head` e `api`/`worker` dependem de sua conclusão; `REQUIRE_ALEMBIC_HEAD=true` bloqueia startup fora do head. Migração destrutiva exige aprovação e rollback revisado.
+
+## B18.6 Subida e critérios de aceite
+
+```bash
+docker compose -p zia-staging -f docker-compose.vps.yml --env-file /etc/zia/staging.env up -d
+docker compose -p zia-staging -f docker-compose.vps.yml ps                 # todos healthy
+curl -fsS http://127.0.0.1:18080/livez
+curl -fsS http://127.0.0.1:18080/readyz                                     # database/redis persistent=true
+curl -fsS -H "Authorization: Bearer $METRICS_TOKEN" http://127.0.0.1:18080/metrics | head -3
+curl -fsS https://<dominio>/                                            # via nginx TLS
+```
+
+Aceite: `execution_gates.live_trading_enabled=false`, `live_kill_switch=true`, sem engines (`AUTO_START_ENGINES=false`), `/metrics` 401 sem token, alertas do Prometheus (`--profile observability`) recebendo séries `zia_b18_*`. `REQUIRE_TLS_PROXY=true` é o padrão; só use `false` explicitamente durante bootstrap local, nunca em produção.
+
+## B18.7 Rollback
+
+| Situação | Ação |
+|---|---|
+| Imagem com defeito | trocar `APP_IMAGE` para o digest anterior e `up -d --no-deps --pull never api worker frontend` |
+| Config com defeito | restaurar env file anterior (cópia datada fora do Git) e recriar |
+| Readiness falhando após deploy | rollback de imagem + `docker compose logs --since 15m` |
+| Migration defeituosa | parar api/worker, restore do backup pré-migração em base nova, validar e só então trocar |
+
+Proibido no rollback: `down -v`, `docker system prune`, apagar volumes.
+
+## B18.8 O que a B18 não validou no VPS
+
+`docker compose up` completo (o daemon do Sandbox bloqueia redes bridge por `iptables raw`), capacidades do container DB com `cap_drop ALL`, TLS/firewall reais, permissões das credenciais Testnet e IAM KMS reais, e estabilidade de longa duração. Validar tudo no staging antes de qualquer produção. Produção com dinheiro real permanece fora de escopo e desativada.
+
+# Atualização B19 — achados de runtime (2026-12-22)
+
+A B19 validou o Compose completo no Sandbox em `network_mode: host`, porque o kernel não permite redes bridge (`iptables raw`). Os achados abaixo passam a valer para staging e produção.
+
+| Item | Regra |
+|---|---|
+| Capacidades | `db`: CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID · `redis`: CHOWN, SETUID, SETGID, DAC_OVERRIDE (necessário para reler o AOF no restart) · `nginx`: CHOWN, SETUID, SETGID. `cap_drop: ALL` em todos |
+| nginx read-only | tmpfs `/var/cache/nginx:size=16m`, `/var/run:size=1m`, `/tmp:size=64m,mode=1777` (forma de lista `- "/tmp:size=64m,mode=1777"`) |
+| TLS | `fullchain.pem` e `privkey.pem` com `root:root 0600`; o master root do nginx não tem DAC_OVERRIDE |
+| Build | Rodar **antes** de copiar o TLS para `deploy/tls`, ou com root/CI. Um build por usuário comum com TLS `root:0700` presente falha com `can't stat deploy/tls` |
+| API | `API_HOST` (default `0.0.0.0`); publicar apenas `127.0.0.1:${API_HOST_PORT}`. `/metrics` só com `METRICS_TOKEN` (401 sem token; 404 no nginx) |
+| Allowlist do proxy | `auth`, `users`, `exchange-credentials`, `decisions`, `integrations`, `core`, `trading`, `sniper`, `test_rate_limit`, `admin`, `order`, `status`, `market`, `logs`, `dashboard`, `runtime`, `models`, `system`, `api`, `token`, `login`, `logout`, `health`, `engines`, `ops`, `ws`, `ui`. Rotas novas da API precisam entrar aqui e no `deploy/frontend-nginx.conf` |
+| Falha fechada | Sem Redis, `/readyz` → 503 e o worker não sobe (provado). Com PostgreSQL indisponível o comportamento é equivalente, mas não foi retestado na B19 |
+| Rollback | Provado no Sandbox: `APP_IMAGE=zia-trader@sha256:<anterior>` + `up -d --no-deps --no-build api worker frontend` |
+| Testnet | Spot Testnet não expõe `apiRestrictions` e aceita saque (saldo fictício). A prova de "saque desativado" é **obrigatória e pendente** para a chave Mainnet |
+
+Aceite de staging continua o de B18.6. Nada disso substitui a validação no VPS.

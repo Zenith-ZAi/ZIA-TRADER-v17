@@ -1,5 +1,7 @@
 name: ZIA Trader CI
 
+# B18: CI somente verificação. Não há deploy, publicação de imagem, push de
+# credenciais ou provisionamento de infraestrutura. Permissões mínimas.
 on:
   push:
     branches: [master]
@@ -9,37 +11,81 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.12.19"
+  PIP_AUDIT_VERSION: "2.9.0"
+  GITLEAKS_VERSION: "8.30.1"
+
 jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks (pinned, checksum verified)
+        run: |
+          set -euo pipefail
+          curl -fsSLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo checksums.txt "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz$" checksums.txt | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: Block committed secrets
+        run: ./gitleaks detect --source . --redact --verbose --exit-code 1
+      - name: Ensure runtime env files are not tracked
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\.(staging|production|vps)$|metrics_token$'; then
+            echo "Arquivo de ambiente/segredo versionado"; exit 1
+          fi
+
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
         env:
           POSTGRES_DB: zia_test
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
         ports:
-          - 5432:5432
+          - 127.0.0.1:5432:5432
         options: >-
           --health-cmd "pg_isready -U postgres -d zia_test"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      redis:
+        image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+        ports:
+          - 127.0.0.1:6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     env:
       TEST_DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/zia_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          python-version: '3.12'
-      - uses: astral-sh/setup-uv@v6
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          version: '0.12.19'
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: ${{ env.UV_VERSION }}
           enable-cache: true
           cache-dependency-glob: requirements.lock
-      - name: Install locked CPU dependencies
+      - name: Install locked CPU runtime dependencies
         run: uv pip sync --system --torch-backend cpu requirements.lock
       - name: Check dependency compatibility
         run: uv pip check --system
@@ -48,21 +94,69 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql-client-16
           echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
-          PATH="/usr/lib/postgresql/16/bin:$PATH"
           pg_dump --version | grep -Eq 'PostgreSQL\) 16([.]|$)'
           pg_restore --version | grep -Eq 'PostgreSQL\) 16([.]|$)'
       - name: Compile
         run: python -m compileall -q .
-      - name: Test
+      - name: Compose configuration is reproducible
+        run: |
+          docker compose -f docker-compose.yml config -q
+          DOCKER_COMPOSE_PROJECT_NAME=zia-staging ENVIRONMENT=staging POSTGRES_DB=db POSTGRES_USER=user \
+            POSTGRES_PASSWORD=ci-not-secret REDIS_PASSWORD=ci-not-secret AUTH_USERNAME=ci \
+            AUTH_PASSWORD=ci-not-secret-password-0123 SECRET_KEY=$(printf 'c%.0s' {1..48}) \
+            METRICS_TOKEN=$(printf 'm%.0s' {1..40}) TLS_DIR=deploy/tls API_HOST_PORT=18080 \
+            docker compose -f docker-compose.vps.yml config -q
+      - name: Test (includes isolated PostgreSQL backup/restore roundtrip)
         run: python -m pytest -q
 
-  container:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     needs: test
     steps:
-      - uses: actions/checkout@v4
-      - name: Build container
-        run: docker build --tag zia-trader:${{ github.sha }} .
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Audit runtime lock (hashed, no installation)
+        run: |
+          python -m pip install --quiet "pip-audit==${PIP_AUDIT_VERSION}"
+          python -m pip_audit --disable-pip -r requirements.lock --progress-spinner off
+      - name: Audit development lock (Playwright tooling)
+        run: |
+          python -m pip_audit --disable-pip --no-deps -r requirements-dev.lock --progress-spinner off || \
+            echo "::warning::dependências de desenvolvimento com advisories; revisar antes de usar Playwright"
+
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build backend image
+        run: docker build --tag zia-trader:ci-${GITHUB_SHA} .
+      - name: Image hardening contract
+        run: |
+          set -euo pipefail
+          user=$(docker image inspect --format '{{.Config.User}}' zia-trader:ci-${GITHUB_SHA})
+          test "$user" = "nonroot:nonroot"
+          docker run --rm --read-only --cap-drop ALL --tmpfs /tmp:size=64m zia-trader:ci-${GITHUB_SHA} true
       - name: Smoke runtime imports from image
-        run: docker run --rm --entrypoint python zia-trader:${{ github.sha }} -c "from data.news_processor import NewsProcessor; import scripts.ingest_news"
+        run: docker run --rm --read-only --cap-drop ALL --tmpfs /tmp:size=64m --entrypoint python zia-trader:ci-${GITHUB_SHA} -c "from data.news_processor import NewsProcessor; import scripts.ingest_news, worker, main, security.jwt_utils"
+      - name: Scan installed packages in image
+        run: |
+          set -euo pipefail
+          docker run --rm --read-only --tmpfs /tmp:size=64m --entrypoint python zia-trader:ci-${GITHUB_SHA} -c \
+            "import importlib.metadata as m; print('\n'.join(sorted(f'{d.metadata[\"Name\"]}=={d.version}' for d in m.distributions())))" > installed.txt
+          python -m pip install --quiet "pip-audit==${PIP_AUDIT_VERSION}"
+          python -m pip_audit --disable-pip --no-deps -r installed.txt --progress-spinner off
+      - name: Build static frontend image
+        run: docker build -f Dockerfile.frontend --tag zia-trader-frontend:ci-${GITHUB_SHA} .
+      - name: Export build digests
+        run: |
+          docker image inspect --format '{{.Id}}' zia-trader:ci-${GITHUB_SHA}
+          docker image inspect --format '{{.Id}}' zia-trader-frontend:ci-${GITHUB_SHA}

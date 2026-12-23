@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph P[Fontes classificadas separadamente]
+      H[Dados históricos reais<br/>Binance certificada + CSV público]
+      L[Cotação e volume públicos<br/>REST/WS somente leitura]
+      N[Notícias públicas e contexto<br/>RSS + CoinGecko/Alpha Vantage]
+      S[Fixtures sintéticos<br/>somente testes]
+    end
+    P --> V{Timestamp UTC, OHLCV, volume<br/>frescura e causalidade}
+    V -->|Inválido, duplicado ou obsoleto| HOLD[Status explícito + HOLD<br/>nenhum dado inventado]
+    V -->|Válido| F[Features causais + EMA/RSI/MACD/ATR]
+    F --> C[Anatomia da vela e padrões<br/>não direcionais por si só]
+    C --> D{Indicadores concordam?}
+    D -->|Contradição| HOLD
+    D -->|Neutro| HOLD
+    D -->|Confluência de contexto| M[Decisão do Core e modelos]
+    M --> G{G1–G12 + autorização humana<br/>reconciliação e kill switch}
+    G -->|Qualquer falha ou ausência de prova| HOLD
+    G -->|Somente cenário explicitamente autorizado| T[Broker SIMULADO ou Testnet controlada]
+    T --> E[Fills virtuais + ledger]
+    P -. sem passe automático .-> G
+    X[Produção / Mainnet / ordens reais]:::blocked
+    classDef blocked fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d;

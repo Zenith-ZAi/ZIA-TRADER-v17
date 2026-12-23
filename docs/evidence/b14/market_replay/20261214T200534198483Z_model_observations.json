@@ -1,0 +1,21 @@
+{
+  "schema_version": "b14_real_feature_inference_v1",
+  "timestamp_utc": "2026-12-18T03:48:03.369795+00:00",
+  "code_version": "working_tree",
+  "dataset_id": "yahoo:api:BTC-USD:sha256:22b5b69c45fee2ca26f40cdc79c2e8e832e8fd187b4eefcd3281d5874bc381e6",
+  "model_id": "b12_candidates/20261214T200534198483Z/ETHUSDT",
+  "model_version": "b12-ensemble-90a7afa552a1-20261214T200534198483Z-ETHUSDT",
+  "execution_mode": "research_inference_only",
+  "scenario": "20_causal_closed_candles",
+  "expected": "valid_probability_distribution_no_orders",
+  "actual": {
+    "observations": 40,
+    "future_data_used": false
+  },
+  "result": "PASSED",
+  "errors": [],
+  "limitations": [
+    "Real data replay is not execution or a backtest PnL",
+    "No model promotion"
+  ]
+}
