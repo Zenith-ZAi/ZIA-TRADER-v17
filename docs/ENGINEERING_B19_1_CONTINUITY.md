@@ -39,3 +39,4 @@ zia-b19 rodando em host-net (projeto DOCKER_COMPOSE_PROJECT_NAME=zia-b19). Parar
 
 ## FECHAMENTO (14:38 AST)
 Regressão: 930 passed / 8 skipped / 1 deselected. 6 entregáveis escritos em docs/B19_1_*.md. Proposta de commit final: 377 arquivos. Tracker/state atualizados. Stack parado sem -v. Classificação: READY FOR CONTROLLED VPS STAGING. Aguardando autorização para push e staging; B20 não iniciada.
+- 14:41 AST — commit 038a117 + tag v17.0.0-b19.1-rc1 enviados ao GitHub com autorização do usuário; gitleaks no commit: 22 achados, todos placeholders de teste/hashes.
