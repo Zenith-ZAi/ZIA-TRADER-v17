@@ -8,7 +8,9 @@ Repositório `Zenith-ZAi/ZIA-TRADER-v17`, branch padrão `master`.
 |---|---|---|---|
 | `master` | `c47173b` | **FAILURE** (run 51409666065) | state-doc da B19.1 |
 | tag `v17.0.0-b19.1-rc1` | `038a117` | **CANCELLED** (concorrência) | release consolidada B19.1 |
-| `upgrade/b19-repository-consolidation` | (esta branch) | novo PR | correções B19.2 |
+| `upgrade/b19-repository-consolidation` | `8f58e07`… | **SUCCESS** (run 52148194382): audit, test, secrets, frontend, container | PR #50 |
+
+O primeiro run do PR (52147513329) teve só o job `container` vermelho: o nginx do frontend recusava iniciar sem resolver o upstream `api`. Corrigido com `resolver 127.0.0.11` e `proxy_pass $zia_api` (commit `8f58e07`).
 
 ## 2. Verificação das alegações de teste de `038a117`
 
@@ -49,3 +51,7 @@ Nenhum `.env`, chave, certificado TLS, dump ou credencial foi commitado; `deploy
 ## 7. Rollback
 
 Como a branch não altera `master`, o rollback é simplesmente não mesclar o PR. Se mesclado e for preciso reverter: `git revert -m 1 <merge-sha>` restaura `c47173b`; a tag `v17.0.0-b19.1-rc1` continua apontando para `038a117`. Imagens anteriores (`zia-trader:b18-sandbox`, imagem frontend legada) permanecem válidas via `APP_IMAGE`/`FRONTEND_IMAGE`.
+
+## 8. PR
+
+https://github.com/Zenith-ZAi/ZIA-TRADER-v17/pull/50 — aberto, não mesclado. PRs #35–#49 seguem abertos.
