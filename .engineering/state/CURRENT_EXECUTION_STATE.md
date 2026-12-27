@@ -1,6 +1,6 @@
 # CURRENT_EXECUTION_STATE
 
-Atualizado: **2026-12-23 (B19.1)** · Sessão: Sandbox Manus (`sandbox:root:SA6pCdyQFvRt3QNtDCcgH9`)
+Atualizado: **2026-12-27 (B19.2)** · Sessão: Sandbox Manus (`sandbox:root:SA6pCdyQFvRt3QNtDCcgH9`)
 
 LAST COMPLETED PHASE: **B19.1 — Final Backend Closure & Release Consolidation**; classificação READY FOR CONTROLLED VPS STAGING; produção NÃO aprovada
 LAST COMPLETED MODULE: WS do dashboard corrigido (accept→auth frame, 1008); restart policies no Compose sandbox; probe de integração 15/15 e 18/18; browser E2E aprovado
@@ -11,4 +11,5 @@ BLOCKERS (externos): bridge/TLS público/firewall/soak no VPS; saque desativado 
 PRODUCTION: **BLOCKED**; live=false; nenhuma ordem real
 EVIDENCE: `docs/evidence/b191/` (`runtime_integration_probe.json`, `frontend_contract.json`, `api_contract_flow.json`, `browser_acceptance.json`, `model_artifact_manifest.json`, `full_suite_final.log`)
 REPORTS: `docs/B19_1_*.md` (6 entregáveis)
-EXACT NEXT ACTION: staging controlado no VPS conforme docs/B19_1_VPS_READINESS_CHECKLIST.md (live desligado); B20 somente com nova instrução
+B19.2: branch `upgrade/b19-repository-consolidation` (CI reparado, datasets versionados, PR #49 integrado com correções); suíte 938 passed / 0 failed; PR para master aberto, aguardando revisão e merge explícito
+EXACT NEXT ACTION: revisão/merge explícito do PR B19.2; decisão sobre PRs #35–#38; depois staging controlado no VPS conforme docs/B19_1_VPS_READINESS_CHECKLIST.md (live desligado)

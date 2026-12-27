@@ -1,0 +1,42 @@
+{
+  "started_at": "2026-12-27T17:36:13.361378+00:00",
+  "base_url": "https://localhost:18443",
+  "title": "ZIA Trader — Painel React",
+  "login_form": true,
+  "wrong_password_message": "Usuário ou senha inválidos",
+  "safety_bar": "LIVE=false · KILL=true · AUTONOMIA=false · MANUAL=false · NEURAL=false · WS=conectado",
+  "ws_state": "conectado",
+  "balance_cards": [
+    "10.000,00",
+    "10.000,00",
+    "—",
+    "0"
+  ],
+  "gates_line": "Gates de execução (0/12 aprovados)",
+  "credentials_panel": true,
+  "credential_error_or_list": [
+    "database_auth_not_enabled"
+  ],
+  "header_user": "sandbox",
+  "after_logout_login_visible": true,
+  "session_token_cleared": true,
+  "js_errors": [],
+  "http_5xx": [
+    "503 https://localhost:18443/exchange-credentials"
+  ],
+  "unexpected_5xx": [],
+  "checks": {
+    "login_form": true,
+    "wrong_password_rejected": true,
+    "ws_connected": true,
+    "safety_live_false": true,
+    "kill_true": true,
+    "real_cards": true,
+    "credentials_panel": true,
+    "logout": true,
+    "no_js_errors": true,
+    "no_unexpected_5xx": true
+  },
+  "passed": true,
+  "finished_at": "2026-12-27T17:36:15.604895+00:00"
+}
