@@ -47,7 +47,11 @@ def test_dashboard_websocket_handshake_matches_backend():
     # Servidor fecha conexões ociosas em 30 s: o painel precisa de keepalive < 30 s.
     match = re.search(r"setInterval\(\(\) => \{\s*if \(socket.readyState === WebSocket.OPEN\).*?\}, (\d+)\)", dashboard, re.S)
     assert match and int(match.group(1)) < 30000
-    assert "?token=" not in dashboard and "token=" not in _read("frontend/src/utils/apiConfig.js")
+    def _code(text: str) -> str:
+        return "\n".join(line for line in text.splitlines() if not line.strip().startswith(("//", "/*", "*")))
+    for rel in ("frontend/src/pages/Dashboard.jsx", "frontend/src/utils/apiConfig.js", "frontend/src/context/AuthContext.jsx"):
+        code = _code(_read(rel))
+        assert "?token=" not in code and "token=" not in code.replace("access_token:", ""), f"token na URL em {rel}"
 
 
 def test_no_hardcoded_dashboard_metrics_or_fake_navigation():
