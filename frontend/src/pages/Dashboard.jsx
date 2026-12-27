@@ -34,7 +34,7 @@ function Dashboard() {
         return () => clearInterval(timer);
     }, [loadStatus]);
 
-    // WS /ws/dashboard (api/routers/engines.py). Token NUNCA na query string.
+    // WS /ws/dashboard (api/routers/engines.py). Token NUNCA na URL.
     // O servidor espera como 1º frame {type:"auth", schema_version:"b14_ws_auth_v1", access_token}
     // após o 101 (B19.1) e fecha conexões ociosas após 30 s: keepalive a cada 20 s.
     useEffect(() => {

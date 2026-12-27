@@ -4,7 +4,7 @@
 const raw = import.meta.env.VITE_API_BASE_URL ?? '';
 export const API_BASE_URL = String(raw).replace(/\/+$/, '');
 
-// Endpoint WebSocket do dashboard (B19.1: aceita só primeiro frame de auth, não ?token=).
+// Endpoint WebSocket do dashboard. B19.1: auth só no primeiro frame, nunca na URL.
 export function dashboardWebSocketUrl() {
     if (API_BASE_URL) {
         return API_BASE_URL.replace(/^http/, 'ws') + '/ws/dashboard';

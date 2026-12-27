@@ -71,7 +71,7 @@ services:
       retries: 20
   db-init:
     build: {context: ., dockerfile: Dockerfile}
-    image: zia-trader:b18-sandbox
+    image: ${APP_IMAGE:-zia-trader:b18-sandbox}
     restart: "no"
     command: ["alembic", "upgrade", "head"]
     environment:
@@ -86,7 +86,7 @@ services:
     cap_drop: [ALL]
   api:
     build: {context: ., dockerfile: Dockerfile}
-    image: zia-trader:b18-sandbox
+    image: ${APP_IMAGE:-zia-trader:b18-sandbox}
     # B19.1: se o PostgreSQL ainda estiver subindo após restart em lote, uvicorn sai
     # com STARTUP_FAILURE (3); a política religa o serviço (mesma regra do VPS).
     restart: unless-stopped
@@ -106,7 +106,7 @@ services:
       retries: 5
       start_period: 30s
   worker:
-    image: zia-trader:b18-sandbox
+    image: ${APP_IMAGE:-zia-trader:b18-sandbox}
     build: {context: ., dockerfile: Dockerfile}
     restart: unless-stopped
     command: ["python", "worker.py"]
@@ -128,7 +128,7 @@ services:
       start_period: 60s
   frontend:
     build: {context: ., dockerfile: Dockerfile.frontend}
-    image: zia-trader-frontend:b18-sandbox
+    image: ${FRONTEND_IMAGE:-zia-trader-frontend:b18-sandbox}
     restart: unless-stopped
     networks: [edge]
     depends_on:
