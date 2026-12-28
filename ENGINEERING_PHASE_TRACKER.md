@@ -397,3 +397,16 @@ A B15 passou no preflight de engenharia, mas a alternância Testnet impede decla
 | Classificação | **READY FOR CONTROLLED VPS STAGING** (produção não pronta; live desligado) |
 | Relatórios | `docs/B19_1_FINAL_BACKEND_CLOSURE_REPORT.md`, `_CORE_INTEGRATION_MATRIX`, `_FRONTEND_BACKEND_VALIDATION`, `_GITHUB_SYNC_REPORT`, `_RELEASE_CANDIDATE_MANIFEST`, `_VPS_READINESS_CHECKLIST` |
 | Pendente | Autorização para commit/push/tag e staging VPS; B20 não iniciada |
+
+## B19.2 — CONSOLIDAÇÃO DO REPOSITÓRIO GITHUB (2026-12-27)
+
+| Item | Resultado |
+| --- | --- |
+| Branch | `upgrade/b19-repository-consolidation` a partir de `c47173b` (tag `v17.0.0-b19.1-rc1`) |
+| CI do master | Falhou em `038a117`/`c47173b`: job `secrets` (nome do asset do gitleaks + histórico legado) e job `test` (datasets fora do Git e `models/b12_candidates` de 374 MB) |
+| Correções | gitleaks escopado a commits novos com checksum obrigatório; datasets certificados versionados; marker `local_model_artifacts`; job `frontend` (npm ci/build/contrato); smoke `/app/` na imagem |
+| PR #49 | Integrado com correções: login `username` via `/token` + `/users/me`, `/exchange-credentials`, `/system/status` + WS `b14_ws_auth_v1`, deps atualizadas (React 19.3.1/Vite 8.4.6/axios 1.23.0), Dockerfile multi-stage, nginx `/app/` |
+| PRs #35–#38 | Não integrados: drafts de novembro, 13 commits atrás, cofre duplicado (#36), migrations irmãs sobre `c3f1e2a9b7d4`; decisão do usuário pendente |
+| Testes | Suíte completa 938 passed / 0 failed / 8 skipped / 1 deselected; simulação CI limpa 917 passed / 0 failed / 30 skipped; contrato React 8 passed; browser E2E PASSED |
+| Relatórios | `docs/B19_REPOSITORY_CONSOLIDATION_REPORT.md`, `B19_FINAL_ARCHITECTURE.md`, `B19_PR_INTEGRATION_MATRIX.md`, `B19_SANDBOX_VALIDATION_REPORT.md`, `B19_GITHUB_RELEASE_STATUS.md` |
+| Pendente | Revisão humana do PR; decisão #35–#38; CI verde no PR; staging VPS |

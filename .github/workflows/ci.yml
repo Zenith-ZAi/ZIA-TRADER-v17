@@ -32,12 +32,34 @@ jobs:
       - name: Install gitleaks (pinned, checksum verified)
         run: |
           set -euo pipefail
-          curl -fsSLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo "${asset}" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${asset}"
           curl -fsSLo checksums.txt "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
-          grep " gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz$" checksums.txt | sha256sum -c -
-          tar -xzf gitleaks.tar.gz gitleaks
-      - name: Block committed secrets
-        run: ./gitleaks detect --source . --redact --verbose --exit-code 1
+          expected="$(grep -E "  ${asset}\$" checksums.txt | awk '{print $1}')"
+          test -n "${expected}" || { echo "checksum ausente no arquivo oficial"; exit 1; }
+          echo "${expected}  ${asset}" | sha256sum -c -
+          tar -xzf "${asset}" gitleaks
+          ./gitleaks version | grep -q "${GITLEAKS_VERSION}"
+      - name: Block committed secrets in new commits
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          # Escopo: commits novos do PR/push. Achados históricos de 2025 (trader ROBO legado)
+          # foram triados em B19.1; triagem histórica completa: gitleaks git . (manual).
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            git fetch --quiet origin "${BASE_REF}"
+            range="origin/${BASE_REF}..HEAD"
+          elif [ -n "${PUSH_BEFORE}" ] && [ "${PUSH_BEFORE}" != "0000000000000000000000000000000000000000" ]; then
+            range="${PUSH_BEFORE}..${PUSH_AFTER}"
+          else
+            range="-1"
+          fi
+          echo "gitleaks git --log-opts=${range}"
+          ./gitleaks git --log-opts="${range}" --redact --verbose --exit-code 1 --no-banner
       - name: Ensure runtime env files are not tracked
         run: |
           set -euo pipefail
@@ -109,6 +131,34 @@ jobs:
       - name: Test (includes isolated PostgreSQL backup/restore roundtrip)
         run: python -m pytest -q
 
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build production bundle
+        run: npm run build
+      - name: Bundle sanity (no sourcemaps, hashed assets)
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          ! find dist -name '*.map' | grep -q .
+      - name: React API contract against FastAPI routes
+        working-directory: .
+        run: python3 scripts/ci/react_api_contract_check.py
+
   audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -156,6 +206,13 @@ jobs:
           python -m pip_audit --disable-pip --no-deps -r installed.txt --progress-spinner off
       - name: Build static frontend image
         run: docker build -f Dockerfile.frontend --tag zia-trader-frontend:ci-${GITHUB_SHA} .
+      - name: Static frontend serves React build at /app/
+        run: |
+          set -euo pipefail
+          cid=$(docker run -d -p 18081:8080 zia-trader-frontend:ci-${GITHUB_SHA})
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:18081/livez >/dev/null 2>&1 && break; sleep 1; done
+          curl -fsS http://127.0.0.1:18081/app/ | grep -q '<div id="root"></div>'
       - name: Export build digests
         run: |
           docker image inspect --format '{{.Id}}' zia-trader:ci-${GITHUB_SHA}

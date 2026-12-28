@@ -1,0 +1,25 @@
+# Dependências (package-lock.json É versionado para build reprodutível)
+node_modules/
+npm-debug.log*
+.npm/
+
+# Build output
+dist/
+
+# Ambiente local (segredos nunca entram no Git)
+.env
+.env.local
+.env.*.local
+
+# IDE / SO
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs e temporários
+logs/
+*.log
+.temp
+tmp/

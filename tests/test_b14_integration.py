@@ -29,6 +29,11 @@ from execution.trading_gates import TradingGateEvaluator
 ROOT = Path(__file__).resolve().parents[1]
 API_CSV = ROOT / "data/replay/b14/btc_usd_60m_api_raw.csv"
 BINANCE_CSV = ROOT / "data/replay/b14/binance_btcusdt_60m_last120.csv"
+B12_CANDIDATE_ROOT = ROOT / "models/b12_candidates"
+needs_b12_candidates = pytest.mark.skipif(
+    not B12_CANDIDATE_ROOT.is_dir(),
+    reason="B12: candidatos (~374 MB) são artefatos locais sintéticos fora do Git; rodam no Sandbox/VPS",
+)
 NOW = datetime.now(timezone.utc)
 PASSWORD = "b14-test-password"
 
@@ -99,6 +104,8 @@ def order(manager, **overrides):
 
 
 # A. Preflight
+@pytest.mark.local_model_artifacts
+@needs_b12_candidates
 def test_a_real_preflight_candidates_valid_neural_regressions_not_classifiers():
     report = ModelPreflight(ROOT).report(include_candidates=True)
     assert report["production_eligible"] is False
@@ -117,6 +124,8 @@ def test_a_real_preflight_candidates_valid_neural_regressions_not_classifiers():
         assert item["actual"]["production_eligible"] is False
 
 
+@pytest.mark.local_model_artifacts
+@needs_b12_candidates
 def test_a_invalid_calibration_and_incompatible_artifact_fail_safe(tmp_path):
     candidate = ROOT / "models/b12_candidates/20261214T200534198483Z/BTCUSDT"
     card = json.loads((candidate / "b12_model_card.json").read_text()); card["artifact_sha256"] = "0" * 64

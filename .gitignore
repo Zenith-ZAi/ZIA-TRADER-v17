@@ -22,8 +22,15 @@ __pycache__/
 venv/
 
 # Dados e artefatos locais
-# Dataset B1 é reproduzível por URL + SHA-256 no manifesto; o binário não entra no Git.
-data/raw/
+# Dataset B1: binários brutos ficam fora do Git; EXCEÇÃO: os consolidados 1h BTCUSDT/ETHUSDT
+# (2022-01..2025-11, ~0,8 MB cada) são versionados porque os testes B17.3/B17.4 validam SHA-256,
+# linhas e gaps contra data/manifests/binance_spot_1h_2022-01_2025-11.json, e o CI precisa deles.
+data/raw/*
+!data/raw/binance/
+data/raw/binance/*
+!data/raw/binance/spot/
+data/raw/binance/spot/*
+!data/raw/binance/spot/*.csv.gz
 data/*.db
 data/*.csv
 data/public_backtest_comparison.json
