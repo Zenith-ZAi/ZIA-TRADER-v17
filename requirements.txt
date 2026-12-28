@@ -34,3 +34,5 @@ PyYAML==6.0.3
 rich==15.0.0
 email-validator==2.3.0
 curl_cffi==0.17.1
+# B19.3: WebAuthn passkey MFA (PR #35)
+webauthn==3.0.1

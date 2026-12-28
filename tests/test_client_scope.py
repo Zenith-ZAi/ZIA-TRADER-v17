@@ -304,8 +304,8 @@ def test_client_scope_migration_is_additive_and_downgrade_requires_empty_tables(
         with engine.connect() as connection:
             # `head` inclui o store de ciphertext do cofre (d4b8f1c7a2e5), que é
             # aditivo e não altera as tabelas de client-scope.
-            # B16 (b16f4a9c8e21) também é aditiva e preserva client-scope.
-            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "b16f4a9c8e21"
+            # B16 (b16f4a9c8e21) e B19.3 passkeys (e8c4b70d2a91) são aditivas e preservam client-scope.
+            assert connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "e8c4b70d2a91"
             assert set(_SCOPE_TABLE_NAMES).issubset(set(inspect(engine).get_table_names()))
             assert {fk["referred_table"] for fk in inspect(engine).get_foreign_keys("broker_account_v1")} == {
                 "tenant_v1"
