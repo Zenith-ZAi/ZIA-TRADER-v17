@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import urlparse
 from execution.live_authorization import requires_live_authorization
+from core.vault_config import valid_aws_kms_key_arn, valid_aws_region
 
 
 _PLACEHOLDER_MARKERS = (
