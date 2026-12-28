@@ -410,3 +410,14 @@ A B15 passou no preflight de engenharia, mas a alternância Testnet impede decla
 | Testes | Suíte completa 938 passed / 0 failed / 8 skipped / 1 deselected; simulação CI limpa 917 passed / 0 failed / 30 skipped; contrato React 8 passed; browser E2E PASSED |
 | Relatórios | `docs/B19_REPOSITORY_CONSOLIDATION_REPORT.md`, `B19_FINAL_ARCHITECTURE.md`, `B19_PR_INTEGRATION_MATRIX.md`, `B19_SANDBOX_VALIDATION_REPORT.md`, `B19_GITHUB_RELEASE_STATUS.md` |
 | Pendente | Revisão humana do PR; decisão #35–#38; CI verde no PR; staging VPS |
+
+## B19.3 — RECOVERY E CONSOLIDAÇÃO DO REPOSITÓRIO (2026-12-28)
+
+| Item | Resultado |
+| --- | --- |
+| Merges | #50 `4562230`, #51 `0d91aa6` (passkeys), #52 `c211832` (vault), #53 `270c42b` (gateway), #54 `4a77e80` (ledger), #55 `fd9bb4a` (README/CI/nginx) — CI verde |
+| Alembic | cabeça única `d8a11c4e52f0`; passo de CI single-head + `alembic check` |
+| Testes | 974 passed / 0 failed (com PG+modelos); 953 passed (worktree limpa) |
+| Gates | passkey MFA/enrollment, lease vault e gateway read-only desligados por padrão |
+| Pendente | VPS (KMS, RLS, Testnet, soak), produtor do ledger autoritativo, rotação de credenciais |
+| Relatório | `docs/B19_3_REPOSITORY_RECOVERY_REPORT.md` |
