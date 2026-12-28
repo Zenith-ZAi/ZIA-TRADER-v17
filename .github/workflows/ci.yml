@@ -128,6 +128,16 @@ jobs:
             AUTH_PASSWORD=ci-not-secret-password-0123 SECRET_KEY=$(printf 'c%.0s' {1..48}) \
             METRICS_TOKEN=$(printf 'm%.0s' {1..40}) TLS_DIR=deploy/tls API_HOST_PORT=18080 \
             docker compose -f docker-compose.vps.yml config -q
+      - name: Alembic single head and clean upgrade (PostgreSQL)
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          heads="$(alembic heads | grep -c '(head)')"
+          test "${heads}" = "1" || { echo "Alembic precisa de exatamente uma cabeça (encontradas: ${heads})"; exit 1; }
+          psql "${TEST_DATABASE_URL/postgresql+psycopg2/postgres}" -qc "DROP SCHEMA public CASCADE" -c "CREATE SCHEMA public"
+          alembic upgrade head
+          alembic check
       - name: Test (includes isolated PostgreSQL backup/restore roundtrip)
         run: python -m pytest -q
 
