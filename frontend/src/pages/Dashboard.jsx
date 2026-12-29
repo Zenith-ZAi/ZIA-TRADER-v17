@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
 import MainContent from '../components/MainContent';
 import ExchangeMenu from '../components/ExchangeMenu';
+import OperationsPanels from '../components/OperationsPanels';
 import { useAuth } from '../context/AuthContext';
 import axiosInstance, { apiErrorMessage, TOKEN_KEY } from '../utils/axiosConfig';
 import { dashboardWebSocketUrl } from '../utils/apiConfig';
@@ -15,6 +16,7 @@ function Dashboard() {
     const [status, setStatus] = useState(null);
     const [error, setError] = useState('');
     const [wsState, setWsState] = useState('desconectado');
+    const [activePanel, setActivePanel] = useState('status');
     const socketRef = useRef(null);
 
     const loadStatus = useCallback(async () => {
@@ -77,21 +79,27 @@ function Dashboard() {
     }, []);
 
     const safety = status?.safety;
+    const envBadge = safety?.live_trading_enabled
+        ? 'LIVE'
+        : (status?.broker?.mode === 'testnet' ? 'TESTNET' : 'SIMULATED');
 
     return (
         <div className="dashboard">
             <Header onLogout={logout} userName={user?.username || 'usuário'} />
             {safety && (
                 <div className="safety-bar" role="status">
-                    LIVE={String(safety.live_trading_enabled)} · KILL={String(safety.live_kill_switch)} · AUTONOMIA={String(safety.autonomous_trading_enabled)} · MANUAL={String(safety.manual_trading_enabled)} · NEURAL={String(safety.neural_models_enabled)} · WS={wsState}
+                    MODO={envBadge} · LIVE={String(safety.live_trading_enabled)} · KILL={String(safety.live_kill_switch)} · AUTONOMIA={String(safety.autonomous_trading_enabled)} · MANUAL={String(safety.manual_trading_enabled)} · NEURAL={String(safety.neural_models_enabled)} · WS={wsState}
                 </div>
             )}
             <div className="dashboard-container">
-                <Sidebar />
+                <Sidebar activePanel={activePanel} onSelectPanel={setActivePanel} />
                 <div className="dashboard-content">
                     {error && <div className="error-message" role="alert">{error}</div>}
-                    <MainContent status={status} />
-                    <ExchangeMenu />
+                    {activePanel === 'status' && <MainContent status={status} />}
+                    {activePanel === 'exchanges' && <ExchangeMenu />}
+                    {['market', 'ledger', 'security', 'emergency'].includes(activePanel) && (
+                        <OperationsPanels activePanel={activePanel} status={status} />
+                    )}
                 </div>
             </div>
         </div>
