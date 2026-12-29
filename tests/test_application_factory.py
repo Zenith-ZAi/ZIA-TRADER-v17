@@ -94,6 +94,8 @@ EXPECTED_ROUTES = {
     # B17.2 authenticated read-only persisted decision evidence
     ("GET", "/decisions"),
     ("GET", "/decisions/{snapshot_id}"),
+    # B19.4 authoritative ledger status
+    ("GET", "/ledger/status"),
 }
 
 
