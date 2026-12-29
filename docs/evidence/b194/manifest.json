@@ -1,0 +1,98 @@
+{
+  "phase": "B19.4",
+  "generated_at_utc": "2026-12-29T21:07:03.319202+00:00",
+  "branch": "engineering/b19-4-core-integrity",
+  "validated_code_commit": "3958a1b3097bd21af6d0ae487bf209ee56cdb77f",
+  "clean_worktree_pytest": {
+    "passed": 967,
+    "failed": 0,
+    "skipped": 28,
+    "duration_seconds": 174.21
+  },
+  "b194_focused_pytest": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "alembic_head": "d8a11c4e52f0",
+  "react_contract": {
+    "http_routes": 72,
+    "ws_routes": 1,
+    "frontend_paths": 20,
+    "status": "CONTRACT_OK"
+  },
+  "testnet_readonly_probe": {
+    "status": "OK",
+    "balances_count": 550,
+    "open_orders": 0,
+    "trades": 0,
+    "orders_submitted": 0
+  },
+  "classification": "READY_FOR_CONTROLLED_VPS_STAGING_PRODUCTION_NOT_ACCEPTED",
+  "files": {
+    "core/auth_scope_bridge.py": {
+      "sha256": "1ec70f68a236208b0bac1865750fdb488c424e3ea756fe806dd518c7bb2f6bbb",
+      "bytes": 3211
+    },
+    "core/authoritative_ledger.py": {
+      "sha256": "71e602534bb24c1e17a09f308b846e906829efce9cd550e19543046235090742",
+      "bytes": 36044
+    },
+    "execution/binance_readonly_adapter.py": {
+      "sha256": "1cd61a756ff46f68ad671567c8b8f47ec39832b92d76e11e2d45fd4fbcefba4e",
+      "bytes": 8853
+    },
+    "api/routers/operations.py": {
+      "sha256": "af7bb9f83e76f2f6ec0ed73afa11c2c5c77878005c39d588c3c02f45fcce187b",
+      "bytes": 7362
+    },
+    "api/runtime_services.py": {
+      "sha256": "157aea954dd65445c6ea032852a78c6d3e66ede7374f10ce55cde49770e7d2d1",
+      "bytes": 12963
+    },
+    "frontend/src/components/OperationsPanels.jsx": {
+      "sha256": "020b6bc38cb7b8834bc79c576470b0f7df356896356509b312a1e786797cc567",
+      "bytes": 11271
+    },
+    "frontend/src/components/Sidebar.jsx": {
+      "sha256": "ae4cb0af4dcbdec52136ed91473b56878900ae0a49027a3be8c00e1b62ca954b",
+      "bytes": 1736
+    },
+    "frontend/src/pages/Dashboard.jsx": {
+      "sha256": "194746c8ff6ca547f266c946021636b555ffd14c8c833b3f79e1e6b24d60089a",
+      "bytes": 4639
+    },
+    "docker-compose.vps.yml": {
+      "sha256": "f32085924f8a2d2a60d8f25794621dbbf5960212b27e8142908c0ec41f0f9dcf",
+      "bytes": 13284
+    },
+    "README.md": {
+      "sha256": "e06265c92f283fc5ed1ab4bd496a1fa9e0f4a9ba119bb74d95451e5346eac183",
+      "bytes": 7430
+    },
+    "docs/B19_4_ARCHITECTURE_DIAGRAMS.md": {
+      "sha256": "d1cd50e5560b13e729d90aeb1729513439c6f2d779de92b35680a803647c5c56",
+      "bytes": 8757
+    },
+    "docs/ENGINEERING_B19_4_CORE_INTEGRITY_REPORT.md": {
+      "sha256": "70754a9ce4b918d8530890ac4ade3636599abb7f075a06c0647793a56d29fa57",
+      "bytes": 4843
+    },
+    "docs/ENGINEERING_B19_4_IMPLEMENTATION_INVENTORY.md": {
+      "sha256": "9dc789f4b94d67bb19ea9a0a3c4e755c8efef3034a094609e2ebfd1399f63a54",
+      "bytes": 5577
+    },
+    "docs/ENGINEERING_B19_4_TEST_EVIDENCE.md": {
+      "sha256": "4b3670c90f5628061c0f421f3af7de9cf3b711f6b2ac5520e8091f2434961317",
+      "bytes": 4103
+    },
+    "docs/ENGINEERING_B19_4_REPOSITORY_SYNC.md": {
+      "sha256": "95a4773e2fb62d8964f1018e5289ef5a0a89ee3fd0e10a9fc0cebf2638bdd08e",
+      "bytes": 2476
+    },
+    "docs/ENGINEERING_B19_4_VPS_READINESS.md": {
+      "sha256": "1e973d9ee66fd191b94aa8121dca2a98f6cabae2d93838f948c3ca225da880dd",
+      "bytes": 3449
+    }
+  }
+}
