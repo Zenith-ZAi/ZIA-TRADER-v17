@@ -100,7 +100,7 @@ def authoritative_operations_status(application: Any) -> dict[str, Any]:
         "models": models, "model_status": "preflight_evidence_available" if models else "preflight_not_run",
         "broker": {"status": "connected" if manager.exchange_connector.is_connected else "disconnected", "mode": settings.BINANCE_MODE, "balances_verified_remotely": False, "cancel_requires_verified_ownership": True},
         "ledger": {"status": "available_runtime_persisted", "open_positions": len(positions), "fill_balance_reconciliation": "not_performed_in_polling", "real_exchange_fills": False},
-        "virtual_execution": {"available": virtual_available, "execution_environment": "simulated", "monitor_endpoint": "/execution/status", "production_authorized": False},
+        "virtual_execution": {"available": virtual_available, "execution_environment": "simulated", "monitor_endpoint": "/system/status", "production_authorized": False},
         "production_eligible": False,
     })
     return payload

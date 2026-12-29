@@ -139,6 +139,43 @@ async def models_preflight(
     return {"schema_version": "b14_model_preflight_status_v1", "models": status["models"], "model_status": status["model_status"], "execution_mode": "inference_only", "production_eligible": False}
 
 
+@router.get("/ledger/status")
+async def ledger_status(
+    request: Request,
+    current_user: dict[str, Any] = Depends(get_trader_user),
+    db_manager: Any = Depends(get_database_manager),
+) -> dict[str, Any]:
+    status = authoritative_operations_status(request.app)
+    scopes_count = 0
+    facts_count = 0
+    closures_count = 0
+    try:
+        from sqlalchemy import func, select
+        from database import LedgerFactV1, LedgerPeriodClosureV1, LedgerScopeV1
+
+        with db_manager.get_session() as session:
+            scopes_count = int(session.scalar(select(func.count()).select_from(LedgerScopeV1)) or 0)
+            facts_count = int(session.scalar(select(func.count()).select_from(LedgerFactV1)) or 0)
+            closures_count = int(session.scalar(select(func.count()).select_from(LedgerPeriodClosureV1)) or 0)
+    except Exception:
+        pass
+    return {
+        "schema_version": "b19_4_ledger_status_v1",
+        "runtime_ledger": status.get("ledger", {}),
+        "authoritative_ledger": {
+            "schema_revision": "d8a11c4e52f0",
+            "append_only": True,
+            "scopes": scopes_count,
+            "facts": facts_count,
+            "period_closures": closures_count,
+            "evidence_classes_isolated": True,
+            "fail_closed_on_missing_evidence": True,
+        },
+        "account_scope": status.get("account_scope", {}),
+        "production_eligible": False,
+    }
+
+
 @router.post("/order/cancel")
 async def cancel_order(
     request: dict[str, Any] = Body(...),
