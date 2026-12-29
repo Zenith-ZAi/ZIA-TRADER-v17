@@ -1,3 +1,7 @@
+# B19.4 — CORE INTEGRITY & ENGINEERING REFINEMENT: CONCLUÍDA (Sandbox)
+
+Branch `engineering/b19-4-core-integrity` sobre baseline B19.3 (`ea0ebf3`). Entregas: `core/auth_scope_bridge.py`, `core/authoritative_ledger.py` + `GET /ledger/status`, `execution/binance_readonly_adapter.py` (validado read-only na Binance Spot Testnet, 0 ordens), painéis operacionais React (`frontend/src/components/OperationsPanels.jsx`), alinhamento `AUTH_MODE=database` em `docker-compose.vps.yml`/templates/Nginx, 12 diagramas (`docs/B19_4_ARCHITECTURE_DIAGRAMS.md`) e 5 relatórios (`docs/ENGINEERING_B19_4_*.md`). Validação em worktree limpa (PostgreSQL 16): **967 passed, 0 failed, 28 skipped**; `alembic` cabeça única `d8a11c4e52f0`; **PRODUÇÃO NOT ACCEPTED (READY FOR CONTROLLED VPS STAGING)**. PR consolidado aberto para `master` (sem auto-merge; PRs obsoletos #37/#49 aguardam autorização explícita).
+
 # B17 — VALIDAÇÃO INTEGRADA
 
 ## B17.1 — Auditoria integrada: CONCLUÍDA (Sandbox)
