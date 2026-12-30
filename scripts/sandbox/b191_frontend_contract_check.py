@@ -60,7 +60,7 @@ def allowed(path: Path, url: str, pattern: re.Pattern | None) -> bool:
 
 def nginx_allowlist(path: Path) -> re.Pattern | None:
     text = path.read_text(encoding="utf-8")
-    match = re.search(r"location ~ \^/\(" + "([^)]*)\)", text)
+    match = re.search(r"location ~ \^/\(" + r"([^)]*)\)", text)
     return re.compile(r"^/(" + match.group(1) + r")(/|$)") if match else None
 
 

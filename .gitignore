@@ -65,3 +65,7 @@ checkpoints/
 .engineering/experiments/
 deploy/secrets/*
 deploy/tls/
+
+# Frontend build e dependências locais
+frontend/node_modules/
+frontend/dist/

@@ -125,6 +125,10 @@ def test_b18_compose_has_no_public_database_redis_or_mutable_base_images():
 
 
 def test_b18_staging_and_production_share_definitions_but_never_volumes(tmp_path):
+    import shutil
+    import pytest
+    if shutil.which("docker") is None:
+        pytest.skip("docker CLI não disponível neste Sandbox (executado integralmente no GitHub Actions CI)")
     (tmp_path / "empty.env").write_text("")
     common = {"POSTGRES_DB": "db", "POSTGRES_USER": "user", "POSTGRES_PASSWORD": "test-password", "REDIS_PASSWORD": "test-redis", "AUTH_USERNAME": "operator", "AUTH_PASSWORD": "test-admin-password", "SECRET_KEY": "test-secret-" + "x" * 40, "TLS_DIR": "deploy/test-tls", "METRICS_TOKEN": "t" * 40}
     configs = []
