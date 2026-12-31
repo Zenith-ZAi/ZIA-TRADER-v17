@@ -79,16 +79,25 @@ function Dashboard() {
     }, []);
 
     const safety = status?.safety;
+    const brokerMode = String(status?.broker?.mode || '').toLowerCase();
     const envBadge = safety?.live_trading_enabled
         ? 'LIVE'
-        : (status?.broker?.mode === 'testnet' ? 'TESTNET' : 'SIMULATED');
+        : (brokerMode === 'backtest'
+            ? 'BACKTEST'
+            : (brokerMode === 'testnet' ? 'TESTNET' : 'SIMULATED'));
 
     return (
         <div className="dashboard">
             <Header onLogout={logout} userName={user?.username || 'usuário'} />
             {safety && (
                 <div className="safety-bar" role="status">
-                    MODO={envBadge} · LIVE={String(safety.live_trading_enabled)} · KILL={String(safety.live_kill_switch)} · AUTONOMIA={String(safety.autonomous_trading_enabled)} · MANUAL={String(safety.manual_trading_enabled)} · NEURAL={String(safety.neural_models_enabled)} · WS={wsState}
+                    <span className={`env-badge env-${envBadge.toLowerCase()}`} aria-label={`Ambiente ${envBadge}`}>{envBadge}</span>
+                    {' '}·{' '}
+                    <span className={safety.live_trading_enabled ? 'live-badge live-on' : 'live-badge live-off'}
+                          aria-label={safety.live_trading_enabled ? 'LIVE habilitado' : 'LIVE desabilitado'}>
+                        {safety.live_trading_enabled ? 'LIVE ON' : 'LIVE OFF'}
+                    </span>
+                    {' '}·{' '} · LIVE={String(safety.live_trading_enabled)} · KILL={String(safety.live_kill_switch)} · AUTONOMIA={String(safety.autonomous_trading_enabled)} · MANUAL={String(safety.manual_trading_enabled)} · NEURAL={String(safety.neural_models_enabled)} · WS={wsState}
                 </div>
             )}
             <div className="dashboard-container">
