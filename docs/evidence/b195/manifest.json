@@ -1,0 +1,24 @@
+{
+  "phase": "B19.5",
+  "date": "2026-12-31",
+  "commit": "ddf75f47f1b26bfaa644eb91dc0f835ceb69c7e6",
+  "baseline": "ffcf62090086f52869b151ed83490b6025834b5e",
+  "description": "Manifesto de evid\u00eancias B19.5 (c\u00f3digo, testes, infra e documenta\u00e7\u00e3o). Logs locais clean_worktree_ci.log/full_b195.log n\u00e3o s\u00e3o versionados (*.log).",
+  "files": {
+    "docs/ENGINEERING_B19_5_FINAL_SANDBOX_READINESS_REPORT.md": "3af66b03178735a9cb6b644e24bea9208b1ee7351dea1b8b4ebb7eeee3479495",
+    "docs/ENGINEERING_B19_5_TEST_EVIDENCE.md": "c89b2fce3f32529b5b37cf1dd08d5e2aa82bb16ecb3a927f87e6542588b86322",
+    "infra/binance_public_gateway.py": "4070ef12fdabbf842e6e12cda94807fd6b68723bdacb5757de890664c9f286ff",
+    "infra/external_providers.py": "a525ce06ec1434fd29a867e37f1c3dfcc6272977cbb667ea199452af42bfbddd",
+    "execution/binance_testnet_execution_adapter.py": "ee5e356c7d0cb810c1567df779389fdc8d2287c3e929578cc325c7ae8059b9f6",
+    "execution/symbol_rules.py": "24c46adeef76ece11714dc5358ad78b27795d492b034db835f4d028fb483af82",
+    "scripts/deploy_rollback.sh": "5d2854c57851b6279f28e27c9c5e4433b6c4cf8d52b2e59c189b626d8750d9f9",
+    "docker-compose.vps.yml": "39c62daac1c86f45724e68af7a0da86d2141f71be71c211bbc5476334b619f2a",
+    "frontend/src/components/OperationsPanels.jsx": "5f75aaf8af8756804b8e8a70a0a8e5242065ccbae647c72deef65b9bffd0627d",
+    "frontend/src/pages/Dashboard.jsx": "36353e8acb66a88032478e13775cb52c07e5749a8c4882abcbca559aa8cc0a94",
+    "tests/test_b195_public_gateway.py": "addea6ee08b46a54db88e547013c230f85c1a1ee6cd9d295a483bd867a41917d",
+    "tests/test_b195_external_providers.py": "9798bcb55967ecaf4d49ed383761bad60cc80a8ca4f03f3b739cce2a3156c2c0",
+    "tests/test_b195_testnet_execution_adapter.py": "14aa2ef29a111edba5c0baa360ab57da77ef601aae09a211fadc6909a012a592",
+    "tests/test_b195_ledger_infra_frontend.py": "3f7e8de3489963e6c970b37cb2b108be2577363ff2f273bdeab8766c12a70f56",
+    "docs/evidence/b195/deleted_branches.txt": "9ae705d383c6437ca62a947d5631d5097f1d03439c7c18b165ac071023db7248"
+  }
+}
