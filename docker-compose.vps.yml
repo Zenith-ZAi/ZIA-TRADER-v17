@@ -160,6 +160,12 @@ services:
     depends_on: *app-depends
     networks: [backend, edge]
     <<: *hardening
+    # B19.5: limites de recursos (CPU/memória) para serviços persistentes.
+    deploy:
+      resources:
+        limits:
+          cpus: "${API_CPU_LIMIT:-1.0}"
+          memory: "${API_MEMORY_LIMIT:-1g}"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=3)"]
       interval: 15s
@@ -180,6 +186,12 @@ services:
     depends_on: *app-depends
     networks: [backend]
     <<: *hardening
+    # B19.5: limites de recursos (CPU/memória) para serviços persistentes.
+    deploy:
+      resources:
+        limits:
+          cpus: "${WORKER_CPU_LIMIT:-1.0}"
+          memory: "${WORKER_MEMORY_LIMIT:-1g}"
     healthcheck:
       test: ["CMD", "python", "-c", "import json,time,pathlib; d=json.loads(pathlib.Path('/app/data/zia_worker_heartbeat.json').read_text()); assert d['healthy'] and time.time()-d['timestamp']<180"]
       interval: 30s
@@ -199,6 +211,12 @@ services:
     networks: [edge]
     depends_on:
       api: {condition: service_healthy}
+    # B19.5: limites de recursos do servidor estático.
+    deploy:
+      resources:
+        limits:
+          cpus: "${FRONTEND_CPU_LIMIT:-0.5}"
+          memory: "${FRONTEND_MEMORY_LIMIT:-128m}"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/livez"]
       interval: 15s
@@ -225,6 +243,13 @@ services:
     # B19: entrypoint oficial (root master) faz chown/setuid dos workers nginx.
     cap_add: [CHOWN, SETUID, SETGID]
     <<: *hardening
+    pids_limit: 128
+    # B19.5: limites de recursos do proxy reverso.
+    deploy:
+      resources:
+        limits:
+          cpus: "${NGINX_CPU_LIMIT:-0.5}"
+          memory: "${NGINX_MEMORY_LIMIT:-128m}"
     healthcheck:
       test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1/livez"]
       interval: 30s

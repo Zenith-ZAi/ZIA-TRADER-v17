@@ -12,6 +12,10 @@ function OperationsPanels({ activePanel, status }) {
     const [panelError, setPanelError] = useState('');
     const [killReason, setKillReason] = useState('');
     const [busy, setBusy] = useState(false);
+    // B19.5: GET /market requires `symbol`; default to the configured broker symbol.
+    const [marketSymbol, setMarketSymbol] = useState(
+        (status?.broker?.symbol || status?.symbol || 'BTCUSDT').toString().toUpperCase()
+    );
 
     const loadPanel = useCallback(async () => {
         setPanelError('');
@@ -19,7 +23,7 @@ function OperationsPanels({ activePanel, status }) {
         try {
             if (activePanel === 'market') {
                 const [mkt, dec] = await Promise.allSettled([
-                    axiosInstance.get('/market'),
+                    axiosInstance.get('/market', { params: { symbol: marketSymbol } }),
                     axiosInstance.get('/decisions'),
                 ]);
                 if (mkt.status === 'fulfilled') setMarketData(mkt.value.data);
@@ -44,7 +48,7 @@ function OperationsPanels({ activePanel, status }) {
         } catch (err) {
             setPanelError(apiErrorMessage(err));
         }
-    }, [activePanel]);
+    }, [activePanel, marketSymbol]);
 
     useEffect(() => {
         if (['market', 'ledger', 'security', 'emergency'].includes(activePanel)) {
@@ -142,7 +146,29 @@ function OperationsPanels({ activePanel, status }) {
             <section className="content-section" id="market">
                 <h3>Mercado &amp; Decisões de IA</h3>
                 {panelError && <div className="error-message" role="alert">{panelError}</div>}
-                <p>Snapshot de mercado: {marketData ? JSON.stringify(marketData).slice(0, 240) : 'Carregando ou indisponível.'}</p>
+                <label htmlFor="market-symbol">Símbolo</label>{' '}
+                <input
+                    id="market-symbol"
+                    value={marketSymbol}
+                    onChange={(e) => setMarketSymbol(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24))}
+                    maxLength={24}
+                />
+                {marketData ? (
+                    <>
+                        <p>
+                            <strong>{marketData.symbol}</strong>
+                            {marketData.market?.price ? ` · preço ${marketData.market.price}` : ''}
+                            {marketData.order_book?.bids?.[0] ? ` · bid ${marketData.order_book.bids[0][0]}` : ''}
+                            {marketData.order_book?.asks?.[0] ? ` · ask ${marketData.order_book.asks[0][0]}` : ''}
+                        </p>
+                        <details>
+                            <summary>Payload completo (sem dados simulados)</summary>
+                            <pre>{JSON.stringify(marketData, null, 2)}</pre>
+                        </details>
+                    </>
+                ) : (
+                    <p>Snapshot de mercado indisponível (nenhum dado é inventado).</p>
+                )}
                 <h4>Últimas decisões registradas ({decisionList.length})</h4>
                 {decisionList.length === 0 ? (
                     <p>Nenhuma decisão de IA registrada nesta sessão.</p>

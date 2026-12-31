@@ -425,3 +425,21 @@ A B15 passou no preflight de engenharia, mas a alternância Testnet impede decla
 | Gates | passkey MFA/enrollment, lease vault e gateway read-only desligados por padrão |
 | Pendente | VPS (KMS, RLS, Testnet, soak), produtor do ledger autoritativo, rotação de credenciais |
 | Relatório | `docs/B19_3_REPOSITORY_RECOVERY_REPORT.md` |
+
+## B19.5 — FINAL SANDBOX CONSOLIDATION & VPS READINESS (2026-12-31)
+
+| Item | Resultado |
+| --- | --- |
+| Merge PR #56 (B19.4) | MERGED 2026-12-30T01:26:37Z, `ffcf6209`; CI pull_request e push master `success` |
+| PRs obsoletos | #37 e #49 fechados (integrados via #53/#50); 0 PRs abertos |
+| Branches remotas | 38 antigas apagadas (SHAs em `docs/evidence/b195/deleted_branches.txt`); restam `master`, `main`, `development` |
+| D — Gateway público | `infra/binance_public_gateway.py`: klines/ticker/volume/book/trades/filtros/volatilidade, sync de relógio, peso 1M, 418/429, backoff, proveniência `real_market`; WS builder + normalizador — IMPLEMENTED / LOGICALLY VALIDATED |
+| E — Provedores gratuitos | `infra/external_providers.py`: CoinGecko, GDELT, FRED, brapi, Alpha Vantage, NewsAPI, arquivos Binance; isolamento de falhas e credenciais ausentes sem crash — IMPLEMENTED / LOGICALLY VALIDATED |
+| F — Execução Testnet | `execution/binance_testnet_execution_adapter.py` + `execution/symbol_rules.py`: autorização explícita, caps, idempotência, reconciliação sem reenvio, emergency stop, fatos de ledger — IMPLEMENTED / LOGICALLY VALIDATED; execução real **BLOCKED** (sem credenciais) |
+| J — Isolamento de ledger | backtest não existe como conta de ledger; mistura de classes bloqueada — LOGICALLY VALIDATED |
+| K — Frontend | `/market?symbol=` corrigido; badges SIMULATED/BACKTEST/TESTNET/LIVE e LIVE OFF — IMPLEMENTED |
+| L — Infra | limites CPU/memória em api/worker/frontend/nginx; `scripts/deploy_rollback.sh` (dry-run, sem `down -v`) |
+| Testes | **1012 passed, 0 failed, 11 skipped** (PG16 + Redis 7; worktree limpa no commit `ddf75f4`); focados B19.5 **28 passed** |
+| Alembic | cabeça única `d8a11c4e52f0`; `alembic check` limpo; nenhuma migration nova |
+| Pendente | Revisão humana + CI verde no PR B19.5; merge explícito; VPS (KMS, TLS, credenciais Testnet, soak ≥ 72 h, treino/OOS) |
+| Relatórios | `docs/ENGINEERING_B19_5_FINAL_SANDBOX_READINESS_REPORT.md`, `docs/ENGINEERING_B19_5_TEST_EVIDENCE.md` |
